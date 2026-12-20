@@ -1356,3 +1356,76 @@ html[data-theme="light"] .visual-tile img { filter:saturate(.62) brightness(.88)
 @media (prefers-reduced-motion:reduce) {
   .visual-tile img { transition:none !important; }
 }
+
+
+/* READABILITY PASS — lift micro-copy while preserving the editorial hierarchy. */
+.eyebrow,
+.section-index,
+.section-aside,
+.hero-meta,
+.art-topline,
+.art-bottomline,
+.art-coordinate,
+.art-pill,
+.visual-index,
+.visual-caption,
+.project-top,
+.project-details small,
+.facts-row span,
+.facts-row small,
+.recognition-label,
+.recognition span,
+.skill-group-top span,
+.skill-group small,
+.footer,
+.photo-index,
+.photo-coordinate,
+.interlude-copy > span,
+.interlude-index,
+.visual-tile figcaption span {
+  font-size: max(11px, 0.78em);
+  line-height: 1.5;
+}
+.main-nav a { font-size: 14px; }
+.header-cta { font-size: 12px; }
+.brand { font-size: 12px; }
+.theme-toggle-label { font-size: 10px; }
+.hero-description,
+.about-copy p,
+.work-heading p,
+.skills-heading p,
+.contact-copy p { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.75; }
+.text-link,
+.inline-link,
+.contact-github { font-size: 14px; }
+.intro-inner p { font-size: clamp(19px, 2.1vw, 27px); line-height: 1.5; }
+.facts-row strong { font-size: clamp(14px, 1.15vw, 16px); }
+.project-summary { font-size: 17px; line-height: 1.65; }
+.project-story,
+.project-features li,
+.project-details strong,
+.build-note { font-size: 14px; line-height: 1.65; }
+.tech-list span,
+.skill-chips span { font-size: 13px; }
+.skill-group h3 { font-size: 19px; }
+.skill-group small { font-size: 11px; }
+.learning-note { font-size: 14px; line-height: 1.65; }
+.photo-index,.photo-caption,.photo-coordinate { font-size: 11px; }
+.interlude-copy > span,.interlude-index { font-size: 11px; }
+.visual-tile figcaption span { font-size: 10px; }
+.visual-tile figcaption b { font-size: clamp(16px, 1.7vw, 20px); }
+.footer small { font-size: 12px; }
+
+@media (max-width:760px) {
+  .eyebrow,.section-index,.section-aside,.hero-meta,
+  .facts-row span,.facts-row small,.recognition-label,.recognition span,
+  .project-top,.project-details small,.skill-group small,
+  .photo-index,.photo-coordinate,.interlude-copy > span,.interlude-index {
+    font-size: 10px;
+  }
+  .hero-description,.about-copy p,.work-heading p,.skills-heading p,.contact-copy p {
+    font-size: 16px;
+  }
+  .project-story,.project-features li,.project-details strong,.build-note { font-size: 14px; }
+  .footer { font-size: 10px; }
+}
