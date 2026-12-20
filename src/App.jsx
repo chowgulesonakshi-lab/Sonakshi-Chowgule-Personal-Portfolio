@@ -97,23 +97,21 @@ function App() {
               <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
-          <div className="hero-art hero-artwork kinetic-art" aria-hidden="true">
-            <div className="kinetic-grain" />
-            <div className="kinetic-topline"><span>STUDY NO. 001</span><span>IDEAS INTO SYSTEMS</span></div>
-            <div className="kinetic-orbit orbit-a" />
-            <div className="kinetic-orbit orbit-b" />
-            <div className="kinetic-orbit orbit-c" />
-            <div className="kinetic-ribbon ribbon-a" />
-            <div className="kinetic-ribbon ribbon-b" />
-            <div className="kinetic-ribbon ribbon-c" />
-            <div className="kinetic-glow" />
-            <div className="kinetic-letter">S<span>.</span></div>
-            <div className="kinetic-word word-one">THINK<span> / 01</span></div>
-            <div className="kinetic-word word-two">DESIGN<span> / 02</span></div>
-            <div className="kinetic-word word-three">BUILD<span> / 03</span></div>
-            <div className="kinetic-bottomline"><span>BACKEND</span><i>✳</i><span>SOFTWARE</span><i>✳</i><span>FULL-STACK</span></div>
-            <span className="kinetic-coordinate">A CONTINUOUS WORK IN PROGRESS</span>
-          </div>
+          <Reveal className="hero-art hero-artwork work-preview" delay={.18}>
+            <div className="preview-head"><span><i /> SELECTED WORK</span><span>2026 — 2027</span></div>
+            <div className="preview-feature">
+              <div className="preview-feature-top"><span>01 / PRODUCT ENGINEERING</span><span>IN PROGRESS</span></div>
+              <div className="preview-feature-title">Kharcha<span>Klick.</span></div>
+              <p>A finance companion built around useful context, not just transactions.</p>
+              <div className="preview-stack"><span>FASTAPI</span><span>POSTGRESQL</span><span>REACT</span></div>
+              <div className="preview-feature-line"><span>VIEW PROJECTS</span><b>↗</b></div>
+            </div>
+            <div className="preview-list">
+              <div className="preview-row"><span className="preview-number">02</span><div><strong>Sentinel API</strong><small>JAVA · SPRING BOOT · OBSERVABILITY</small></div><span className="preview-arrow">↗</span></div>
+              <div className="preview-row"><span className="preview-number">03</span><div><strong>CloudVault2</strong><small>PYTHON · CONTAINERS · CI/CD</small></div><span className="preview-arrow">↗</span></div>
+            </div>
+            <div className="preview-foot"><span>BUILT WITH CURIOSITY</span><span>03 PROJECTS / AND COUNTING</span></div>
+          </Reveal>
           <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
         </section>
 
