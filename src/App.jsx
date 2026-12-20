@@ -121,9 +121,6 @@ function App() {
                 <div className="arch-platform platform-back" />
                 <div className="arch-platform platform-mid" />
                 <div className="arch-platform platform-front" />
-                <div className="arch-stair stair-left"><i /><i /><i /><i /><i /><i /></div>
-                <div className="arch-stair stair-right"><i /><i /><i /><i /><i /><i /></div>
-                <div className="arch-stair stair-rise"><i /><i /><i /><i /><i /></div>
                 <div className="arch-pillar pillar-one" />
                 <div className="arch-pillar pillar-two" />
                 <div className="arch-pillar pillar-three" />
