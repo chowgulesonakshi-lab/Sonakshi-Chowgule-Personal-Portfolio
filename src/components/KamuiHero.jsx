@@ -550,7 +550,7 @@ function KamuiHero() {
                 opacity="0.65"
               />
             </g>
-          </svg>
+          </motion.svg>
         </motion.div>
 
         {/* Foreground Dark Violet Rocky Platforms & Right Stone Lantern */}
