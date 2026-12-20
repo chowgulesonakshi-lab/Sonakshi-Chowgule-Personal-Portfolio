@@ -97,28 +97,22 @@ function App() {
               <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
-          <div className="hero-art hero-artwork system-art" aria-hidden="true">
-            <div className="system-art-grid" />
-            <div className="system-art-caption caption-top"><span>FIG. 01</span> / A SYSTEM TAKING SHAPE</div>
-            <div className="system-stage">
-              <div className="stage-shadow" />
-              <div className="stage-plane plane-back" />
-              <div className="stage-plane plane-mid" />
-              <div className="stage-plane plane-front" />
-              <div className="stage-spine" />
-              <div className="stage-signal signal-a" />
-              <div className="stage-signal signal-b" />
-              <div className="stage-signal signal-c" />
-              <div className="stage-core"><span>MAKE</span><i>→</i><span>MATTER</span></div>
-            </div>
-            <div className="system-connector connector-a" />
-            <div className="system-connector connector-b" />
-            <div className="system-connector connector-c" />
-            <div className="system-chip chip-api"><small>01 / DESIGN</small><strong>API</strong><span>clear contracts</span></div>
-            <div className="system-chip chip-data"><small>02 / STRUCTURE</small><strong>DATA</strong><span>thoughtful models</span></div>
-            <div className="system-chip chip-cloud"><small>03 / DELIVERY</small><strong>CLOUD</strong><span>reliable systems</span></div>
-            <div className="system-art-caption caption-bottom"><span>BUILD</span><b>·</b><span>TEST</span><b>·</b><span>REFINE</span><i>✳</i></div>
-            <span className="system-coordinate">18°31' N&nbsp; / &nbsp;73°55' E</span>
+          <div className="hero-art hero-artwork kinetic-art" aria-hidden="true">
+            <div className="kinetic-grain" />
+            <div className="kinetic-topline"><span>STUDY NO. 001</span><span>IDEAS INTO SYSTEMS</span></div>
+            <div className="kinetic-orbit orbit-a" />
+            <div className="kinetic-orbit orbit-b" />
+            <div className="kinetic-orbit orbit-c" />
+            <div className="kinetic-ribbon ribbon-a" />
+            <div className="kinetic-ribbon ribbon-b" />
+            <div className="kinetic-ribbon ribbon-c" />
+            <div className="kinetic-glow" />
+            <div className="kinetic-letter">S<span>.</span></div>
+            <div className="kinetic-word word-one">THINK<span> / 01</span></div>
+            <div className="kinetic-word word-two">DESIGN<span> / 02</span></div>
+            <div className="kinetic-word word-three">BUILD<span> / 03</span></div>
+            <div className="kinetic-bottomline"><span>BACKEND</span><i>✳</i><span>SOFTWARE</span><i>✳</i><span>FULL-STACK</span></div>
+            <span className="kinetic-coordinate">A CONTINUOUS WORK IN PROGRESS</span>
           </div>
           <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
         </section>
