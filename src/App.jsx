@@ -32,15 +32,14 @@ const projects = [
   },
   {
     number: '03',
-    name: 'CraftVerse',
-    type: 'HACKATHON · TEAM PROJECT',
-    description: 'A house-design and costing experience bringing planning, visualisation and practical estimates together.',
-    stack: ['Backend', '3D visualisation', 'Product thinking'],
+    name: 'CloudVault',
+    type: 'BACKEND · CLOUD & DEVOPS',
+    description: 'A document storage API built with Flask and PostgreSQL, containerised with Docker and deployed on Kubernetes.',
+    stack: ['Python', 'Flask', 'PostgreSQL', 'Docker', 'Kubernetes'],
     link: '',
     accent: 'peach',
-    visual: 'craft',
-    note: 'From an idea to a winning build.',
-    award: '1ST PLACE · CRAFTVERSE 2.0'
+    visual: 'cloudvault',
+    note: 'Reliable storage, built to scale.'
   }
 ]
 
@@ -80,11 +79,10 @@ function ProjectVisual({ project }) {
     </div>
   )
   return (
-    <div className="project-art craft-art" aria-hidden="true">
-      <div className="craft-sun" />
-      <div className="craft-house"><div className="roof" /><div className="house-body"><i /><i /><b /></div></div>
-      <div className="craft-note">space to<br/><em>imagine.</em></div>
-      <div className="craft-coordinate">18° 27' N<br/>73° 50' E</div>
+    <div className="project-art cloudvault-art" aria-hidden="true">
+      <div className="vault-cloud">☁</div>
+      <div className="vault-card"><span> CLOUDVAULT / API </span><strong>DOCUMENTS</strong><div className="vault-file"><i>PDF</i><b>project-brief.pdf</b><em>STORED</em></div><div className="vault-file"><i>DOC</i><b>design-notes.docx</b><em>STORED</em></div><div className="vault-status"><i/> API STATUS: OPERATIONAL</div></div>
+      <div className="vault-caption">your files,<br/><em>in safe hands.</em></div>
     </div>
   )
 }
@@ -155,14 +153,6 @@ function App() {
               </div>
             </motion.article>
           ))}
-        </div>
-      </section>
-
-      <section className="recognition">
-        <div className="recognition-inner">
-          <div className="recognition-icon"><Trophy size={22}/></div>
-          <div><span className="eyebrow">A MOMENT WORTH KEEPING</span><h2>Built together.<br/><em>Won together.</em></h2><p>Our team secured 1st place at CraftVerse 2.0, a 24-hour national hackathon — taking an idea for smarter house design and costing from concept to working experience.</p></div>
-          <div className="award-mark"><span>01</span><small>FIRST<br/>PLACE</small></div>
         </div>
       </section>
 
