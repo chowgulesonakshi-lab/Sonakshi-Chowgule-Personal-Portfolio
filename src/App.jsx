@@ -173,7 +173,8 @@ function App() {
         <SakuraPetals count={10} variant="ambient" />
 
         {/* 01 — About */}
-        <section className="intro section-wrap" id="about">\n          <SceneBackdrop scene="bamboo" />
+        <section className="intro section-wrap" id="about">
+          <SceneBackdrop scene="bamboo" />
           <SectionLabel n="01">A LITTLE ABOUT ME</SectionLabel>
           <Reveal className="intro-layout">
             <div className="intro-left">
@@ -218,7 +219,8 @@ function App() {
         </section>
 
         {/* 02 — Selected Work */}
-        <section className="work section-wrap" id="work">\n          <SceneBackdrop scene="moon-gate" />
+        <section className="work section-wrap" id="work">
+          <SceneBackdrop scene="moon-gate" />
           <SectionLabel n="02">SELECTED WORK / SOURCE INCLUDED</SectionLabel>
           <div className="work-heading">
             <h2>
@@ -349,7 +351,8 @@ function App() {
         </section>
 
         {/* 03 — Engineering Approach */}
-        <section className="approach" id="approach">\n          <SceneBackdrop scene="ink-mountains" />
+        <section className="approach" id="approach">
+          <SceneBackdrop scene="ink-mountains" />
           <div className="approach-inner">
             <SectionLabel n="03">MY ENGINEERING APPROACH</SectionLabel>
             <div className="approach-heading">
@@ -382,7 +385,8 @@ function App() {
         </section>
 
         {/* 04 — Tools & Technologies */}
-        <section className="toolkit section-wrap" id="toolkit">\n          <SceneBackdrop scene="constellation" />
+        <section className="toolkit section-wrap" id="toolkit">
+          <SceneBackdrop scene="constellation" />
           <SectionLabel n="04">TOOLS &amp; TECHNOLOGIES</SectionLabel>
           <div className="toolkit-heading">
             <h2>
