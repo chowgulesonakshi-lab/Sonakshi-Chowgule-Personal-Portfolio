@@ -1552,3 +1552,80 @@ button {
   }
 }
 
+
+
+/* KAMUI DIMENSION — vivid dimensional energy, not flat ink silhouettes */
+:root {
+  --charcoal: #080817;
+  --midnight: #11102b;
+  --indigo: #29205c;
+  --violet: #7546e8;
+  --crimson: #f04472;
+  --crimson-soft: #ff7895;
+  --moonlight: #e8eaff;
+  --ink: #fbf7ff;
+  --ink-soft: rgba(235,232,255,.86);
+  --muted: rgba(205,202,255,.72);
+  --hairline: rgba(177,159,255,.24);
+  --hairline-strong: rgba(216,198,255,.48);
+}
+body, html { background: #080817; }
+.continuous-world.kamui-world {
+  background:
+    radial-gradient(ellipse at 78% 24%, rgba(115,55,235,.34), transparent 38%),
+    radial-gradient(ellipse at 18% 76%, rgba(27,87,184,.28), transparent 40%),
+    linear-gradient(135deg,#080817 0%,#171039 48%,#090b20 100%);
+  isolation: isolate;
+}
+.kamui-nebula { position:absolute; width:75vw; height:65vw; border-radius:50%; filter:blur(65px); opacity:.55; mix-blend-mode:screen; pointer-events:none; }
+.nebula-one { top:-32%; right:-20%; background:radial-gradient(ellipse,rgba(126,58,255,.55),rgba(73,40,183,.16) 42%,transparent 70%); animation:nebulaBreath 12s ease-in-out infinite alternate; }
+.nebula-two { bottom:-42%; left:-24%; background:radial-gradient(ellipse,rgba(32,121,255,.4),rgba(210,42,115,.12) 45%,transparent 72%); animation:nebulaBreath 16s ease-in-out infinite alternate-reverse; }
+.kamui-stars { position:absolute; inset:0; opacity:.8; background-image:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 67%,#d8d5ff 98%,transparent),radial-gradient(2px 2px at 73% 20%,#fff 98%,transparent),radial-gradient(1px 1px at 82% 72%,#d5c8ff 98%,transparent),radial-gradient(1px 1px at 56% 42%,#fff 98%,transparent),radial-gradient(2px 2px at 42% 88%,#b8d7ff 98%,transparent); background-size:370px 310px; }
+.kamui-portal { position:absolute; width:min(78vw,980px); aspect-ratio:1; top:48%; right:-13%; transform:translateY(-50%); border-radius:50%; filter:drop-shadow(0 0 34px rgba(140,77,255,.58)); }
+.portal-outer,.portal-mid,.portal-core { position:absolute; inset:0; border-radius:50%; }
+.portal-outer { background:conic-gradient(from 20deg,transparent 0 8%,#6b3ce8 12%,#e64b9b 19%,#3021a0 28%,transparent 35% 42%,#3689f5 50%,#9d48ed 62%,transparent 73% 80%,#e44c94 90%,#6b3ce8); mask:radial-gradient(circle,transparent 48%,#000 51% 66%,transparent 70%); filter:blur(2px); }
+.portal-mid { inset:12%; background:conic-gradient(from 210deg,transparent 0 8%,rgba(104,74,255,.95),rgba(239,65,143,.95),rgba(65,150,255,.9),transparent 65% 72%,rgba(157,78,255,.9)); mask:radial-gradient(circle,transparent 48%,#000 52% 62%,transparent 67%); filter:blur(5px); }
+.portal-core { inset:28%; background:radial-gradient(circle,rgba(5,5,22,.96) 0 38%,rgba(39,16,94,.85) 52%,rgba(130,64,255,.22) 68%,transparent 73%); box-shadow:inset 0 0 55px #6d3cf2,0 0 65px rgba(119,64,255,.35); }
+.portal-rift { position:absolute; inset:8% 46%; border-radius:50%; background:linear-gradient(180deg,transparent,rgba(255,94,169,.85),rgba(121,91,255,.2),transparent); filter:blur(5px); transform:rotate(38deg); }
+.rift-two { transform:rotate(112deg); inset:4% 48%; opacity:.65; }.rift-three { transform:rotate(166deg); inset:18% 47%; opacity:.45; }
+.kamui-shard-field { position:absolute; inset:0; }
+.kamui-shard { position:absolute; left:calc(5% + (var(--i) * 5.1%)); top:calc(12% + (var(--i) * 4.2%)); width:clamp(12px,2.2vw,34px); height:clamp(28px,5vw,72px); background:linear-gradient(145deg,rgba(180,154,255,.8),rgba(67,51,156,.08)); clip-path:polygon(50% 0,100% 78%,34% 100%,0 22%); border:1px solid rgba(220,205,255,.4); filter:drop-shadow(0 0 9px rgba(127,83,255,.6)); transform:rotate(calc(var(--i) * 23deg)); animation:shardFloat calc(7s + (var(--i) * .31s)) ease-in-out infinite alternate; }
+.kamui-shard:nth-child(3n) { background:linear-gradient(145deg,rgba(255,95,157,.7),rgba(76,30,106,.1)); }
+.kamui-horizon { position:absolute; left:-10%; right:-10%; bottom:-16%; height:52%; background:radial-gradient(ellipse at 52% 0%,rgba(103,74,255,.24),transparent 58%),linear-gradient(180deg,transparent,#080817 80%); }
+.dimension-scene { position:absolute; inset:0; overflow:hidden; }
+.scene-label { position:absolute; right:5%; bottom:10%; color:rgba(216,207,255,.5); font:9px var(--mono); letter-spacing:2px; }
+.scene-grove { background:linear-gradient(90deg,rgba(4,9,23,.56),transparent 35%,rgba(8,5,24,.38)); }
+.scene-grove i { position:absolute; bottom:-10%; width:clamp(12px,2.4vw,32px); height:120%; background:linear-gradient(90deg,#080d20,#25366a 48%,#090b20); border-radius:50% 50% 0 0; box-shadow:0 0 30px rgba(69,101,213,.2); }
+.scene-grove i:nth-of-type(1){left:5%}.scene-grove i:nth-of-type(2){left:14%;height:108%}.scene-grove i:nth-of-type(3){right:8%;height:112%}.scene-grove i:nth-of-type(4){right:18%}.scene-grove i:nth-of-type(5){right:27%;height:94%}
+.scene-fortress { background:radial-gradient(ellipse at 70% 58%,rgba(234,59,119,.16),transparent 32%); }
+.keep-body { position:absolute; right:14%; bottom:13%; width:28%; height:25%; background:linear-gradient(130deg,#171a3b,#090b1b); border:1px solid rgba(179,156,255,.3); clip-path:polygon(8% 0,92% 0,100% 100%,0 100%); box-shadow:0 0 65px rgba(126,66,255,.2); }
+.keep-roof { position:absolute; right:10%; bottom:37%; width:36%; height:15%; background:linear-gradient(100deg,#272052,#0b0c20); clip-path:polygon(0 55%,22% 0,78% 0,100% 55%,76% 45%,50% 65%,24% 45%); filter:drop-shadow(0 0 15px rgba(146,83,255,.5)); }
+.keep-window { position:absolute; right:27%; bottom:22%; width:3%; height:10%; background:#ff719c; box-shadow:0 0 30px 12px rgba(255,72,142,.5); }
+.scene-ridge { background:linear-gradient(180deg,transparent,rgba(24,20,76,.22)); }
+.ridge-peak { position:absolute; bottom:7%; width:55%; height:40%; background:linear-gradient(140deg,#32316f,#0b1027 72%); clip-path:polygon(50% 0,100% 100%,0 100%); filter:drop-shadow(0 0 20px rgba(101,91,255,.25)); }
+.peak-a{left:-10%}.peak-b{left:27%;height:55%;width:62%}.peak-c{right:-12%;height:43%;width:52%}
+.scene-clearing { background:radial-gradient(ellipse at 52% 70%,rgba(104,77,255,.18),transparent 42%); }
+.clearing-ring { position:absolute; width:42vw; aspect-ratio:1; left:45%; top:56%; transform:translate(-50%,-50%); border:1px solid rgba(161,132,255,.38); border-radius:50%; box-shadow:0 0 0 35px rgba(125,87,255,.04),0 0 0 90px rgba(125,87,255,.025),inset 0 0 65px rgba(130,87,255,.12); }
+.kamui-vignette { position:absolute; inset:0; background:linear-gradient(90deg,rgba(6,6,20,.7),transparent 68%),linear-gradient(0deg,rgba(5,5,17,.7),transparent 35%); }
+.kamui-grain { position:absolute; inset:0; opacity:.055; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
+@keyframes shardFloat { from{translate:0 0;opacity:.28} to{translate:18px -28px;opacity:.9} }
+@keyframes nebulaBreath { from{transform:scale(.88) rotate(-8deg)} to{transform:scale(1.12) rotate(12deg)} }
+.kamui-project-art { overflow:hidden; background:radial-gradient(ellipse at 70% 28%,rgba(130,73,255,.42),transparent 44%),linear-gradient(135deg,#141039,#080b20 65%,#291044); border:1px solid rgba(173,147,255,.34); box-shadow:0 18px 65px rgba(5,4,25,.42); }
+.kamui-project-art::before { content:''; position:absolute; width:70%; aspect-ratio:1; right:-5%; top:-35%; border:1px solid rgba(193,167,255,.5); border-radius:50%; box-shadow:0 0 0 20px rgba(134,87,255,.08),0 0 0 48px rgba(134,87,255,.05),inset 0 0 55px rgba(151,95,255,.24); }
+.art-portal { position:absolute; width:52%; aspect-ratio:1; right:7%; top:4%; border-radius:50%; border:18px solid rgba(127,85,255,.22); box-shadow:inset 0 0 28px #8b59ff,0 0 40px rgba(129,78,255,.5); }
+.art-portal i { position:absolute; inset:12%; border:2px solid rgba(255,93,161,.55); border-radius:50%; transform:rotate(35deg) scaleX(.65); }
+.art-portal i:nth-child(2){transform:rotate(100deg) scaleX(.7);border-color:rgba(94,161,255,.6)}.art-portal i:nth-child(3){inset:30%;background:#080817;border:0;box-shadow:0 0 28px #a35bff}
+.art-symbol { position:absolute; right:22%; top:20%; font:italic 120px var(--serif); color:rgba(255,255,255,.14); }
+.art-grid-lines { position:absolute; inset:42% 0 0; background:linear-gradient(transparent 49%,rgba(191,174,255,.12) 50%,transparent 51%),linear-gradient(90deg,transparent 49%,rgba(191,174,255,.1) 50%,transparent 51%); background-size:42px 42px; mask-image:linear-gradient(transparent,#000); }
+.plate-finance { background-color:#21104a }.plate-sentinel { background-color:#101947 }.plate-cloud { background-color:#29103e }
+.kamui-project-art .ink-plate-title { z-index:2; text-shadow:0 3px 22px #080817; }
+.kamui-project-art .ink-plate-title em { color:#c5a8ff; opacity:1; }
+.chapter-title,.hero-title,.contact-title { text-shadow:0 5px 32px rgba(4,3,20,.72); }
+.chapter-note,.hero-lead,.about-prose p,.project-story,.contact-copy { color:rgba(244,241,255,.9); }
+.chapter-label .chapter-tag,.chapter-label .chapter-place { color:#d4c5ff; }
+.btn-ink { background:linear-gradient(115deg,#7847e9,#bd3f9b); border:1px solid rgba(220,198,255,.48); box-shadow:0 8px 28px rgba(110,58,220,.25); }
+.btn-ink:hover { background:linear-gradient(115deg,#986bff,#e14b9b); }
+.skill-list button { background:rgba(31,24,72,.62); border-color:rgba(176,151,255,.28); }
+.skill-list button.selected { background:linear-gradient(120deg,rgba(115,70,229,.55),rgba(220,56,126,.35)); border-color:#b99aff; }
+@media(max-width:820px){ .kamui-portal{width:115vw;right:-43%;top:43%;opacity:.62}.kamui-shard{opacity:.45}.scene-label{font-size:7px}.clearing-ring{width:75vw} }
+@media(prefers-reduced-motion:reduce){.kamui-nebula,.kamui-shard{animation:none}}
