@@ -97,21 +97,6 @@ function App() {
               <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
-          <Reveal className="hero-art" delay={.18}>
-            <div className="art-topline"><span>ON STAGE / IN THE BUILD</span><span>SONAKSHI · 2026</span></div>
-            <div className="hero-photo-frame">
-              <div className="photo-frame-label">01 <span>—</span> THE PERSON BEHIND THE CODE</div>
-              <img
-                className="hero-podium-photo"
-                src="/image.png"
-                alt="Sonakshi speaking at a podium"
-                fetchPriority="high"
-              />
-              <span className="photo-frame-corner photo-corner-top" />
-              <span className="photo-frame-corner photo-corner-bottom" />
-            </div>
-            <div className="art-bottomline"><span>IDEAS, EXPRESSED AND ENGINEERED</span><span>PUNE / INDIA</span></div>
-          </Reveal>
           <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
         </section>
 
