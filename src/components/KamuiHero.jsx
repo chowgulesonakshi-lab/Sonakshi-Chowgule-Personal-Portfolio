@@ -33,8 +33,11 @@ function KamuiHero() {
   const midMtnY = useTransform(scrollYProgress, [0, 1], ['0%', '6%'])
   const ninjaX = useTransform(scrollYProgress, [0, .16, .34, .52, .72, 1], ['0px', '44px', '118px', '176px', '242px', '286px'])
   const ninjaY = useTransform(scrollYProgress, [0, .12, .25, .39, .54, .7, .86, 1], ['0px', '-42px', '-8px', '-86px', '-22px', '-68px', '-10px', '-36px'])
-  const ninjaRotation = useTransform(scrollYProgress, [0, .18, .34, .52, .72, .88, 1], [-8, -4, -150, -360, -385, -520, -540])
+  const ninjaRotation = useTransform(scrollYProgress, [0, .18, .34, .52, .72, .88, 1], [-8, -4, -150, -360, -372, -386, -390])
   const ninjaScale = useTransform(scrollYProgress, [0, .12, .22, .38, .5, .66, .8, 1], [.78, .72, .82, .68, .8, .7, .8, .72])
+  const poseLeap = useTransform(scrollYProgress, [0, .12, .2, .28, .38, .46], [1, 1, .55, 0, 0, 0])
+  const poseTuck = useTransform(scrollYProgress, [.16, .26, .38, .48, .58], [0, 1, 1, .25, 0])
+  const poseKick = useTransform(scrollYProgress, [.42, .54, .68, .82, .92], [0, 1, 1, .65, 0])
   const contentY = useTransform(scrollYProgress, [0, 1], ['0px', '42px'])
   const contentOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0])
 
@@ -486,7 +489,7 @@ function KamuiHero() {
             />
 
             {/* Main Stylized Ninja Body (Dynamic Mid-Air Leap) */}
-            <g filter="url(#ninjaRim)">
+            <motion.g filter="url(#ninjaRim)" style={{ opacity: poseLeap }}>
               {/* Back Extended Leg */}
               <path
                 d="M118,122 L88,150 L54,160 L48,170 L66,170 L98,162 L134,132 Z"
@@ -553,7 +556,31 @@ function KamuiHero() {
                 strokeLinecap="round"
                 opacity="0.65"
               />
-            </g>
+            </motion.g>
+            <motion.g filter="url(#ninjaRim)" style={{ opacity: poseTuck }}>
+              <path d="M142,92 C118,82 103,62 82,54 C72,50 65,57 70,66 C92,84 103,110 128,120 Z" fill="url(#scarfGrad)" />
+              <path d="M130,78 L160,82 L153,122 L122,116 Z" fill="url(#ninjaBody)" />
+              <path d="M142,112 Q170,112 176,138 L160,151 L137,131 Z" fill="#151129" />
+              <path d="M128,112 Q104,122 110,148 L130,158 L145,134 Z" fill="#1a1531" />
+              <path d="M158,92 Q183,77 195,92 L181,108 L158,108 Z" fill="#17122e" />
+              <path d="M130,88 Q109,68 98,84 L112,103 L136,105 Z" fill="#17122e" />
+              <path d="M138,58 C138,42 153,34 168,40 C181,46 183,61 175,73 C168,82 151,82 141,73 Z" fill="url(#ninjaBody)" />
+              <path d="M142,54 Q160,44 179,54 L178,61 Q160,52 142,62 Z" fill="#b44572" />
+              <path d="M161,59 L174,56 L173,60 L162,62 Z" fill="#fff0f6" />
+              <path d="M122,117 Q140,127 157,118 L153,130 Q137,137 119,126 Z" fill="#b44572" />
+            </motion.g>
+            <motion.g filter="url(#ninjaRim)" style={{ opacity: poseKick }}>
+              <path d="M143,78 L169,86 L153,128 L121,119 Z" fill="url(#ninjaBody)" />
+              <path d="M151,112 L184,94 L221,82 L232,89 L225,101 L185,112 L163,132 Z" fill="#17122e" />
+              <path d="M221,82 L239,78 L249,86 L229,96 Z" fill="#a8446f" />
+              <path d="M137,116 L115,145 L83,160 L74,170 L92,172 L124,158 L151,131 Z" fill="#110e24" />
+              <path d="M141,91 L113,78 L89,65 L82,73 L108,94 L137,106 Z" fill="#17122e" />
+              <path d="M145,61 C145,45 159,37 173,43 C185,49 186,63 178,74 C171,82 156,83 147,75 Z" fill="url(#ninjaBody)" />
+              <path d="M147,55 Q165,45 182,55 L180,62 Q164,53 147,63 Z" fill="#b44572" />
+              <path d="M165,60 L177,57 L176,61 L165,63 Z" fill="#fff0f6" />
+              <path d="M137,112 Q154,120 169,110 L165,122 Q151,130 135,121 Z" fill="#b44572" />
+              <path d="M148,76 C112,82 87,111 55,104 C34,100 22,111 14,122 C37,119 53,116 72,122 C104,132 124,100 153,90 Z" fill="url(#scarfGrad)" />
+            </motion.g>
           </motion.svg>
         </motion.div>
 
