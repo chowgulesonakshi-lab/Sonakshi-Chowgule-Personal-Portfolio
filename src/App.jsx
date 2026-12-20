@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { motion, AnimatePresence, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import {
   ArrowUpRight,
   ChevronRight,
@@ -26,6 +26,28 @@ function Reveal({ children, className = '', delay = 0 }) {
     >
       {children}
     </motion.div>
+  )
+}
+
+function SceneBackdrop({ scene }) {
+  const sceneRef = React.useRef(null)
+  const pointerX = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 })
+  const pointerY = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 })
+  const { scrollYProgress } = useScroll({ target: sceneRef, offset: ['start end', 'end start'] })
+  const drift = useTransform(scrollYProgress, [0, 1], [42, -42])
+  const onMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect()
+    pointerX.set((event.clientX - rect.left - rect.width / 2) / 22)
+    pointerY.set((event.clientY - rect.top - rect.height / 2) / 22)
+  }
+  const reset = () => { pointerX.set(0); pointerY.set(0) }
+  return (
+    <div ref={sceneRef} className={`section-scene scene-${scene}`} aria-hidden="true" onPointerMove={onMove} onPointerLeave={reset}>
+      <motion.div className="scene-back-layer" style={{ y: drift, x: useTransform(pointerX, (v) => v * -0.45), translateY: useTransform(pointerY, (v) => v * -0.35) }} />
+      <motion.div className="scene-mid-layer" style={{ x: pointerX, y: useTransform(pointerY, (v) => v * 0.55) }} />
+      <motion.div className="scene-front-layer" style={{ x: useTransform(pointerX, (v) => v * 1.5), y: useTransform(pointerY, (v) => v * 1.2) }} />
+      <div className="scene-grain" />
+    </div>
   )
 }
 
@@ -133,7 +155,7 @@ function App() {
         <SakuraPetals count={10} variant="ambient" />
 
         {/* 01 — About */}
-        <section className="intro section-wrap" id="about">
+        <section className="intro section-wrap" id="about">\n          <SceneBackdrop scene="bamboo" />
           <SectionLabel n="01">A LITTLE ABOUT ME</SectionLabel>
           <Reveal className="intro-layout">
             <div className="intro-left">
@@ -178,7 +200,7 @@ function App() {
         </section>
 
         {/* 02 — Selected Work */}
-        <section className="work section-wrap" id="work">
+        <section className="work section-wrap" id="work">\n          <SceneBackdrop scene="moon-gate" />
           <SectionLabel n="02">SELECTED WORK / SOURCE INCLUDED</SectionLabel>
           <div className="work-heading">
             <h2>
@@ -309,7 +331,7 @@ function App() {
         </section>
 
         {/* 03 — Engineering Approach */}
-        <section className="approach" id="approach">
+        <section className="approach" id="approach">\n          <SceneBackdrop scene="ink-mountains" />
           <div className="approach-inner">
             <SectionLabel n="03">MY ENGINEERING APPROACH</SectionLabel>
             <div className="approach-heading">
@@ -342,7 +364,7 @@ function App() {
         </section>
 
         {/* 04 — Tools & Technologies */}
-        <section className="toolkit section-wrap" id="toolkit">
+        <section className="toolkit section-wrap" id="toolkit">\n          <SceneBackdrop scene="constellation" />
           <SectionLabel n="04">TOOLS &amp; TECHNOLOGIES</SectionLabel>
           <div className="toolkit-heading">
             <h2>
