@@ -97,22 +97,28 @@ function App() {
               <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
-          <div className="hero-art hero-artwork" aria-hidden="true">
-            <div className="hero-art-grid" />
-            <div className="hero-art-halo halo-outer" />
-            <div className="hero-art-halo halo-inner" />
-            <div className="hero-art-orbit orbit-horizontal" />
-            <div className="hero-art-orbit orbit-diagonal" />
-            <div className="hero-art-orbit orbit-vertical" />
-            <div className="hero-art-core"><span>SC</span></div>
-            <span className="hero-art-node node-one" />
-            <span className="hero-art-node node-two" />
-            <span className="hero-art-node node-three" />
-            <span className="hero-art-label label-top">IDEAS → SYSTEMS</span>
-            <span className="hero-art-label label-side">EST. 2024 / IN PROGRESS</span>
-            <span className="hero-art-label label-bottom">CURIOSITY IN MOTION <i>✳</i></span>
-            <span className="hero-art-coordinate coordinate-one">18°31' N</span>
-            <span className="hero-art-coordinate coordinate-two">73°55' E</span>
+          <div className="hero-art hero-artwork system-art" aria-hidden="true">
+            <div className="system-art-grid" />
+            <div className="system-art-caption caption-top"><span>FIG. 01</span> / A SYSTEM TAKING SHAPE</div>
+            <div className="system-stage">
+              <div className="stage-shadow" />
+              <div className="stage-plane plane-back" />
+              <div className="stage-plane plane-mid" />
+              <div className="stage-plane plane-front" />
+              <div className="stage-spine" />
+              <div className="stage-signal signal-a" />
+              <div className="stage-signal signal-b" />
+              <div className="stage-signal signal-c" />
+              <div className="stage-core"><span>MAKE</span><i>→</i><span>MATTER</span></div>
+            </div>
+            <div className="system-connector connector-a" />
+            <div className="system-connector connector-b" />
+            <div className="system-connector connector-c" />
+            <div className="system-chip chip-api"><small>01 / DESIGN</small><strong>API</strong><span>clear contracts</span></div>
+            <div className="system-chip chip-data"><small>02 / STRUCTURE</small><strong>DATA</strong><span>thoughtful models</span></div>
+            <div className="system-chip chip-cloud"><small>03 / DELIVERY</small><strong>CLOUD</strong><span>reliable systems</span></div>
+            <div className="system-art-caption caption-bottom"><span>BUILD</span><b>·</b><span>TEST</span><b>·</b><span>REFINE</span><i>✳</i></div>
+            <span className="system-coordinate">18°31' N&nbsp; / &nbsp;73°55' E</span>
           </div>
           <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
         </section>
