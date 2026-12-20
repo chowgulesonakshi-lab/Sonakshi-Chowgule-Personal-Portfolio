@@ -1,508 +1,185 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import React, { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
-  ArrowDown,
-  ArrowUpRight,
-  ChevronRight,
-  Github,
-  Linkedin,
-  Menu,
-  MoveUpRight,
-  X,
+  ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Menu, X,
+  Code2, Database, Layers3, Sparkles, Terminal, ExternalLink
 } from 'lucide-react'
-import ContinuousWorld from './components/ContinuousWorld'
-import JourneyRail from './components/JourneyRail'
-import ProjectArtwork from './components/ProjectArtwork'
-import { approachSteps, projects, skillNotes, skills } from './data/portfolio'
+import { projects, skills } from './data/portfolio'
 
-const easeCurve = [0.22, 1, 0.36, 1]
+const ease = [0.22, 1, 0.36, 1]
+const nav = [
+  ['About', '#about'], ['Work', '#work'], ['Skills', '#skills'], ['Contact', '#contact'],
+]
 
 function Reveal({ children, className = '', delay = 0 }) {
   const reduce = useReducedMotion()
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 26 }}
-      whileInView={reduce ? {} : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: 0.78, delay, ease: easeCurve }}
+      initial={reduce ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.7, delay, ease }}
     >
       {children}
     </motion.div>
   )
 }
 
-function ChapterHeading({ numeral, place, children }) {
+function ProjectVisual({ kind, number }) {
   return (
-    <div className="chapter-label">
-      <span className="chapter-numeral">{numeral}</span>
-      <span className="chapter-place">{place}</span>
-      <i aria-hidden="true" />
-      <span className="chapter-tag">{children}</span>
+    <div className={`project-visual visual-${kind}`} aria-hidden="true">
+      <div className="visual-grid" />
+      <div className="visual-orbit orbit-one" />
+      <div className="visual-orbit orbit-two" />
+      <div className="visual-core">
+        {kind === 'finance' ? <Database /> : kind === 'sentinel' ? <Terminal /> : <Layers3 />}
+      </div>
+      <span className="visual-index">CASE / {number}</span>
+      <span className="visual-caption">{kind === 'finance' ? 'PERSONAL FINANCE' : kind === 'sentinel' ? 'API OBSERVABILITY' : 'DOCUMENT SYSTEMS'}</span>
     </div>
   )
 }
 
-const navItems = [
-  { href: '#about', label: 'About' },
-  { href: '#work', label: 'Projects' },
-  { href: '#toolkit', label: 'Skills' },
-  { href: '#contact', label: 'Contact' },
-]
-
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
-  const [projectFilter, setProjectFilter] = useState('ALL')
-  const [activeSkill, setActiveSkill] = useState('FastAPI')
-  const aboutRef = useRef(null)
-  const projectsRef = useRef(null)
-  const skillsRef = useRef(null)
-  const contactRef = useRef(null)
-
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 26,
-    restDelta: 0.001,
-  })
+  const [active, setActive] = useState('home')
+  const [filter, setFilter] = useState('ALL')
+  const visibleProjects = filter === 'ALL' ? projects : projects.filter(p => p.category === filter)
+  const reduce = useReducedMotion()
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 48)
-      const ids = ['home', 'about', 'work', 'approach', 'toolkit', 'contact']
       let current = 'home'
-      for (const id of ids) {
+      for (const id of ['home', 'about', 'work', 'skills', 'contact']) {
         const el = document.getElementById(id)
-        if (!el) continue
-        if (el.getBoundingClientRect().top <= window.innerHeight * 0.42) {
-          current = id
-        }
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.38) current = id
       }
-      setActiveSection(current)
+      setActive(current)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const visibleProjects =
-    projectFilter === 'ALL'
-      ? projects
-      : projects.filter((p) => p.category === projectFilter)
-
-  const close = () => setMenuOpen(false)
-
   return (
-    <div className="world-shell">
-      {/* Persistent Continuous Scroll-Driven Landscape */}
-      <ContinuousWorld sectionRefs={{ about: aboutRef, projects: projectsRef, skills: skillsRef, contact: contactRef }} />
-
-      {/* Hairline Journey Scroll Progress */}
-      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
-
-      {/* Subtle Side Chapter Navigation Rail */}
-      <JourneyRail activeSection={activeSection} />
-
-      {/* Minimal Header */}
-      <header className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
-        <a className="wordmark" href="#home" onClick={close}>
-          sonakshi<span className="seal-dot" />
-        </a>
-
-        <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Primary">
-          {navItems.map((item) => {
-            const id = item.href.slice(1)
-            const isActive =
-              activeSection === id || (id === 'work' && activeSection === 'approach')
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                className={isActive ? 'active' : ''}
-                onClick={close}
-              >
-                {item.label}
-              </a>
-            )
-          })}
+    <div className="site-shell">
+      <div className="ambient ambient-one" aria-hidden="true" />
+      <div className="ambient ambient-two" aria-hidden="true" />
+      <motion.header className="site-header" initial={reduce ? false : { y: -18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .65, ease }}>
+        <a className="brand" href="#home" aria-label="Sonakshi Chowgule home"><span className="brand-mark">SC</span><span>SONAKSHI CHOWGULE</span></a>
+        <nav className={menuOpen ? 'main-nav nav-open' : 'main-nav'} aria-label="Main navigation">
+          {nav.map(([label, href]) => <a key={href} className={active === href.slice(1) ? 'nav-active' : ''} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
         </nav>
+        <a className="header-cta" href="#contact">LET'S TALK <ArrowUpRight size={14} /></a>
+        <button className="mobile-menu" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation" aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
+      </motion.header>
 
-        <button
-          type="button"
-          className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </header>
-
-      <main className="journey-content">
-        {/* I. HERO — Moonlit Mountain Valley */}
-        <section className="chapter chapter-hero" id="home">
-          <div className="hero-inner">
-            <Reveal className="hero-eyebrow">
-              <span className="seal-mark" aria-hidden="true" />
-              <span>CHAPTER I · MOONLIT VALLEY · PUNE, INDIA</span>
+      <main>
+        <section className="hero section-wrap" id="home">
+          <div className="hero-copy">
+            <Reveal className="eyebrow"><span className="status-dot" /> AVAILABLE FOR SOFTWARE / BACKEND OPPORTUNITIES <span className="eyebrow-line" /></Reveal>
+            <Reveal delay={.08}>
+              <h1>Building the<br /><em>logic behind</em><br />what matters<span className="hero-period">.</span></h1>
             </Reveal>
-
-            <Reveal delay={0.08}>
-              <h1 className="hero-title">
-                <span className="hero-name">SONAKSHI CHOWGULE</span>
-                <span className="hero-headline">I build</span>
-                <span className="hero-headline hero-italic">
-                  with intent<span className="crimson-period">.</span>
-                </span>
-              </h1>
+            <Reveal delay={.16}>
+              <p className="hero-description">I'm Sonakshi — a computer science student and developer focused on backend engineering, thoughtful APIs, and products that solve real problems.</p>
             </Reveal>
-
-            <Reveal delay={0.16} className="hero-footer-row">
-              <p className="hero-lead">
-                Computer science student drawn to backend engineering, thoughtful APIs, and software built to endure beyond the demo.
-              </p>
-              <div className="hero-actions">
-                <a href="#work" className="btn-ink">
-                  <span>Enter the work</span>
-                  <ArrowDown size={14} />
-                </a>
-                <a
-                  href="https://github.com/chowgulesonakshi-lab"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-quiet"
-                >
-                  <span>GitHub</span>
-                  <ArrowUpRight size={14} />
-                </a>
-              </div>
+            <Reveal delay={.24} className="hero-actions">
+              <a className="button button-primary" href="#work">Explore my work <ArrowDownRight size={17} /></a>
+              <a className="text-link" href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer">GitHub profile <ArrowUpRight size={15} /></a>
+            </Reveal>
+            <Reveal delay={.3} className="hero-meta">
+              <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
-
-          <div className="hero-scroll-hint" aria-hidden="true">
-            <span>BEGIN THE JOURNEY</span>
-            <i />
-          </div>
-        </section>
-
-        {/* II. ABOUT — Dense Bamboo Forest */}
-        <section ref={aboutRef} className="chapter chapter-about" id="about">
-          <ChapterHeading numeral="II" place="BAMBOO GROVE">
-            ABOUT
-          </ChapterHeading>
-
-          <Reveal className="about-layout">
-            <div className="about-left">
-              <h2 className="chapter-title">
-                Curious by nature.
-                <br />
-                <em>Serious about the craft.</em>
-              </h2>
-              <dl className="about-ledger">
-                <div>
-                  <dt>DISCIPLINE</dt>
-                  <dd>Computer Science Engineering</dd>
-                </div>
-                <div>
-                  <dt>INSTITUTION</dt>
-                  <dd>MIT World Peace University, Pune</dd>
-                </div>
-                <div>
-                  <dt>GRADUATION</dt>
-                  <dd>2028 · Open to Software / Backend Roles</dd>
-                </div>
-              </dl>
+          <Reveal className="hero-art" delay={.18}>
+            <div className="art-topline"><span>ENGINEERING / PORTFOLIO</span><span>2026 — 2028</span></div>
+            <div className="art-composition">
+              <div className="art-ring ring-a" /><div className="art-ring ring-b" />
+              <div className="art-cross cross-a" /><div className="art-cross cross-b" />
+              <div className="art-monogram">S<span>.</span></div>
+              <div className="art-coordinate coord-a">18°31' N<br />73°51' E</div>
+              <div className="art-coordinate coord-b">SYSTEMS<br />THINKING</div>
+              <div className="art-pill"><Sparkles size={13} /> CURIOUS BY DESIGN</div>
             </div>
-
-            <div className="about-prose">
-              <p className="prose-lead">
-                Between quiet study and hands-on building, my strongest pull is towards backend and systems development.
-              </p>
-              <p>
-                Designing clean APIs, shaping relational data models, tracing how services fail, and making the whole thing dependable — that is where I like to spend my focus.
-              </p>
-              <p>
-                Each project in this portfolio represents a new problem untangled in public, built step by step to understand how real software holds together.
-              </p>
-              <p className="prose-signature">
-                Still curious, always building.
-                <span className="crimson-glyph" aria-hidden="true"> — ✳</span>
-              </p>
-            </div>
+            <div className="art-bottomline"><span>DESIGN WITH PURPOSE</span><span>01 / 05</span></div>
           </Reveal>
+          <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
         </section>
 
-        {/* III. PROJECTS — Ancient Japanese Fortress / Temple */}
-        <section ref={projectsRef} className="chapter chapter-projects" id="work">
-          <ChapterHeading numeral="III" place="ANCIENT FORTRESS">
-            SELECTED WORK
-          </ChapterHeading>
-
-          <div className="chapter-head-split">
-            <h2 className="chapter-title">
-              Selected work.
-              <br />
-              <em>Built with intent.</em>
-            </h2>
-            <p className="chapter-note">
-              Not merely a catalogue of stacks —
-              <br />
-              the problems, architecture, and trade-offs
-              <br />
-              behind every build.
-            </p>
+        <section className="intro-band">
+          <div className="section-wrap intro-inner">
+            <span className="section-index">01 — A LITTLE ABOUT ME</span>
+            <p>Good software is more than code. It is <em>clarity, reliability, and care</em> — from the first API contract to the last interaction.</p>
           </div>
+        </section>
 
-          <div className="filter-bar" role="group" aria-label="Filter projects">
-            {['ALL', 'PRODUCT', 'BACKEND', 'INFRA'].map((filter) => {
-              const count =
-                filter === 'ALL'
-                  ? projects.length
-                  : projects.filter((p) => p.category === filter).length
-              return (
-                <button
-                  key={filter}
-                  type="button"
-                  className={projectFilter === filter ? 'active' : ''}
-                  onClick={() => setProjectFilter(filter)}
-                  aria-pressed={projectFilter === filter}
-                >
-                  {filter}
-                  <span>{count}</span>
-                </button>
-              )
-            })}
+        <section className="about section-wrap section-block" id="about">
+          <div className="section-heading">
+            <span className="section-index">01 / PROFILE</span>
+            <span className="heading-rule" />
+            <span className="section-aside">THE PERSON BEHIND THE BUILDS</span>
           </div>
+          <div className="about-grid">
+            <Reveal><h2>Curious mind.<br /><em>Engineering mindset.</em></h2></Reveal>
+            <Reveal delay={.1} className="about-copy">
+              <p className="about-lead">I'm pursuing a B.Tech in Computer Science at MIT World Peace University, where I enjoy turning complex ideas into practical software.</p>
+              <p>My interests sit primarily in backend and full-stack development: designing APIs, modelling data, building service logic, and understanding how systems behave beyond the happy path.</p>
+              <p>I learn by building, testing, debugging, and improving — with a focus on writing software that is understandable as well as useful.</p>
+              <a className="inline-link" href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/" target="_blank" rel="noreferrer">More about my journey <ArrowUpRight size={15} /></a>
+            </Reveal>
+          </div>
+          <div className="facts-row">
+            <div><span>EDUCATION</span><strong>B.Tech · Computer Science</strong><small>MIT World Peace University, Pune</small></div>
+            <div><span>ACADEMIC SCORE</span><strong>9.05 / 10</strong><small>Current CGPA</small></div>
+            <div><span>GRADUATION</span><strong>2028</strong><small>Third year · Sixth semester</small></div>
+            <div><span>FOCUS</span><strong>Backend & Software</strong><small>APIs · Systems · Products</small></div>
+          </div>
+          <div className="recognition">
+            <div className="recognition-label"><Sparkles size={16} /> RECOGNITION</div>
+            <div><strong>1st Place</strong><span>CraftVerse 2.0 · National Open Track</span></div>
+            <div><strong>2nd Runner-up</strong><span>IEEE Workathon · 2026</span></div>
+          </div>
+        </section>
 
-          <div className="project-stream">
-            <AnimatePresence mode="popLayout">
-              {visibleProjects.map((p, i) => (
-                <motion.article
-                  layout
-                  key={p.number}
-                  className="project-entry"
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.55, delay: i * 0.05, ease: easeCurve }}
-                >
-                  <div className="project-entry-head">
-                    <span className="project-num">{p.number}</span>
-                    <span className="project-eyebrow">{p.eyebrow}</span>
-                    <span className="project-case">ARCHIVE — 0{i + 1}</span>
+        <section className="work section-block" id="work">
+          <div className="section-wrap">
+            <div className="section-heading"><span className="section-index">02 / SELECTED WORK</span><span className="heading-rule" /><span className="section-aside">THOUGHT THROUGH. BUILT HANDS-ON.</span></div>
+            <div className="work-heading"><Reveal><h2>Projects with<br /><em>a point of view.</em></h2></Reveal><Reveal delay={.1}><p>Each build is an opportunity to work through a real problem — from data and service design to the details that make a product usable.</p></Reveal></div>
+            <div className="project-filters" role="group" aria-label="Filter projects">{['ALL', 'PRODUCT', 'BACKEND', 'INFRA'].map(f => <button key={f} className={filter === f ? 'filter-active' : ''} onClick={() => setFilter(f)} aria-pressed={filter === f}>{f}<span>{f === 'ALL' ? projects.length : projects.filter(p => p.category === f).length}</span></button>)}</div>
+            <div className="project-list">
+              <AnimatePresence mode="popLayout">
+                {visibleProjects.map((p, i) => <motion.article className="project-card" key={p.number} layout initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .5, ease }}>
+                  <ProjectVisual kind={p.kind} number={p.number} />
+                  <div className="project-content">
+                    <div className="project-top"><span>{p.eyebrow}</span><span>0{i + 1} / 03</span></div>
+                    <h3>{p.name}</h3><p className="project-summary">{p.summary}</p><p className="project-story">{p.story}</p>
+                    <div className="project-details">{p.facts.map(f => <div key={f.label}><small>{f.label}</small><strong>{f.value}</strong></div>)}</div>
+                    <ul className="project-features">{p.features.map(f => <li key={f}>{f}</li>)}</ul>
+                    {p.caveat && <p className="build-note"><strong>Current scope:</strong> {p.caveat}</p>}
+                    <div className="tech-list">{p.stack.map(t => <span key={t}>{t}</span>)}</div>
+                    <div className="project-actions"><a className="button button-dark" href={p.href} target="_blank" rel="noreferrer"><Github size={15} /> Source code <ArrowUpRight size={14} /></a>{p.live && <a className="inline-link" href={p.live} target="_blank" rel="noreferrer">Live project <ExternalLink size={14} /></a>}</div>
                   </div>
-
-                  <div className="project-entry-grid">
-                    <ProjectArtwork project={p} />
-
-                    <div className="project-entry-body">
-                      <h3>{p.name}</h3>
-                      <p className="project-summary">{p.summary}</p>
-                      <p className="project-story">{p.story}</p>
-
-                      <div className="project-meta-row">
-                        {p.facts.map((f) => (
-                          <div key={f.label}>
-                            <small>{f.label}</small>
-                            <b>{f.value}</b>
-                          </div>
-                        ))}
-                      </div>
-
-                      <ul className="project-features">
-                        {p.features.map((f) => (
-                          <li key={f}>
-                            <ChevronRight size={13} />
-                            <span>{f}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {p.caveat && (
-                        <p className="project-note-caveat">
-                          <b>Build note</b> — {p.caveat}
-                        </p>
-                      )}
-
-                      <div className="project-stack-line">
-                        {p.stack.map((t) => (
-                          <span key={t}>{t}</span>
-                        ))}
-                      </div>
-
-                      <div className="project-links">
-                        <a
-                          className="btn-ink"
-                          href={p.href}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <Github size={15} />
-                          <span>View source</span>
-                          <ArrowUpRight size={14} />
-                        </a>
-                        {p.live && (
-                          <a
-                            className="link-underline"
-                            href={p.live}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Live deployment <ArrowUpRight size={14} />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          {/* Engineering Approach — Stone Terrace within the Fortress */}
-          <div className="approach-band" id="approach">
-            <div className="approach-head">
-              <span className="approach-kicker">ON METHOD</span>
-              <h3>
-                Think deeply. <em>Build deliberately.</em>
-              </h3>
-            </div>
-            <div className="approach-ledger">
-              {approachSteps.map((step, i) => {
-                const Icon = step.icon
-                return (
-                  <Reveal className="approach-step" key={step.number} delay={i * 0.06}>
-                    <div className="approach-step-top">
-                      <span>{step.number}</span>
-                      <Icon size={18} />
-                    </div>
-                    <h4>{step.title}</h4>
-                    <p>{step.copy}</p>
-                  </Reveal>
-                )
-              })}
+                </motion.article>)}
+              </AnimatePresence>
             </div>
           </div>
         </section>
 
-        {/* IV. SKILLS — Elevated Mountain Ridge */}
-        <section ref={skillsRef} className="chapter chapter-skills" id="toolkit">
-          <ChapterHeading numeral="IV" place="MOUNTAIN RIDGE">
-            TOOLKIT &amp; CRAFT
-          </ChapterHeading>
-
-          <div className="chapter-head-split">
-            <h2 className="chapter-title">
-              Tools in my
-              <br />
-              <em>everyday kit.</em>
-            </h2>
-            <p className="chapter-note">
-              Above the fog, tools shift —
-              <br />
-              fundamentals and curiosity are
-              <br />
-              what stay constant.
-            </p>
-          </div>
-
-          <div className="skills-columns">
-            {skills.map((g, i) => {
-              const Icon = g.icon
-              return (
-                <Reveal className="skill-column" key={g.title} delay={i * 0.08}>
-                  <div className="skill-column-head">
-                    <Icon size={18} />
-                    <span>0{i + 1}</span>
-                  </div>
-                  <h3>{g.title}</h3>
-                  <small>{g.sub}</small>
-                  <div className="skill-list">
-                    {g.items.map((item) => (
-                      <button
-                        key={item}
-                        type="button"
-                        className={activeSkill === item ? 'selected' : ''}
-                        onClick={() => setActiveSkill(item)}
-                        aria-pressed={activeSkill === item}
-                      >
-                        {item}
-                      </button>
-                    ))}
-                  </div>
-                </Reveal>
-              )
-            })}
-          </div>
-
-          <div className="skill-inscription" aria-live="polite">
-            <span className="skill-inscription-tag">FIELD NOTE</span>
-            <b>{activeSkill}</b>
-            <p>{skillNotes[activeSkill]}</p>
-          </div>
+        <section className="skills section-wrap section-block" id="skills">
+          <div className="section-heading"><span className="section-index">03 / TOOLKIT</span><span className="heading-rule" /><span className="section-aside">TOOLS I BUILD WITH</span></div>
+          <div className="skills-heading"><Reveal><h2>Strong foundations.<br /><em>Always learning.</em></h2></Reveal><Reveal delay={.1}><p>I value fundamentals first, then choose tools that fit the problem. My current toolkit spans backend development, data, and modern interfaces.</p></Reveal></div>
+          <div className="skill-groups">{skills.map((group, i) => { const Icon = group.icon; return <Reveal className="skill-group" key={group.title} delay={i * .08}><div className="skill-group-top"><Icon size={20} /><span>0{i + 1}</span></div><h3>{group.title}</h3><small>{group.sub}</small><div className="skill-chips">{group.items.map(item => <span key={item}>{item}</span>)}</div></Reveal> })}</div>
+          <div className="learning-note"><Code2 size={17} /><span><strong>Current approach</strong> — strengthen core CS, write maintainable code, test assumptions, and keep shipping projects.</span></div>
         </section>
 
-        {/* V. CONTACT — Peaceful Open Mountain Clearing */}
-        <section ref={contactRef} className="chapter chapter-contact" id="contact">
-          <ChapterHeading numeral="V" place="OPEN CLEARING">
-            CORRESPONDENCE
-          </ChapterHeading>
-
-          <Reveal className="contact-inner">
-            <span className="contact-eyebrow">
-              INTERNSHIPS · COLLABORATIONS · GOOD CONVERSATIONS
-            </span>
-            <h2 className="contact-title">
-              Have a good
-              <br />
-              <em>problem to solve?</em>
-            </h2>
-            <p className="contact-copy">
-              The path returns to the valley below. I’m looking for opportunities to contribute, learn from thoughtful engineering teams, and build software that genuinely helps.
-            </p>
-            <div className="contact-actions">
-              <a
-                className="btn-ink btn-crimson"
-                href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>Connect on LinkedIn</span>
-                <MoveUpRight size={16} />
-              </a>
-              <a
-                className="link-underline"
-                href="https://github.com/chowgulesonakshi-lab"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Github size={15} />
-                <span>Explore GitHub</span>
-              </a>
-            </div>
-          </Reveal>
-
-          <footer className="world-footer">
-            <a className="wordmark" href="#home">
-              sonakshi<span className="seal-dot" />
-            </a>
-            <div className="footer-links">
-              <a href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer">
-                <Github size={15} /> GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Linkedin size={15} /> LinkedIn
-              </a>
-              <a href="#home">Return to the valley ↑</a>
-            </div>
-            <span className="footer-copy">© 2026</span>
-          </footer>
+        <section className="contact section-block" id="contact">
+          <div className="section-wrap">
+            <div className="section-heading"><span className="section-index">04 / CONTACT</span><span className="heading-rule" /><span className="section-aside">OPEN TO THE RIGHT CHALLENGE</span></div>
+            <div className="contact-grid"><Reveal><span className="contact-kicker">HAVE A PROBLEM WORTH SOLVING?</span><h2>Let's build<br /><em>something useful.</em></h2></Reveal><Reveal delay={.12} className="contact-copy"><p>I'm looking for opportunities to contribute to thoughtful engineering teams, learn from real-world challenges, and build software with measurable purpose.</p><a className="button button-primary" href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16} /></a><a className="contact-github" href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer"><Github size={16} /> Explore GitHub <ArrowUpRight size={14} /></a></Reveal></div>
+            <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">SC</span><span>SONAKSHI CHOWGULE</span></a><span>DESIGNED WITH INTENT · BUILT WITH CURIOSITY</span><a href="#home">BACK TO TOP ↑</a><small>© 2026</small></footer>
+          </div>
         </section>
       </main>
     </div>
