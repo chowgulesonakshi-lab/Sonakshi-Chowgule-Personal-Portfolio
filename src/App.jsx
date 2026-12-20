@@ -89,59 +89,86 @@ const navItems = [
 
 function ScrollShinobi() {
   const { scrollYProgress } = useScroll()
-  const x = useTransform(scrollYProgress, [0, .18, .38, .58, .78, 1], ['-3vw', '9vw', '24vw', '37vw', '53vw', '67vw'])
-  const y = useTransform(scrollYProgress, [0, .12, .25, .38, .5, .63, .76, .88, 1], ['0vh', '-5vh', '4vh', '-12vh', '2vh', '-9vh', '3vh', '-7vh', '0vh'])
-  const rotate = useTransform(scrollYProgress, [0, .18, .34, .5, .68, .84, 1], [-8, -4, -178, -360, -540, -710, -720])
-  const leap = useTransform(scrollYProgress, [0, .12, .2, .28, .36], [1, 1, .35, 0, 0])
-  const tuck = useTransform(scrollYProgress, [.2, .3, .4, .5, .58], [0, 1, 1, .3, 0])
-  const kick = useTransform(scrollYProgress, [.48, .58, .7, .8, .88], [0, 1, 1, .4, 0])
-  const land = useTransform(scrollYProgress, [.82, .9, .96, 1], [0, .2, 1, 1])
-  const ninjaOpacity = useTransform(scrollYProgress, [0,.04,.92,1], [.98,.9,.82,.45])
+  const x = useTransform(scrollYProgress, [0, .16, .34, .52, .7, .88, 1], ['-2vw', '8vw', '21vw', '35vw', '48vw', '61vw', '68vw'])
+  const y = useTransform(scrollYProgress, [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1], ['1vh', '-4vh', '5vh', '-10vh', '1vh', '-8vh', '4vh', '-9vh', '2vh', '-5vh', '0vh'])
+  const rotate = useTransform(scrollYProgress, [0, .18, .34, .5, .66, .82, 1], [0, -12, -170, -360, -545, -700, -720])
+  const crouch = useTransform(scrollYProgress, [0, .08, .16, .24], [1, 1, 0, 0])
+  const tuck = useTransform(scrollYProgress, [.18, .28, .4, .48], [0, 1, 1, 0])
+  const kick = useTransform(scrollYProgress, [.42, .54, .68, .76], [0, 1, 1, 0])
+  const land = useTransform(scrollYProgress, [.72, .84, .94, 1], [0, 1, 1, 1])
+  const opacity = useTransform(scrollYProgress, [0, .035, .94, 1], [.98, .94, .88, .58])
   return (
-    <motion.div className="scroll-shinobi" style={{ x, y, rotate, opacity: ninjaOpacity }} aria-hidden="true">
-      <svg viewBox="0 0 220 190" role="presentation">
+    <motion.div className="scroll-shinobi" style={{ x, y, rotate, opacity }} aria-hidden="true">
+      <svg viewBox="0 0 260 230" role="presentation">
         <defs>
-          <linearGradient id="shinobi-cloth" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#24242a"/><stop offset="1" stopColor="#08090d"/></linearGradient>
-          <linearGradient id="shinobi-scarf" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#6f1721"/><stop offset=".55" stopColor="#c12c36"/><stop offset="1" stopColor="#ed6254"/></linearGradient>
+          <linearGradient id="arashi-hood" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#51445f"/><stop offset=".42" stopColor="#252334"/><stop offset="1" stopColor="#0b0c13"/></linearGradient>
+          <linearGradient id="arashi-cloth" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#343147"/><stop offset=".48" stopColor="#171724"/><stop offset="1" stopColor="#080a11"/></linearGradient>
+          <linearGradient id="arashi-sash" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#29283b"/><stop offset=".52" stopColor="#62506a"/><stop offset="1" stopColor="#171725"/></linearGradient>
+          <linearGradient id="arashi-steel" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#4e5966"/><stop offset=".5" stopColor="#d0d0c8"/><stop offset="1" stopColor="#59616d"/></linearGradient>
+          <filter id="arashi-glow"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         </defs>
-        <g className="shinobi-scarf"><path d="M111 57 C78 44 58 55 31 38 C43 61 59 75 85 70 C57 85 43 105 17 102 C54 116 85 92 119 78Z" fill="url(#shinobi-scarf)"/><path d="M111 62 C82 60 72 71 48 67" fill="none" stroke="#ef7770" strokeWidth="2" opacity=".6"/></g>
-        <motion.g style={{opacity:leap}} className="shinobi-pose">
-          <path d="M99 61 Q116 50 133 63 L126 103 L94 101Z" fill="url(#shinobi-cloth)"/>
-          <path d="M103 92 L77 119 L42 126 L33 138 L51 141 L88 132 L119 108Z" fill="#090a0e"/>
-          <path d="M119 94 L145 111 L166 103 L178 110 L151 127 L117 116Z" fill="#111217"/>
-          <path d="M101 69 L73 54 L53 34 L46 42 L67 72 L99 88Z" fill="#111217"/>
-          <path d="M126 70 L149 48 L176 44 L180 53 L151 68 L129 91Z" fill="#111217"/>
-          <path d="M106 40 Q108 19 129 20 Q150 22 151 42 L139 60 L113 56Z" fill="#090a0e"/>
-          <path d="M113 40 L148 35 L146 43 L115 49Z" fill="#a92631"/><path d="M135 43 L147 41" stroke="#e7e2db" strokeWidth="2"/>
+        {/* long split scarf tails */}
+        <g className="arashi-ribbons" fill="url(#arashi-sash)">
+          <path d="M145 72 C181 39 191 13 236 4 C214 25 216 47 184 77 C218 63 237 68 257 52 C236 83 209 92 173 91 L145 99Z"/>
+          <path d="M139 80 C178 81 193 108 226 111 C202 119 184 111 160 105 C188 130 189 151 211 165 C176 154 157 131 132 108Z" opacity=".86"/>
+          <path d="M124 75 C93 51 84 30 49 20 C71 45 63 61 101 91Z" opacity=".7"/>
+        </g>
+        {/* crouched / ready pose */}
+        <motion.g style={{opacity:crouch}} className="arashi-pose">
+          <path d="M100 78 Q119 49 151 65 L171 101 L153 137 L103 132 L82 108Z" fill="url(#arashi-cloth)" stroke="#62566a" strokeWidth="2"/>
+          <path d="M105 81 Q113 43 144 38 Q174 37 185 68 L168 93 L137 104 L111 96Z" fill="url(#arashi-hood)" stroke="#76647b" strokeWidth="2"/>
+          <path d="M116 76 Q143 59 169 70 L159 91 Q139 98 118 91Z" fill="#090b12"/>
+          <path d="M123 82 L145 76 L137 84 L121 87Z M151 78 L169 80 L157 86 L145 84Z" fill="#f3b85d" filter="url(#arashi-glow)"/>
+          <path d="M96 101 L63 124 L31 130 L22 145 L42 151 L84 139 L117 124Z" fill="#171725" stroke="#484256" strokeWidth="2"/>
+          <path d="M151 111 L178 131 L196 157 L184 171 L163 151 L137 134Z" fill="#11121d" stroke="#484256" strokeWidth="2"/>
+          <path d="M113 126 Q93 147 76 163 L54 166 L43 181 L68 184 L106 170 L137 143Z" fill="#242236" stroke="#62566a" strokeWidth="2"/>
+          <path d="M144 132 Q160 153 158 176 L145 193 L123 184 L127 161 L117 139Z" fill="#11121c" stroke="#51485c" strokeWidth="2"/>
+          <path d="M42 180 L26 193 L57 198 L76 188 L67 181Z M145 188 L133 203 L160 211 L178 198 L164 187Z" fill="#090b12" stroke="#777080" strokeWidth="2"/>
+          <path d="M91 104 L115 116 L145 116 L161 105 L151 128 L120 137 L96 126Z" fill="#3a3348" opacity=".8"/>
+          <path d="M81 115 L108 127 L92 144 L72 137Z" fill="#252337" stroke="#5e5367" strokeWidth="1.5"/>
+          {/* back sword */}
+          <path d="M172 108 L231 38" stroke="#080910" strokeWidth="9" strokeLinecap="round"/>
+          <path d="M174 106 L234 34" stroke="url(#arashi-steel)" strokeWidth="3.2" strokeLinecap="round"/>
+          <path d="M165 113 L181 96" stroke="#a58a63" strokeWidth="5" strokeLinecap="round"/>
+          {/* front blade */}
+          <path d="M58 172 L10 214" stroke="#0a0b12" strokeWidth="8" strokeLinecap="round"/>
+          <path d="M59 170 L8 216" stroke="url(#arashi-steel)" strokeWidth="2.8" strokeLinecap="round"/>
         </motion.g>
-        <motion.g style={{opacity:tuck}} className="shinobi-pose">
-          <path d="M98 63 Q117 48 137 64 L126 101 L97 100Z" fill="url(#shinobi-cloth)"/>
-          <path d="M103 94 Q77 77 72 57 L83 48 Q108 64 128 82 L142 104 L119 119Z" fill="#101116"/>
-          <path d="M123 95 Q147 78 163 87 L158 102 L133 117 L117 111Z" fill="#08090d"/>
-          <path d="M107 100 Q91 119 105 139 L123 143 L132 116Z" fill="#15161c"/>
-          <path d="M132 101 Q154 110 148 133 L132 145 L119 121Z" fill="#090a0e"/>
-          <path d="M107 43 Q110 21 130 22 Q151 23 151 44 L137 60 L113 56Z" fill="#08090d"/>
-          <path d="M114 42 L148 37 L146 45 L115 50Z" fill="#a92631"/>
+        {/* compact tucked somersault */}
+        <motion.g style={{opacity:tuck}} className="arashi-pose">
+          <path d="M102 76 Q132 48 160 70 L174 101 L149 128 L105 120 L83 98Z" fill="url(#arashi-cloth)" stroke="#5d5268" strokeWidth="2"/>
+          <path d="M108 72 Q112 37 145 34 Q175 36 183 68 L162 93 L128 95Z" fill="url(#arashi-hood)" stroke="#79677f" strokeWidth="2"/>
+          <path d="M119 76 L151 68 L171 76 L158 89 L126 88Z" fill="#090b12"/>
+          <path d="M125 81 L146 75 L139 84 L123 86Z M151 77 L169 79 L156 85 L145 83Z" fill="#f4bd65" filter="url(#arashi-glow)"/>
+          <path d="M101 111 Q69 92 81 67 L99 60 Q112 88 139 91 L154 112 L137 133Z" fill="#1c1b2b" stroke="#51475e" strokeWidth="2"/>
+          <path d="M144 111 Q180 95 191 119 L181 137 Q159 128 143 145 L125 130Z" fill="#10111b" stroke="#51475e" strokeWidth="2"/>
+          <path d="M111 124 Q92 145 110 163 L133 164 L145 140Z M146 126 Q165 143 151 164 L133 171 L130 145Z" fill="#252236" stroke="#655970" strokeWidth="2"/>
+          <path d="M174 102 L224 48" stroke="url(#arashi-steel)" strokeWidth="3.5" strokeLinecap="round"/>
         </motion.g>
-        <motion.g style={{opacity:kick}} className="shinobi-pose">
-          <path d="M99 62 Q118 49 137 64 L127 103 L96 101Z" fill="url(#shinobi-cloth)"/>
-          <path d="M119 91 L155 75 L193 55 L205 61 L197 75 L159 99 L128 116Z" fill="#090a0e"/>
-          <path d="M193 55 L211 48 L217 54 L202 68Z" fill="#17181e"/>
-          <path d="M101 93 L74 113 L48 112 L35 121 L47 132 L84 127 L119 108Z" fill="#101116"/>
-          <path d="M106 69 L79 54 L57 36 L50 44 L73 75 L101 89Z" fill="#101116"/>
-          <path d="M107 42 Q110 20 130 22 Q151 23 151 44 L137 60 L113 56Z" fill="#08090d"/>
-          <path d="M114 42 L148 37 L146 45 L115 50Z" fill="#a92631"/>
+        {/* extended aerial kick */}
+        <motion.g style={{opacity:kick}} className="arashi-pose">
+          <path d="M101 79 Q124 50 153 67 L171 105 L145 133 L101 124 L83 100Z" fill="url(#arashi-cloth)" stroke="#5c5268" strokeWidth="2"/>
+          <path d="M109 76 Q115 40 145 36 Q174 38 183 68 L161 94 L129 97Z" fill="url(#arashi-hood)" stroke="#77647c" strokeWidth="2"/>
+          <path d="M119 78 L150 69 L170 78 L158 90 L125 89Z" fill="#080a11"/>
+          <path d="M125 82 L146 76 L138 85 L123 87Z M151 78 L169 80 L157 86 L145 84Z" fill="#f4bd65" filter="url(#arashi-glow)"/>
+          <path d="M147 112 L181 93 L211 57 L228 62 L219 83 L188 119 L157 138Z" fill="#171725" stroke="#554b61" strokeWidth="2"/>
+          <path d="M211 58 L239 43 L247 52 L229 72Z" fill="#292638" stroke="#6c6074" strokeWidth="1.5"/>
+          <path d="M102 111 L73 132 L43 127 L29 139 L47 151 L85 147 L119 128Z" fill="#11121d" stroke="#4c455a" strokeWidth="2"/>
+          <path d="M113 125 L91 155 L72 169 L54 166 L62 151 L91 126Z" fill="#242236" stroke="#5a5065" strokeWidth="2"/>
+          <path d="M173 106 L228 49" stroke="url(#arashi-steel)" strokeWidth="3.5" strokeLinecap="round"/>
         </motion.g>
-        <motion.g style={{opacity:land}} className="shinobi-pose">
-          <path d="M98 70 Q116 57 137 70 L129 111 L95 108Z" fill="url(#shinobi-cloth)"/>
-          <path d="M103 103 L88 134 L65 148 L52 148 L57 136 L82 115 L96 94Z" fill="#090a0e"/>
-          <path d="M124 104 L145 128 L166 132 L170 142 L151 145 L126 132 L112 112Z" fill="#111217"/>
-          <path d="M100 78 L76 98 L57 99 L53 91 L78 74 L101 66Z" fill="#111217"/>
-          <path d="M129 77 L150 91 L171 86 L176 94 L151 108 L127 98Z" fill="#111217"/>
-          <path d="M106 49 Q108 28 129 29 Q149 30 149 50 L136 65 L112 61Z" fill="#08090d"/>
-          <path d="M112 48 L146 44 L145 52 L113 57Z" fill="#a92631"/>
+        {/* landing silhouette */}
+        <motion.g style={{opacity:land}} className="arashi-pose">
+          <path d="M100 80 Q122 54 151 70 L164 110 L143 141 L100 129 L81 105Z" fill="url(#arashi-cloth)" stroke="#5c5268" strokeWidth="2"/>
+          <path d="M108 78 Q113 42 145 39 Q174 40 182 70 L160 96 L128 98Z" fill="url(#arashi-hood)" stroke="#77647c" strokeWidth="2"/>
+          <path d="M118 80 L150 72 L169 80 L156 92 L124 91Z" fill="#080a11"/>
+          <path d="M124 84 L145 78 L138 87 L122 89Z M151 80 L168 82 L156 88 L145 86Z" fill="#f4bd65" filter="url(#arashi-glow)"/>
+          <path d="M103 117 L79 145 L48 159 L39 174 L60 179 L99 160 L128 137Z" fill="#171725" stroke="#554b61" strokeWidth="2"/>
+          <path d="M144 123 L163 149 L190 159 L190 174 L169 177 L139 159 L122 139Z" fill="#10111b" stroke="#554b61" strokeWidth="2"/>
+          <path d="M90 99 L62 114 L44 111 L39 101 L65 87 L101 83Z" fill="#242236" stroke="#5b5065" strokeWidth="2"/>
+          <path d="M154 101 L180 112 L201 103 L207 114 L181 130 L151 119Z" fill="#191a27" stroke="#5b5065" strokeWidth="2"/>
+          <path d="M174 109 L228 53" stroke="url(#arashi-steel)" strokeWidth="3.5" strokeLinecap="round"/>
         </motion.g>
-        <path d="M151 69 L185 28" stroke="#aeb4bd" strokeWidth="3" strokeLinecap="round"/><path d="M181 24 L192 17" stroke="#d9dde1" strokeWidth="2" strokeLinecap="round"/>
       </svg>
       <span className="shinobi-impact" />
     </motion.div>
