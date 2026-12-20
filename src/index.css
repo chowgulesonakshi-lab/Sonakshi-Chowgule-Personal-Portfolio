@@ -221,3 +221,144 @@ button { font: inherit; }
  .project-visual,.visual-core,.visual-orbit,.skill-chips span { transition: none !important; }
 }
 @media (max-width: 760px) { .scroll-progress { height: 2px; } }
+
+
+/* FUTURE SYSTEM — dark graphite, midnight blue and restrained signal colour. */
+:root {
+  color-scheme: dark;
+  --paper: #0b1018;
+  --white: #121b27;
+  --ink: #e8eef6;
+  --muted: #9aa9b9;
+  --line: rgba(151,177,204,.16);
+  --blue: #69a8ff;
+  --blue-dark: #4387e8;
+  --mint: #8ce6d0;
+}
+html, body, .site-shell { background: #0b1018; color: #e8eef6; }
+body { background: #0b1018; }
+::selection { background: rgba(105,168,255,.35); color: #fff; }
+.site-shell {
+  background:
+    radial-gradient(ellipse at 76% 8%, rgba(39,91,145,.16), transparent 34%),
+    radial-gradient(ellipse at 8% 42%, rgba(33,113,119,.10), transparent 30%),
+    #0b1018;
+}
+.ambient-one { background: radial-gradient(circle,rgba(53,119,190,.20),transparent 70%); }
+.ambient-two { background: radial-gradient(circle,rgba(47,146,132,.13),transparent 70%); }
+.site-header {
+  background: rgba(10,15,23,.86);
+  border-bottom: 1px solid rgba(157,184,211,.12);
+  box-shadow: 0 8px 35px rgba(0,0,0,.14);
+}
+.brand { color: #e6edf5; }
+.brand-mark { color: #08111a; background: #8ce6d0; border-radius: 8px; }
+.main-nav a,.header-cta { color: #a9b7c7; }
+.main-nav a:hover,.main-nav .nav-active,.header-cta:hover { color: #8ce6d0; }
+.header-cta { border-color: rgba(157,184,211,.24); }
+.mobile-menu { color: #e8eef6; }
+.eyebrow { color: #91a4b8; }
+.status-dot { background: #8ce6d0; box-shadow: 0 0 0 4px rgba(140,230,208,.10),0 0 14px rgba(140,230,208,.4); }
+.eyebrow-line,.meta-divider,.scroll-line { background: rgba(157,184,211,.32); }
+.hero h1 { color: #edf3fa; }
+.hero h1 em { color: #83b8ff; }
+.hero-period { color: #8ce6d0; }
+.hero-description,.about-copy p,.work-heading p,.skills-heading p,.contact-copy p { color: #a2b0bf; }
+.hero-meta,.art-topline,.art-bottomline { color: #8192a5; }
+.text-link,.inline-link { color: #d5e1ed; border-color: rgba(157,184,211,.3); }
+.text-link:hover,.inline-link:hover { color: #8ce6d0; border-color: #8ce6d0; }
+.button-primary { color: #07131b; background: #8ce6d0; box-shadow: 0 8px 26px rgba(65,190,168,.13); }
+.button-primary:hover { color: #07131b; background: #a6f1df; box-shadow: 0 12px 30px rgba(65,190,168,.2); }
+.button-dark { color: #eaf2fa; background: #26384a; }
+.button-dark:hover { color: #08111a; background: #8ce6d0; }
+.art-topline,.art-bottomline { color: #91a3b6; }
+.art-composition {
+  background:
+    radial-gradient(circle at 50% 46%,rgba(56,121,176,.24),transparent 34%),
+    linear-gradient(145deg,#17283a,#101c2a 55%,#142d34);
+  border: 1px solid rgba(123,174,211,.22);
+  box-shadow: inset 0 0 80px rgba(26,94,126,.10),0 25px 80px rgba(0,0,0,.22);
+}
+.art-composition::before {
+  opacity: .38;
+  background-image: linear-gradient(rgba(115,177,220,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(115,177,220,.12) 1px,transparent 1px);
+}
+.art-composition::after { background: radial-gradient(circle,rgba(111,190,205,.16),transparent 70%); }
+.art-ring { border-color: rgba(115,190,255,.32); }
+.ring-b { border-color: rgba(140,230,208,.4); }
+.art-monogram { color: #9ac6ff; text-shadow: 0 0 45px rgba(76,154,226,.22),5px 8px 0 rgba(7,17,28,.5); }
+.art-monogram span { color: #8ce6d0; }
+.art-cross { background: rgba(125,186,227,.25); }
+.art-coordinate { color: #9db4c8; }
+.art-pill { color: #b5f3e3; background: rgba(14,34,46,.8); border-color: rgba(140,230,208,.25); backdrop-filter: blur(12px); }
+.intro-band { background: linear-gradient(105deg,#101c28,#12232c 55%,#101923); border-color: rgba(140,230,208,.12); }
+.intro-inner p { color: #dce7f1; }
+.intro-inner em { color: #8ce6d0; }
+.section-index { color: #8ce6d0; }
+.section-aside { color: #74879a; }
+.heading-rule { background: rgba(151,177,204,.17); }
+.about-grid h2,.work-heading h2,.skills-heading h2,.contact-grid h2 { color: #e8eef6; }
+.about-grid h2 em,.work-heading h2 em,.skills-heading h2 em { color: #83b8ff; }
+.about-copy .about-lead { color: #d6e1ec; }
+.facts-row { border-color: rgba(151,177,204,.18); }
+.facts-row > div + div { border-color: rgba(151,177,204,.16); }
+.facts-row span,.recognition-label { color: #8092a5; }
+.facts-row strong { color: #e0e9f2; }
+.facts-row small,.recognition span { color: #8e9eae; }
+.recognition strong { color: #e6edf5; }
+.recognition-label { color: #8ce6d0; }
+.work { background: linear-gradient(180deg,#101923,#111d29); border-color: rgba(151,177,204,.12); }
+.project-filters { border-color: rgba(151,177,204,.16); }
+.project-filters button { color: #8c9daf; }
+.project-filters button span { color: #6e8194; }
+.project-filters button:hover,.project-filters button.filter-active { color: #9ac6ff; background: #1a2a3a; border-color: rgba(105,168,255,.26); }
+.project-card { border-color: rgba(151,177,204,.16); }
+.project-visual { border-color: rgba(151,177,204,.18); box-shadow: inset 0 0 55px rgba(0,0,0,.10); }
+.visual-finance { background: radial-gradient(circle at 50% 45%,#24564f,#163b3b 58%,#10232c); }
+.visual-sentinel { background: radial-gradient(circle at 50% 45%,#294d7c,#1b3150 58%,#111e30); }
+.visual-cloud { background: radial-gradient(circle at 50% 45%,#4a536b,#29384c 58%,#151f2c); }
+.visual-grid { background-image: linear-gradient(rgba(151,196,225,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(151,196,225,.12) 1px,transparent 1px); }
+.visual-orbit { border-color: rgba(158,207,235,.38); }
+.orbit-two { border-color: rgba(140,230,208,.48); }
+.visual-core { color: #a8e9dd; background: rgba(8,20,30,.82); border: 1px solid rgba(140,230,208,.24); box-shadow: 0 20px 50px rgba(0,0,0,.28),0 0 35px rgba(76,175,165,.10); }
+.visual-index,.visual-caption { color: rgba(205,224,238,.7); }
+.project-top { color: #8194a8; }
+.project-summary { color: #d5e0eb; }
+.project-story { color: #9baaba; }
+.project-details { border-color: rgba(151,177,204,.16); }
+.project-details small { color: #8092a5; }
+.project-details strong { color: #dce6ef; }
+.project-features li { color: #a8b5c3; }
+.project-features li::before { background: #8ce6d0; box-shadow: 0 0 8px rgba(140,230,208,.25); }
+.build-note { background: rgba(24,37,49,.8); border-left-color: #d2b47b; color: #a9b4be; }
+.build-note strong { color: #e1d0ac; }
+.tech-list span,.skill-chips span { color: #aab9c8; background: rgba(19,31,43,.75); border-color: rgba(151,177,204,.18); }
+.skill-group { background: linear-gradient(145deg,#15212e,#111b27); border-color: rgba(151,177,204,.16); }
+.skill-group:hover { border-color: rgba(140,230,208,.4); box-shadow: 0 18px 45px rgba(0,0,0,.22); }
+.skill-group-top { color: #8ce6d0; }
+.skill-group-top span,.skill-group small { color: #7f91a4; }
+.skill-group h3 { color: #e4edf5; }
+.skill-chips span { background: rgba(8,17,26,.45); }
+.skill-chips span:hover { color: #9bf0dc; background: rgba(39,100,100,.2); border-color: rgba(140,230,208,.4); }
+.learning-note { background: rgba(31,69,67,.26); border: 1px solid rgba(140,230,208,.12); color: #a8c6c1; }
+.learning-note svg,.learning-note strong { color: #8ce6d0; }
+.contact { background: linear-gradient(135deg,#101b28,#111f2c 55%,#10272c); border-top: 1px solid rgba(140,230,208,.16); }
+.contact .section-heading .heading-rule { background: rgba(151,177,204,.18); }
+.contact .section-index,.contact-kicker { color: #8ce6d0; }
+.contact .section-aside { color: #8195a7; }
+.contact-grid h2 { color: #edf3fa; }
+.contact-grid h2 em { color: #9ac6ff; }
+.contact-github { color: #c6d3df; }
+.contact-github:hover { color: #8ce6d0; }
+.footer { border-color: rgba(151,177,204,.16); color: #8294a6; }
+.footer .brand { color: #e8eef6; }
+.footer .brand-mark { background: #8ce6d0; color: #07131b; }
+.footer > a:not(.brand) { color: #c7d4df; }
+.main-nav a::after { background: #8ce6d0; }
+.scroll-progress { background: linear-gradient(90deg,#6da8ff,#8ce6d0); box-shadow: 0 1px 12px rgba(105,168,255,.28); }
+@media (max-width:760px) {
+  .main-nav { background: rgba(10,15,23,.98); border-color: rgba(151,177,204,.16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-shell { scroll-behavior: auto; }
+}
