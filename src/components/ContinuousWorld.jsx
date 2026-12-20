@@ -93,8 +93,8 @@ function ContinuousWorld() {
   })
 
   // Continuous Atmospheric Color Evolution (never abrupt swaps)
-  const violetWash = useTransform(p, [0, 0.25, 0.52, 0.78, 1], [0.08, 0.14, 0.42, 0.34, 0.14])
-  const emberHorizon = useTransform(p, [0, 0.32, 0.52, 0.68, 0.9, 1], [0, 0, 0.28, 0.06, 0.16, 0.22])
+  const violetWash = useTransform(p, [0, 0.25, 0.52, 0.78, 1], [0.06, 0.1, 0.2, 0.16, 0.08])
+  const emberHorizon = useTransform(p, [0, 0.32, 0.52, 0.68, 0.9, 1], [0, 0, 0.12, 0.04, 0.1, 0.12])
 
   // Stars & Constellations — crispest on the Elevated Mountain Ridge
   const starsOpacity = useTransform(p, [0, 0.18, 0.36, 0.55, 0.74, 0.88, 1], [0.28, 0.12, 0.2, 0.55, 0.95, 0.68, 0.52])
@@ -137,9 +137,13 @@ function ContinuousWorld() {
   const valleyFgOpacity = useTransform(p, [0, 0.16, 0.28], [1, 0.6, 0])
   const valleyFgY = useTransform(p, [0, 0.28], ['0vh', '-10vh'])
 
-  // Drifting Fog Layers
+  // Drifting Fog and persistent cloud ribbons create depth between the locations.
   const fogShiftA = useTransform(p, [0, 1], ['-6%', '10%'])
   const fogShiftB = useTransform(p, [0, 1], ['8%', '-12%'])
+  const cloudDriftA = useTransform(p, [0, 0.5, 1], ['-5vw', '3vw', '-4vw'])
+  const cloudDriftB = useTransform(p, [0, 0.5, 1], ['5vw', '-4vw', '6vw'])
+  const cloudLift = useTransform(p, [0, 0.5, 1], ['2vh', '-3vh', '1vh'])
+  const cloudOpacity = useTransform(p, [0, 0.18, 0.42, 0.7, 1], [0.28, 0.48, 0.3, 0.5, 0.34])
 
   const motes = useMemo(() => {
     return Array.from({ length: 18 }, (_, i) => {
@@ -267,6 +271,20 @@ function ContinuousWorld() {
       {/* 06. Drifting Valley Fog Layers */}
       <motion.div className="world-fog fog-a" style={reduce ? undefined : { x: fogShiftA }} />
       <motion.div className="world-fog fog-b" style={reduce ? undefined : { x: fogShiftB }} />
+
+      {/* Persistent cloud bands bridge each location instead of resetting the backdrop. */}
+      <motion.div
+        className="world-cloud-ribbon cloud-ribbon-high"
+        style={reduce ? { opacity: 0.2 } : { x: cloudDriftA, y: cloudLift, opacity: cloudOpacity }}
+      />
+      <motion.div
+        className="world-cloud-ribbon cloud-ribbon-mid"
+        style={reduce ? { opacity: 0.16 } : { x: cloudDriftB, y: cloudLift, opacity: cloudOpacity }}
+      />
+      <motion.div
+        className="world-cloud-ribbon cloud-ribbon-low"
+        style={reduce ? { opacity: 0.12 } : { x: cloudDriftA, y: cloudLift, opacity: cloudOpacity }}
+      />
 
       {/* 07. HERO Foreground Framing: Distant Torii & Pine Silhouette */}
       <motion.div
