@@ -31,10 +31,10 @@ function KamuiHero() {
   const moonY = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
   const farMtnY = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
   const midMtnY = useTransform(scrollYProgress, [0, 1], ['0%', '6%'])
-  const ninjaX = useTransform(scrollYProgress, [0, .18, .38, .58, .8, 1], ['0px', '72px', '166px', '252px', '340px', '430px'])
-  const ninjaY = useTransform(scrollYProgress, [0, .12, .28, .44, .6, .78, 1], ['0px', '-82px', '-12px', '-104px', '-20px', '-88px', '-145px'])
-  const ninjaRotation = useTransform(scrollYProgress, [0, .18, .38, .58, .8, 1], [0, 0, 360, 540, 720, 900])
-  const ninjaScale = useTransform(scrollYProgress, [0, .12, .22, .38, .5, .66, .8, 1], [1, .9, 1.08, .88, 1.06, .9, 1.08, .94])
+  const ninjaX = useTransform(scrollYProgress, [0, .16, .34, .52, .72, 1], ['0px', '44px', '118px', '176px', '242px', '286px'])
+  const ninjaY = useTransform(scrollYProgress, [0, .12, .25, .39, .54, .7, .86, 1], ['0px', '-42px', '-8px', '-86px', '-22px', '-68px', '-10px', '-36px'])
+  const ninjaRotation = useTransform(scrollYProgress, [0, .18, .34, .52, .72, .88, 1], [-8, -4, -150, -360, -385, -520, -540])
+  const ninjaScale = useTransform(scrollYProgress, [0, .12, .22, .38, .5, .66, .8, 1], [.78, .72, .82, .68, .8, .7, .8, .72])
   const contentY = useTransform(scrollYProgress, [0, 1], ['0px', '42px'])
   const contentOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0])
 
@@ -455,7 +455,7 @@ function KamuiHero() {
           className="hero-ninja-wrap"
           style={reduce ? undefined : { x: ninjaX, y: ninjaY, rotate: ninjaRotation, scale: ninjaScale }}
         >
-          <motion.svg viewBox="0 0 260 220" className="hero-ninja-svg" animate={reduce ? undefined : { y: [0, -10, 0, -6, 0], rotate: [0, -5, 5, -3, 0] }} transition={{ duration: 1.25, repeat: Infinity, ease: "easeInOut" }}>
+          <motion.svg viewBox="0 0 260 220" className="hero-ninja-svg">
             <defs>
               <linearGradient id="scarfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#1d1838" />
@@ -490,11 +490,13 @@ function KamuiHero() {
               {/* Back Extended Leg */}
               <path
                 d="M118,122 L88,150 L54,160 L48,170 L66,170 L98,162 L134,132 Z"
+                className="ninja-leg-back"
                 fill="#110e24"
               />
               {/* Back Arm Reaching for Balance */}
               <path
                 d="M138,88 L108,74 L84,60 L78,68 L104,88 L134,102 Z"
+                className="ninja-arm-back"
                 fill="#17122e"
               />
               {/* Torso pitched dynamically forward */}
@@ -505,6 +507,7 @@ function KamuiHero() {
               {/* Front Bent Knee & Shin */}
               <path
                 d="M144,116 L186,120 L174,158 L160,156 L168,130 L138,130 Z"
+                className="ninja-leg-front"
                 fill="url(#ninjaBody)"
               />
               {/* Front Foot wrap */}
@@ -515,6 +518,7 @@ function KamuiHero() {
               {/* Forward Arm angled for balance */}
               <path
                 d="M162,88 L194,76 L218,86 L216,96 L190,88 L162,102 Z"
+                className="ninja-arm-front"
                 fill="url(#ninjaBody)"
               />
               {/* Subtle forearm wrap accent */}
