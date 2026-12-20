@@ -1390,3 +1390,165 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =====================================================
+   CONTINUOUS WORLD REFINEMENT
+   Shared atmospheric layers keep every chapter in one landscape.
+   ===================================================== */
+.world-sky-base::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(137, 151, 190, 0.075), transparent 48%),
+    linear-gradient(180deg, rgba(5, 7, 12, 0.04), transparent 38%, rgba(5, 7, 12, 0.24));
+  pointer-events: none;
+}
+
+.world-cloud-ribbon {
+  position: absolute;
+  left: -24%;
+  width: 148%;
+  height: clamp(110px, 19vh, 230px);
+  border-radius: 50%;
+  filter: blur(24px);
+  pointer-events: none;
+  will-change: transform, opacity;
+  mix-blend-mode: screen;
+}
+
+.world-cloud-ribbon::before,
+.world-cloud-ribbon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.world-cloud-ribbon::before {
+  background:
+    radial-gradient(ellipse at 18% 54%, rgba(174, 185, 213, 0.2), transparent 34%),
+    radial-gradient(ellipse at 48% 42%, rgba(133, 145, 178, 0.16), transparent 39%),
+    radial-gradient(ellipse at 78% 58%, rgba(188, 194, 216, 0.18), transparent 32%);
+}
+
+.world-cloud-ribbon::after {
+  inset: 28% 8%;
+  background: radial-gradient(ellipse, rgba(190, 198, 220, 0.12), transparent 68%);
+  filter: blur(18px);
+}
+
+.cloud-ribbon-high {
+  top: 27%;
+  transform: rotate(-5deg);
+}
+
+.cloud-ribbon-mid {
+  top: 47%;
+  height: clamp(130px, 22vh, 260px);
+  filter: blur(32px);
+  opacity: 0.72;
+}
+
+.cloud-ribbon-low {
+  top: 66%;
+  height: clamp(100px, 15vh, 190px);
+  filter: blur(38px);
+  opacity: 0.55;
+}
+
+.world-fog {
+  filter: blur(54px);
+}
+
+.world-moon-disc {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.98) 0%, rgba(229, 233, 242, 0.96) 35%, rgba(178, 188, 210, 0.96) 76%, #8994ad 100%);
+}
+
+.world-moon-texture {
+  opacity: 0.28;
+  background:
+    radial-gradient(ellipse at 64% 40%, rgba(55, 62, 82, 0.62) 0%, transparent 24%),
+    radial-gradient(ellipse at 30% 62%, rgba(55, 62, 82, 0.5) 0%, transparent 19%),
+    radial-gradient(ellipse at 52% 72%, rgba(55, 62, 82, 0.4) 0%, transparent 17%),
+    radial-gradient(ellipse at 72% 76%, rgba(55, 62, 82, 0.28) 0%, transparent 13%);
+}
+
+.chapter {
+  isolation: isolate;
+}
+
+.chapter::before,
+.chapter::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: clamp(72px, 11vh, 150px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.chapter::before {
+  top: 0;
+  background: linear-gradient(180deg, rgba(9, 11, 16, 0.14), transparent);
+}
+
+.chapter::after {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(9, 11, 16, 0.18), transparent);
+}
+
+.chapter-about,
+.chapter-projects,
+.chapter-skills,
+.chapter-contact {
+  position: relative;
+}
+
+.hero-inner,
+.about-layout,
+.chapter-head-split,
+.filter-bar,
+.project-stream,
+.approach-band,
+.skills-columns,
+.skill-inscription,
+.contact-inner,
+.world-footer {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 820px) {
+  .world-cloud-ribbon {
+    left: -42%;
+    width: 184%;
+    filter: blur(30px);
+  }
+
+  .cloud-ribbon-high {
+    top: 31%;
+  }
+
+  .cloud-ribbon-mid {
+    top: 52%;
+  }
+
+  .cloud-ribbon-low {
+    top: 72%;
+  }
+
+  .world-moon-anchor {
+    width: clamp(112px, 28vw, 150px);
+    height: clamp(112px, 28vw, 150px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-cloud-ribbon {
+    will-change: auto;
+  }
+}
+
