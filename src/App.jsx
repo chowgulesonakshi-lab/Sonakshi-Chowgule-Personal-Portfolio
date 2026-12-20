@@ -202,6 +202,20 @@ function App() {
         <section className="skills section-wrap section-block" id="skills">
           <div className="section-heading"><span className="section-index">03 / TOOLKIT</span><span className="heading-rule" /><span className="section-aside">TOOLS I BUILD WITH</span></div>
           <div className="skills-heading"><Reveal><h2>Strong foundations.<br /><em>Always learning.</em></h2></Reveal><Reveal delay={.1}><p>I value fundamentals first, then choose tools that fit the problem. My current toolkit spans backend development, modern interfaces, databases, and the foundations of cloud and DevOps workflows.</p></Reveal></div>
+          <Reveal className="visual-triptych">
+            <figure className="visual-tile tile-wide">
+              <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=82" alt="Geometric architectural structure seen from below" loading="lazy" />
+              <figcaption><span>01 / STRUCTURE</span><b>Think in systems.</b></figcaption>
+            </figure>
+            <figure className="visual-tile">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=82" alt="A focused software development workspace" loading="lazy" />
+              <figcaption><span>02 / PROCESS</span><b>Make it work.</b></figcaption>
+            </figure>
+            <figure className="visual-tile">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=82" alt="Detailed electronic circuit board components" loading="lazy" />
+              <figcaption><span>03 / DETAIL</span><b>Know the layers.</b></figcaption>
+            </figure>
+          </Reveal>
           <div className="skill-groups">{skills.map((group, i) => { const Icon = group.icon; return <Reveal className="skill-group" key={group.title} delay={i * .08}><div className="skill-group-top"><Icon size={20} /><span>0{i + 1}</span></div><h3>{group.title}</h3><small>{group.sub}</small><div className="skill-chips">{group.items.map(item => <span key={item}>{item}</span>)}</div></Reveal> })}</div>
           <div className="learning-note"><Code2 size={17} /><span><strong>Current approach</strong> — strengthen core CS, write maintainable code, test assumptions, and keep shipping projects.</span></div>
         </section>
