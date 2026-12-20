@@ -46,8 +46,6 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [active, setActive] = useState('home')
   const [filter, setFilter] = useState('ALL')
-  const [spaceTilt, setSpaceTilt] = useState({ x: 0, y: 0 })
-  const [spaceMode, setSpaceMode] = useState(0)
   const visibleProjects = filter === 'ALL' ? projects : projects.filter(p => p.category === filter)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll()
@@ -99,42 +97,6 @@ function App() {
               <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
-          <Reveal className="hero-art hero-artwork impossible-space" delay={.18}>
-            <div className="space-topline"><span><i /> STUDY / 001</span><span>AN EXERCISE IN PERSPECTIVE</span></div>
-            <div
-              className={`impossible-scene scene-mode-${spaceMode}`}
-              style={{ '--space-x': `${spaceTilt.x}deg`, '--space-y': `${spaceTilt.y}deg` }}
-              onPointerMove={event => {
-                if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-                const rect = event.currentTarget.getBoundingClientRect()
-                const x = (event.clientX - rect.left) / rect.width - .5
-                const y = (event.clientY - rect.top) / rect.height - .5
-                setSpaceTilt({ x: y * -9, y: x * 11 })
-              }}
-              onPointerLeave={() => setSpaceTilt({ x: 0, y: 0 })}
-              aria-label="Interactive impossible architecture. Select a perspective to transform the structure."
-            >
-              <div className="space-horizon" />
-              <div className="space-floor" />
-              <div className="space-architecture" aria-hidden="true">
-                <div className="arch-shadow" />
-                <div className="arch-platform platform-back" />
-                <div className="arch-platform platform-mid" />
-                <div className="arch-platform platform-front" />
-                <div className="arch-pillar pillar-one" />
-                <div className="arch-pillar pillar-two" />
-                <div className="arch-pillar pillar-three" />
-                <div className="arch-light light-one" />
-                <div className="arch-light light-two" />
-              </div>
-              <button className="space-hotspot hotspot-one" onClick={() => setSpaceMode(0)} aria-label="View the first perspective"><span>01</span></button>
-              <button className="space-hotspot hotspot-two" onClick={() => setSpaceMode(1)} aria-label="View the second perspective"><span>02</span></button>
-              <button className="space-hotspot hotspot-three" onClick={() => setSpaceMode(2)} aria-label="View the third perspective"><span>03</span></button>
-              <div className="space-side-note">FORM / LIGHT / DEPTH</div>
-              <div className="space-caption"><span>FIG. 0{spaceMode + 1}</span><strong>{['A DIFFERENT WAY THROUGH', 'THE SHAPE OF A SYSTEM', 'PERSPECTIVE IS RELATIVE'][spaceMode]}</strong></div>
-            </div>
-            <div className="space-foot"><span>MOVE TO EXPLORE</span><span>SELECT A POINT TO SHIFT THE VIEW <b>↗</b></span></div>
-          </Reveal>
           <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
         </section>
 
