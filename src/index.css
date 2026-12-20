@@ -1429,3 +1429,35 @@ html[data-theme="light"] .visual-tile img { filter:saturate(.62) brightness(.88)
   .project-story,.project-features li,.project-details strong,.build-note { font-size: 14px; }
   .footer { font-size: 10px; }
 }
+
+
+/* DARK ACCENT REFINEMENT — replace the cool blue with a clear warm signal. */
+html[data-theme="dark"] {
+  --blue: #ff9b73;
+  --blue-dark: #e77f59;
+}
+html[data-theme="dark"] .scroll-progress {
+  background: linear-gradient(90deg, #ff9b73 0%, #d4f56a 100%);
+  box-shadow: 0 1px 12px rgba(255, 155, 115, .24);
+}
+html[data-theme="dark"] .main-nav a::after,
+html[data-theme="dark"] .section-index,
+html[data-theme="dark"] .recognition-label,
+html[data-theme="dark"] .skill-group-top,
+html[data-theme="dark"] .contact .section-index,
+html[data-theme="dark"] .contact-kicker,
+html[data-theme="dark"] .contact-grid h2 em,
+html[data-theme="dark"] .contact-github:hover {
+  color: #ff9b73;
+}
+html[data-theme="dark"] .main-nav a::after,
+html[data-theme="dark"] .project-features li::before {
+  background-color: #ff9b73;
+}
+html[data-theme="dark"] .header-cta:hover,
+html[data-theme="dark"] .text-link:hover,
+html[data-theme="dark"] .inline-link:hover,
+html[data-theme="dark"] .skill-group:hover {
+  border-color: rgba(255, 155, 115, .58);
+}
+html[data-theme="dark"] .theme-toggle:focus-visible { outline-color: #ff9b73; }
