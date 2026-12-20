@@ -128,7 +128,7 @@ function App() {
   const close = () => setMenuOpen(false)
 
   return (
-    <main className="portfolio-main">\n      <ScrollShinobi />
+    <main className="portfolio-main">
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
 
       {/* Glass Twilight Navigation */}
