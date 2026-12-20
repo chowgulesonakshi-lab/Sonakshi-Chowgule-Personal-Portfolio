@@ -553,3 +553,20 @@ html,body,.site-shell { background: #0b0b10; color: #f0edf6; }
   .hero-photo-frame { min-height: 360px; height: min(112vw, 480px); }
   .hero-meta { flex-wrap: wrap; row-gap: 10px; margin-top: 38px; }
 }
+
+
+/* HERO PHOTO REMOVED — give the introduction the full hero canvas. */
+.hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+.hero-copy {
+  width: min(100%, 850px);
+}
+.hero-art,
+.hero-photo-frame,
+.hero-podium-photo {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+}
