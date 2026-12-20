@@ -84,23 +84,30 @@ function App() {
           <div className="hero-copy">
             <Reveal className="eyebrow"><span className="status-dot" /> BACKEND · SOFTWARE · FULL-STACK · DEVOPS <span className="eyebrow-line" /></Reveal>
             <Reveal delay={.08}>
-              <h1>Hi, I’m<br /><em>Sonakshi Chowgule</em></h1>
+              <h1>Building the<br /><em>logic behind</em><br />what matters<span className="hero-period">.</span></h1>
             </Reveal>
             <Reveal delay={.16}>
-              <p className="hero-description">A computer science student building scalable, intelligent, and impactful software — across backend engineering, full-stack development, and cloud systems.</p>
+              <p className="hero-description">I'm Sonakshi — a computer science student exploring backend engineering, full-stack products, cloud infrastructure, and the systems that bring software to life.</p>
             </Reveal>
             <Reveal delay={.24} className="hero-actions">
               <a className="button button-primary" href="#work">Explore my work <ArrowDownRight size={17} /></a>
-              <a className="text-link" href="#about">About me <ArrowUpRight size={15} /></a>
+              <a className="text-link" href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer">GitHub profile <ArrowUpRight size={15} /></a>
             </Reveal>
             <Reveal delay={.3} className="hero-meta">
               <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
-          <Reveal className="hero-art hero-photo" delay={.18}>
-            <div className="hero-photo-glow" aria-hidden="true" />
-            <img src="/images/sonakshi-podium-hero.webp" alt="Sonakshi speaking at a podium with a microphone" />
-            <div className="hero-photo-caption"><span>CODE · INNOVATE · BUILD · GROW</span><span>MIT-WPU / CSE</span></div>
+          <Reveal className="hero-art" delay={.18} style={{ y: heroLift, scale: heroScale }}> 
+            <div className="art-topline"><span>ENGINEERING / PORTFOLIO</span><span>2026 — 2028</span></div>
+            <div className="art-composition">
+              <motion.div className="art-ring ring-a" style={{ rotate: ringRotation }} /><motion.div className="art-ring ring-b" style={{ rotate: ringRotation }} />
+              <div className="art-cross cross-a" /><div className="art-cross cross-b" />
+              <div className="art-monogram">S<span>.</span></div>
+              <div className="art-coordinate coord-a">18°31' N<br />73°51' E</div>
+              <div className="art-coordinate coord-b">SYSTEMS<br />THINKING</div>
+              <div className="art-pill"><Sparkles size={13} /> CURIOUS BY DESIGN</div>
+            </div>
+            <div className="art-bottomline"><span>DESIGN WITH PURPOSE</span><span>01 / 05</span></div>
           </Reveal>
           <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
         </section>
