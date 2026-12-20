@@ -83,7 +83,7 @@ function BambooStalks({ side = 'left' }) {
   )
 }
 
-function ContinuousWorld() {
+function ContinuousWorld({ sectionRefs = {} }) {
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll()
   const p = useSpring(scrollYProgress, {
@@ -112,26 +112,45 @@ function ContinuousWorld() {
   const midMtnY = useTransform(p, [0, 0.3, 0.6, 0.8, 1], ['0vh', '12vh', '10vh', '20vh', '4vh'])
   const midMtnOpacity = useTransform(p, [0, 0.24, 0.45, 0.75, 0.9, 1], [0.95, 0.3, 0.55, 0.38, 0.75, 0.9])
 
-  // Bamboo Forest (About: 0.14 -> 0.44) — glides in from sides, then parts to reveal Fortress
-  const bambooOpacity = useTransform(p, [0.06, 0.2, 0.34, 0.48], [0, 0.96, 0.96, 0])
-  const bambooLeftX = useTransform(p, [0.06, 0.22, 0.36, 0.5], ['-36%', '0%', '-4%', '-44%'])
-  const bambooRightX = useTransform(p, [0.06, 0.22, 0.36, 0.5], ['36%', '0%', '4%', '44%'])
-  const bambooY = useTransform(p, [0.06, 0.5], ['4vh', '-8vh'])
-  const shaftsOpacity = useTransform(p, [0.14, 0.26, 0.38, 0.5], [0, 0.55, 0.42, 0])
+  // Each environment is anchored to its real section, not a guessed page percentage.
+  // This keeps transitions aligned when copy, projects or viewport height changes.
+  const { scrollYProgress: aboutProgress } = useScroll({
+    target: sectionRefs.about,
+    offset: ['start end', 'end start'],
+  })
+  const { scrollYProgress: projectsProgress } = useScroll({
+    target: sectionRefs.projects,
+    offset: ['start end', 'end start'],
+  })
+  const { scrollYProgress: skillsProgress } = useScroll({
+    target: sectionRefs.skills,
+    offset: ['start end', 'end start'],
+  })
+  const { scrollYProgress: contactProgress } = useScroll({
+    target: sectionRefs.contact,
+    offset: ['start end', 'end start'],
+  })
 
-  // Ancient Japanese Fortress / Temple (Projects: 0.34 -> 0.68)
-  const fortressOpacity = useTransform(p, [0.32, 0.44, 0.58, 0.72], [0, 0.96, 0.94, 0])
-  const fortressY = useTransform(p, [0.32, 0.52, 0.72], ['14vh', '0vh', '-12vh'])
-  const fortressScale = useTransform(p, [0.32, 0.52, 0.72], [0.96, 1.02, 1.08])
+  // Bamboo enters with the About chapter, then parts as the visitor leaves it.
+  const bambooOpacity = useTransform(aboutProgress, [0, 0.14, 0.82, 1], [0, 0.96, 0.96, 0])
+  const bambooLeftX = useTransform(aboutProgress, [0, 0.2, 0.78, 1], ['-36%', '0%', '-4%', '-44%'])
+  const bambooRightX = useTransform(aboutProgress, [0, 0.2, 0.78, 1], ['36%', '0%', '4%', '44%'])
+  const bambooY = useTransform(aboutProgress, [0, 1], ['4vh', '-8vh'])
+  const shaftsOpacity = useTransform(aboutProgress, [0, 0.2, 0.78, 1], [0, 0.55, 0.42, 0])
 
-  // Elevated Mountain Ridge & Cloud Sea (Skills: 0.60 -> 0.88)
-  const ridgeOpacity = useTransform(p, [0.58, 0.7, 0.8, 0.92], [0, 0.94, 0.92, 0])
-  const ridgeY = useTransform(p, [0.58, 0.74, 0.92], ['16vh', '2vh', '-8vh'])
-  const cloudSeaOpacity = useTransform(p, [0.56, 0.72, 0.85, 0.96], [0, 0.86, 0.7, 0.22])
+  // The fortress grows into view with the actual Projects section.
+  const fortressOpacity = useTransform(projectsProgress, [0, 0.14, 0.84, 1], [0, 0.96, 0.94, 0])
+  const fortressY = useTransform(projectsProgress, [0, 0.5, 1], ['14vh', '0vh', '-12vh'])
+  const fortressScale = useTransform(projectsProgress, [0, 0.5, 1], [0.96, 1.02, 1.08])
 
-  // Peaceful Mountain Clearing & Stone Lantern (Contact: 0.80 -> 1.0)
-  const clearingOpacity = useTransform(p, [0.78, 0.92, 1], [0, 0.96, 1])
-  const clearingY = useTransform(p, [0.78, 1], ['12vh', '0vh'])
+  // The ridge and cloud sea follow the Skills section's actual viewport progress.
+  const ridgeOpacity = useTransform(skillsProgress, [0, 0.14, 0.84, 1], [0, 0.94, 0.92, 0])
+  const ridgeY = useTransform(skillsProgress, [0, 0.5, 1], ['16vh', '2vh', '-8vh'])
+  const cloudSeaOpacity = useTransform(skillsProgress, [0, 0.18, 0.82, 1], [0, 0.86, 0.7, 0.22])
+
+  // The final clearing returns as the Contact section enters the viewport.
+  const clearingOpacity = useTransform(contactProgress, [0, 0.18, 1], [0, 0.96, 1])
+  const clearingY = useTransform(contactProgress, [0, 1], ['12vh', '0vh'])
 
   // Valley Foreground Framing (Hero)
   const valleyFgOpacity = useTransform(p, [0, 0.16, 0.28], [1, 0.6, 0])
