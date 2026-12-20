@@ -570,3 +570,100 @@ html,body,.site-shell { background: #0b0b10; color: #f0edf6; }
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* HERO ART — an abstract signal sculpture in the open half of the canvas. */
+.hero {
+  grid-template-columns: minmax(0, 1.04fr) minmax(320px, .96fr);
+  gap: clamp(24px, 4vw, 72px);
+}
+.hero-copy { width: 100%; }
+.hero-artwork {
+  display: block !important;
+  position: relative;
+  width: 100%;
+  height: clamp(390px, 43vw, 560px);
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(191,174,220,.12);
+  border-radius: 48% 48% 44% 44% / 42% 42% 52% 52%;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(178,154,255,.13),transparent 34%),
+    radial-gradient(ellipse at 52% 52%,rgba(212,245,106,.055),transparent 58%),
+    linear-gradient(145deg,rgba(32,26,44,.62),rgba(13,13,19,.12) 68%);
+  box-shadow: inset 0 0 90px rgba(178,154,255,.045), 0 28px 90px rgba(0,0,0,.18);
+}
+.hero-art-grid {
+  position: absolute; inset: 0; opacity: .38;
+  background-image: linear-gradient(rgba(191,174,220,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(191,174,220,.09) 1px,transparent 1px);
+  background-size: 31px 31px;
+  mask-image: radial-gradient(ellipse at center,#000 12%,transparent 73%);
+}
+.hero-art-halo {
+  position: absolute; left: 50%; top: 49%; border-radius: 50%;
+  transform: translate(-50%,-50%); pointer-events: none;
+}
+.halo-outer {
+  width: 76%; aspect-ratio: 1;
+  border: 1px solid rgba(178,154,255,.24);
+  box-shadow: 0 0 55px rgba(178,154,255,.07), inset 0 0 55px rgba(178,154,255,.035);
+  animation: sculpture-breathe 8s ease-in-out infinite alternate;
+}
+.halo-inner {
+  width: 54%; aspect-ratio: 1;
+  border: 1px dashed rgba(212,245,106,.28);
+  animation: sculpture-turn 38s linear infinite;
+}
+.hero-art-orbit {
+  position: absolute; left: 50%; top: 49%;
+  border: 1px solid rgba(191,174,220,.34);
+  border-radius: 50%; transform: translate(-50%,-50%);
+}
+.orbit-horizontal { width: 94%; height: 35%; transform: translate(-50%,-50%) rotate(-23deg); }
+.orbit-diagonal { width: 82%; height: 48%; transform: translate(-50%,-50%) rotate(56deg); border-color: rgba(212,245,106,.32); }
+.orbit-vertical { width: 42%; height: 88%; transform: translate(-50%,-50%) rotate(22deg); border-color: rgba(178,154,255,.22); }
+.hero-art-core {
+  position: absolute; left: 50%; top: 49%; width: 116px; aspect-ratio: 1;
+  display: grid; place-items: center; transform: translate(-50%,-50%) rotate(-8deg);
+  border: 1px solid rgba(212,245,106,.52); border-radius: 32% 68% 58% 42% / 42% 38% 62% 58%;
+  background: radial-gradient(circle at 35% 28%,rgba(178,154,255,.34),rgba(30,25,41,.96) 66%);
+  box-shadow: 0 0 0 12px rgba(178,154,255,.035),0 0 70px rgba(178,154,255,.16),inset 0 0 25px rgba(212,245,106,.08);
+  animation: sculpture-float 6s ease-in-out infinite;
+}
+.hero-art-core span {
+  color: #e9e1ff; font: 500 30px var(--serif); letter-spacing: -.08em;
+  text-shadow: 0 0 24px rgba(178,154,255,.55);
+}
+.hero-art-node {
+  position: absolute; z-index: 2; width: 9px; height: 9px; border-radius: 50%;
+  background: #d4f56a; box-shadow: 0 0 0 5px rgba(212,245,106,.09),0 0 20px rgba(212,245,106,.65);
+}
+.node-one { left: 19%; top: 31%; }
+.node-two { right: 16%; top: 57%; width: 6px; height: 6px; background: #bba6ff; box-shadow: 0 0 0 5px rgba(187,166,255,.09),0 0 20px rgba(187,166,255,.65); }
+.node-three { left: 31%; bottom: 17%; width: 5px; height: 5px; }
+.hero-art-label,.hero-art-coordinate {
+  position: absolute; color: #a69bb8; font: 8px var(--mono); letter-spacing: 1.25px;
+}
+.label-top { top: 10%; left: 8%; }
+.label-side { top: 46%; right: 3%; writing-mode: vertical-rl; }
+.label-bottom { bottom: 10%; right: 8%; color: #d4f56a; }
+.label-bottom i { font-style: normal; padding-left: 8px; font-size: 13px; }
+.hero-art-coordinate { color: #716a7e; letter-spacing: .8px; }
+.coordinate-one { top: 22%; right: 16%; }
+.coordinate-two { bottom: 21%; left: 12%; }
+@keyframes sculpture-turn { to { transform: translate(-50%,-50%) rotate(360deg); } }
+@keyframes sculpture-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes sculpture-breathe { from { scale: .96; opacity: .72; } to { scale: 1.04; opacity: 1; } }
+@media (max-width: 980px) {
+  .hero { grid-template-columns: minmax(0,1fr) minmax(270px,.8fr); gap: 22px; }
+  .hero-artwork { height: 410px; }
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0,1fr); gap: 30px; }
+  .hero-artwork { width: min(100%,520px); height: min(100vw,430px); margin: 0 auto 20px; }
+  .hero-art-label,.hero-art-coordinate { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art-halo,.hero-art-core { animation: none !important; }
+}
