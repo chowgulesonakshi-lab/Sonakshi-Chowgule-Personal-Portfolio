@@ -115,10 +115,16 @@ export const skills = [
     items: ['PostgreSQL', 'MySQL', 'SQLAlchemy', 'JPA / Hibernate'],
   },
   {
-    title: 'Frontend & delivery',
-    sub: 'INTERFACES · SHIPPING',
+    title: 'Frontend development',
+    sub: 'INTERFACES · EXPERIENCE',
     icon: Layers3,
-    items: ['React', 'JavaScript', 'HTML / CSS', 'Git & GitHub', 'Docker', 'AWS'],
+    items: ['React', 'JavaScript', 'HTML / CSS'],
+  },
+  {
+    title: 'DevOps & cloud',
+    sub: 'CONTAINERS · CI/CD · DELIVERY',
+    icon: Workflow,
+    items: ['Docker', 'Kubernetes', 'Jenkins', 'CI/CD', 'AWS', 'Git & GitHub'],
   },
 ]
 
@@ -136,6 +142,9 @@ export const skillNotes = {
   React: 'Component-driven frontend powering interactive dashboards across KharchaKlick, Sentinel API, and CloudVault2.',
   JavaScript: 'Interactive client logic, async API integration, and smooth state handling across full-stack builds.',
   'HTML / CSS': 'Responsive, accessible layouts with editorial typography, fluid motion, and crisp visual hierarchy.',
+  Kubernetes: 'Container orchestration concepts and deployment manifests explored in the CloudVault2 delivery workflow.',
+  Jenkins: 'Pipeline automation in CloudVault2 for tests, frontend builds, image publishing, and Kubernetes rollout checks.',
+  'CI/CD': 'Building repeatable delivery pipelines that validate changes, package applications, and deploy consistently.',
   'Git & GitHub': 'Clean branch workflows, iterative commits, and public source documentation for every portfolio build.',
   Docker: 'Containerises CloudVault2 with Docker Compose for reproducible local setups and CI/CD image builds.',
   AWS: 'Ongoing cloud fundamentals study alongside Kubernetes and Jenkins deployment pipelines.',
