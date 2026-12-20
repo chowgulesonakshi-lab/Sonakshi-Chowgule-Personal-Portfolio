@@ -1962,3 +1962,15 @@ footer > span {
  .night-world>.work .project-art{min-height:270px}
  .scene-bamboo:after,.scene-ink-mountains:after,.scene-constellation:after{opacity:.5}
 }
+
+
+/* Ninja aerial choreography: independent scarf, body bounce and energy wake. */
+.hero-ninja-wrap{transform-origin:50% 55%;will-change:transform;filter:drop-shadow(0 12px 12px #130d2b66)}
+.hero-ninja-svg{overflow:visible;transform-origin:50% 55%}
+.ninja-scarf{transform-origin:145px 80px;animation:scarfWhip .72s ease-in-out infinite alternate}
+.ninja-scarf-secondary{transform-origin:145px 80px;animation:scarfWhipBack .9s ease-in-out infinite alternate}
+.hero-ninja-wrap:after{content:'';position:absolute;left:22%;right:8%;bottom:8%;height:22px;border-radius:50%;background:radial-gradient(ellipse,#ffc3dc55,transparent 70%);filter:blur(7px);animation:ninjaAura .85s ease-in-out infinite alternate}
+@keyframes scarfWhip{from{transform:rotate(-7deg) skewX(-4deg)}to{transform:rotate(12deg) skewX(8deg) translateY(-5px)}}
+@keyframes scarfWhipBack{from{transform:rotate(8deg) translateY(1px)}to{transform:rotate(-12deg) translateY(-8px)}}
+@keyframes ninjaAura{from{opacity:.25;transform:scaleX(.7)}to{opacity:.8;transform:scaleX(1.2)}}
+@media(prefers-reduced-motion:reduce){.ninja-scarf,.ninja-scarf-secondary,.hero-ninja-wrap:after{animation:none}}
