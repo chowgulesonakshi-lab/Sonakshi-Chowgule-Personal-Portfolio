@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Menu, X,
   Code2, Database, Layers3, Sparkles, Terminal, ExternalLink
@@ -11,11 +11,12 @@ const nav = [
   ['About', '#about'], ['Work', '#work'], ['Skills', '#skills'], ['Contact', '#contact'],
 ]
 
-function Reveal({ children, className = '', delay = 0 }) {
+function Reveal({ children, className = '', delay = 0, style }) {
   const reduce = useReducedMotion()
   return (
     <motion.div
       className={className}
+      style={style}
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
@@ -47,6 +48,10 @@ function App() {
   const [filter, setFilter] = useState('ALL')
   const visibleProjects = filter === 'ALL' ? projects : projects.filter(p => p.category === filter)
   const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const heroLift = useTransform(scrollYProgress, [0, 0.32], [0, reduce ? 0 : -72])
+  const heroScale = useTransform(scrollYProgress, [0, 0.28], [1, reduce ? 1 : 0.94])
+  const ringRotation = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 95])
 
   useEffect(() => {
     const onScroll = () => {
@@ -64,6 +69,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       <div className="ambient ambient-one" aria-hidden="true" />
       <div className="ambient ambient-two" aria-hidden="true" />
       <motion.header className="site-header" initial={reduce ? false : { y: -18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .65, ease }}>
@@ -93,10 +99,10 @@ function App() {
               <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
-          <Reveal className="hero-art" delay={.18}>
+          <Reveal className="hero-art" delay={.18} style={{ y: heroLift, scale: heroScale }}> 
             <div className="art-topline"><span>ENGINEERING / PORTFOLIO</span><span>2026 — 2028</span></div>
             <div className="art-composition">
-              <div className="art-ring ring-a" /><div className="art-ring ring-b" />
+              <motion.div className="art-ring ring-a" style={{ rotate: ringRotation }} /><motion.div className="art-ring ring-b" style={{ rotate: ringRotation }} />
               <div className="art-cross cross-a" /><div className="art-cross cross-b" />
               <div className="art-monogram">S<span>.</span></div>
               <div className="art-coordinate coord-a">18°31' N<br />73°51' E</div>
