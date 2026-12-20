@@ -84,12 +84,12 @@ function App() {
       <main>
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
-            <Reveal className="eyebrow"><span className="status-dot" /> AVAILABLE FOR SOFTWARE / BACKEND OPPORTUNITIES <span className="eyebrow-line" /></Reveal>
+            <Reveal className="eyebrow"><span className="status-dot" /> BACKEND · SOFTWARE · FULL-STACK · DEVOPS <span className="eyebrow-line" /></Reveal>
             <Reveal delay={.08}>
               <h1>Building the<br /><em>logic behind</em><br />what matters<span className="hero-period">.</span></h1>
             </Reveal>
             <Reveal delay={.16}>
-              <p className="hero-description">I'm Sonakshi — a computer science student and developer focused on backend engineering, thoughtful APIs, and products that solve real problems.</p>
+              <p className="hero-description">I'm Sonakshi — a computer science student exploring backend engineering, full-stack products, cloud infrastructure, and the systems that bring software to life.</p>
             </Reveal>
             <Reveal delay={.24} className="hero-actions">
               <a className="button button-primary" href="#work">Explore my work <ArrowDownRight size={17} /></a>
@@ -131,7 +131,7 @@ function App() {
             <Reveal><h2>Curious mind.<br /><em>Engineering mindset.</em></h2></Reveal>
             <Reveal delay={.1} className="about-copy">
               <p className="about-lead">I'm pursuing a B.Tech in Computer Science at MIT World Peace University, where I enjoy turning complex ideas into practical software.</p>
-              <p>My interests sit primarily in backend and full-stack development: designing APIs, modelling data, building service logic, and understanding how systems behave beyond the happy path.</p>
+              <p>My interests span backend and full-stack development, software engineering, and DevOps: designing APIs, modelling data, building service logic, and understanding how applications are deployed, monitored, and maintained.</p>
               <p>I learn by building, testing, debugging, and improving — with a focus on writing software that is understandable as well as useful.</p>
               <a className="inline-link" href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/" target="_blank" rel="noreferrer">More about my journey <ArrowUpRight size={15} /></a>
             </Reveal>
@@ -140,7 +140,7 @@ function App() {
             <div><span>EDUCATION</span><strong>B.Tech · Computer Science</strong><small>MIT World Peace University, Pune</small></div>
             <div><span>ACADEMIC SCORE</span><strong>9.05 / 10</strong><small>Current CGPA</small></div>
             <div><span>GRADUATION</span><strong>2028</strong><small>Third year · Sixth semester</small></div>
-            <div><span>FOCUS</span><strong>Backend & Software</strong><small>APIs · Systems · Products</small></div>
+            <div><span>FOCUS</span><strong>Backend · Software · DevOps</strong><small>APIs · Cloud · Systems</small></div>
           </div>
           <div className="recognition">
             <div className="recognition-label"><Sparkles size={16} /> RECOGNITION</div>
@@ -175,7 +175,7 @@ function App() {
 
         <section className="skills section-wrap section-block" id="skills">
           <div className="section-heading"><span className="section-index">03 / TOOLKIT</span><span className="heading-rule" /><span className="section-aside">TOOLS I BUILD WITH</span></div>
-          <div className="skills-heading"><Reveal><h2>Strong foundations.<br /><em>Always learning.</em></h2></Reveal><Reveal delay={.1}><p>I value fundamentals first, then choose tools that fit the problem. My current toolkit spans backend development, data, and modern interfaces.</p></Reveal></div>
+          <div className="skills-heading"><Reveal><h2>Strong foundations.<br /><em>Always learning.</em></h2></Reveal><Reveal delay={.1}><p>I value fundamentals first, then choose tools that fit the problem. My current toolkit spans backend development, modern interfaces, databases, and the foundations of cloud and DevOps workflows.</p></Reveal></div>
           <div className="skill-groups">{skills.map((group, i) => { const Icon = group.icon; return <Reveal className="skill-group" key={group.title} delay={i * .08}><div className="skill-group-top"><Icon size={20} /><span>0{i + 1}</span></div><h3>{group.title}</h3><small>{group.sub}</small><div className="skill-chips">{group.items.map(item => <span key={item}>{item}</span>)}</div></Reveal> })}</div>
           <div className="learning-note"><Code2 size={17} /><span><strong>Current approach</strong> — strengthen core CS, write maintainable code, test assumptions, and keep shipping projects.</span></div>
         </section>
@@ -183,7 +183,7 @@ function App() {
         <section className="contact section-block" id="contact">
           <div className="section-wrap">
             <div className="section-heading"><span className="section-index">04 / CONTACT</span><span className="heading-rule" /><span className="section-aside">OPEN TO THE RIGHT CHALLENGE</span></div>
-            <div className="contact-grid"><Reveal><span className="contact-kicker">HAVE A PROBLEM WORTH SOLVING?</span><h2>Let's build<br /><em>something useful.</em></h2></Reveal><Reveal delay={.12} className="contact-copy"><p>I'm looking for opportunities to contribute to thoughtful engineering teams, learn from real-world challenges, and build software with measurable purpose.</p><a className="button button-primary" href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16} /></a><a className="contact-github" href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer"><Github size={16} /> Explore GitHub <ArrowUpRight size={14} /></a></Reveal></div>
+            <div className="contact-grid"><Reveal><span className="contact-kicker">HAVE A PROBLEM WORTH SOLVING?</span><h2>Let's build<br /><em>something useful.</em></h2></Reveal><Reveal delay={.12} className="contact-copy"><p>I'm looking for opportunities across backend, software, full-stack, and DevOps-oriented engineering — to contribute to thoughtful teams and build reliable software.</p><a className="button button-primary" href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16} /></a><a className="contact-github" href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer"><Github size={16} /> Explore GitHub <ArrowUpRight size={14} /></a></Reveal></div>
             <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">SC</span><span>SONAKSHI CHOWGULE</span></a><span>DESIGNED WITH INTENT · BUILT WITH CURIOSITY</span><a href="#home">BACK TO TOP ↑</a><small>© 2026</small></footer>
           </div>
         </section>
