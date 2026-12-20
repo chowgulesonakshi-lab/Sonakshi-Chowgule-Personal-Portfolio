@@ -1624,7 +1624,3 @@ html[data-theme="light"] .work-heading h2 em,
 html[data-theme="light"] .skills-heading h2 em { color:#a64f38; }
 html[data-theme="light"] .button-dark:hover { background:#a64f38; }
 html[data-theme="light"] .main-nav a::after { background:#a64f38; }
-
-
-  .about-photo img { transition:none !important; }
-}
