@@ -86,6 +86,67 @@ const navItems = [
   { href: '#toolkit', label: 'Toolkit' },
 ]
 
+
+function ScrollShinobi() {
+  const { scrollYProgress } = useScroll()
+  const x = useTransform(scrollYProgress, [0, .18, .38, .58, .78, 1], ['-3vw', '9vw', '24vw', '37vw', '53vw', '67vw'])
+  const y = useTransform(scrollYProgress, [0, .12, .25, .38, .5, .63, .76, .88, 1], ['0vh', '-5vh', '4vh', '-12vh', '2vh', '-9vh', '3vh', '-7vh', '0vh'])
+  const rotate = useTransform(scrollYProgress, [0, .18, .34, .5, .68, .84, 1], [-8, -4, -178, -360, -540, -710, -720])
+  const leap = useTransform(scrollYProgress, [0, .12, .2, .28, .36], [1, 1, .35, 0, 0])
+  const tuck = useTransform(scrollYProgress, [.2, .3, .4, .5, .58], [0, 1, 1, .3, 0])
+  const kick = useTransform(scrollYProgress, [.48, .58, .7, .8, .88], [0, 1, 1, .4, 0])
+  const land = useTransform(scrollYProgress, [.82, .9, .96, 1], [0, .2, 1, 1])
+  return (
+    <motion.div className="scroll-shinobi" style={{ x, y, rotate, opacity: useTransform(scrollYProgress,[0,.04,.92,1],[.98,.9,.82,.45]) }} aria-hidden="true">
+      <svg viewBox="0 0 220 190" role="presentation">
+        <defs>
+          <linearGradient id="shinobi-cloth" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#24242a"/><stop offset="1" stopColor="#08090d"/></linearGradient>
+          <linearGradient id="shinobi-scarf" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#6f1721"/><stop offset=".55" stopColor="#c12c36"/><stop offset="1" stopColor="#ed6254"/></linearGradient>
+        </defs>
+        <g className="shinobi-scarf"><path d="M111 57 C78 44 58 55 31 38 C43 61 59 75 85 70 C57 85 43 105 17 102 C54 116 85 92 119 78Z" fill="url(#shinobi-scarf)"/><path d="M111 62 C82 60 72 71 48 67" fill="none" stroke="#ef7770" strokeWidth="2" opacity=".6"/></g>
+        <motion.g style={{opacity:leap}} className="shinobi-pose">
+          <path d="M99 61 Q116 50 133 63 L126 103 L94 101Z" fill="url(#shinobi-cloth)"/>
+          <path d="M103 92 L77 119 L42 126 L33 138 L51 141 L88 132 L119 108Z" fill="#090a0e"/>
+          <path d="M119 94 L145 111 L166 103 L178 110 L151 127 L117 116Z" fill="#111217"/>
+          <path d="M101 69 L73 54 L53 34 L46 42 L67 72 L99 88Z" fill="#111217"/>
+          <path d="M126 70 L149 48 L176 44 L180 53 L151 68 L129 91Z" fill="#111217"/>
+          <path d="M106 40 Q108 19 129 20 Q150 22 151 42 L139 60 L113 56Z" fill="#090a0e"/>
+          <path d="M113 40 L148 35 L146 43 L115 49Z" fill="#a92631"/><path d="M135 43 L147 41" stroke="#e7e2db" strokeWidth="2"/>
+        </motion.g>
+        <motion.g style={{opacity:tuck}} className="shinobi-pose">
+          <path d="M98 63 Q117 48 137 64 L126 101 L97 100Z" fill="url(#shinobi-cloth)"/>
+          <path d="M103 94 Q77 77 72 57 L83 48 Q108 64 128 82 L142 104 L119 119Z" fill="#101116"/>
+          <path d="M123 95 Q147 78 163 87 L158 102 L133 117 L117 111Z" fill="#08090d"/>
+          <path d="M107 100 Q91 119 105 139 L123 143 L132 116Z" fill="#15161c"/>
+          <path d="M132 101 Q154 110 148 133 L132 145 L119 121Z" fill="#090a0e"/>
+          <path d="M107 43 Q110 21 130 22 Q151 23 151 44 L137 60 L113 56Z" fill="#08090d"/>
+          <path d="M114 42 L148 37 L146 45 L115 50Z" fill="#a92631"/>
+        </motion.g>
+        <motion.g style={{opacity:kick}} className="shinobi-pose">
+          <path d="M99 62 Q118 49 137 64 L127 103 L96 101Z" fill="url(#shinobi-cloth)"/>
+          <path d="M119 91 L155 75 L193 55 L205 61 L197 75 L159 99 L128 116Z" fill="#090a0e"/>
+          <path d="M193 55 L211 48 L217 54 L202 68Z" fill="#17181e"/>
+          <path d="M101 93 L74 113 L48 112 L35 121 L47 132 L84 127 L119 108Z" fill="#101116"/>
+          <path d="M106 69 L79 54 L57 36 L50 44 L73 75 L101 89Z" fill="#101116"/>
+          <path d="M107 42 Q110 20 130 22 Q151 23 151 44 L137 60 L113 56Z" fill="#08090d"/>
+          <path d="M114 42 L148 37 L146 45 L115 50Z" fill="#a92631"/>
+        </motion.g>
+        <motion.g style={{opacity:land}} className="shinobi-pose">
+          <path d="M98 70 Q116 57 137 70 L129 111 L95 108Z" fill="url(#shinobi-cloth)"/>
+          <path d="M103 103 L88 134 L65 148 L52 148 L57 136 L82 115 L96 94Z" fill="#090a0e"/>
+          <path d="M124 104 L145 128 L166 132 L170 142 L151 145 L126 132 L112 112Z" fill="#111217"/>
+          <path d="M100 78 L76 98 L57 99 L53 91 L78 74 L101 66Z" fill="#111217"/>
+          <path d="M129 77 L150 91 L171 86 L176 94 L151 108 L127 98Z" fill="#111217"/>
+          <path d="M106 49 Q108 28 129 29 Q149 30 149 50 L136 65 L112 61Z" fill="#08090d"/>
+          <path d="M112 48 L146 44 L145 52 L113 57Z" fill="#a92631"/>
+        </motion.g>
+        <path d="M151 69 L185 28" stroke="#aeb4bd" strokeWidth="3" strokeLinecap="round"/><path d="M181 24 L192 17" stroke="#d9dde1" strokeWidth="2" strokeLinecap="round"/>
+      </svg>
+      <span className="shinobi-impact" />
+    </motion.div>
+  )
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -126,7 +187,7 @@ function App() {
   const close = () => setMenuOpen(false)
 
   return (
-    <main className="portfolio-main">
+    <main className="portfolio-main">\n      <ScrollShinobi />
       <motion.div className="scroll-progress" style={{ scaleX: progress }} />
 
       {/* Glass Twilight Navigation */}
