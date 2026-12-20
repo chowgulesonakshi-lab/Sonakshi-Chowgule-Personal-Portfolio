@@ -489,3 +489,67 @@ html,body,.site-shell { background: #0b0b10; color: #f0edf6; }
 }
 
 
+
+
+/* PODIUM HERO — use the original uploaded photograph without recreating it. */
+.hero-art { width: 100%; min-width: 0; }
+.hero-photo-frame {
+  position: relative;
+  min-height: 470px;
+  height: clamp(430px, 43vw, 570px);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 72% 48%, rgba(116,83,163,.13), transparent 54%),
+    #000;
+  border: 1px solid rgba(190,165,235,.19);
+  box-shadow: 0 28px 80px rgba(0,0,0,.28), inset 0 0 70px rgba(145,112,190,.07);
+}
+.hero-photo-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(11,11,16,.18), transparent 35%, transparent 82%, rgba(11,11,16,.12));
+}
+.hero-podium-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+  mix-blend-mode: lighten;
+}
+.photo-frame-label {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 19px;
+  color: rgba(224,216,239,.72);
+  font: 8px var(--mono);
+  letter-spacing: 1px;
+}
+.photo-frame-label span { color: #d4f56a; padding-inline: 5px; }
+.photo-frame-corner {
+  position: absolute;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  border-color: rgba(212,245,106,.7);
+}
+.photo-corner-top { top: 12px; right: 12px; border-top: 1px solid; border-right: 1px solid; }
+.photo-corner-bottom { bottom: 12px; left: 12px; border-bottom: 1px solid; border-left: 1px solid; }
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr 1fr; gap: 3vw; }
+  .hero-photo-frame { min-height: 390px; height: 44vw; }
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 42px; padding-top: 55px; padding-bottom: 105px; }
+  .hero-art { width: min(100%, 560px); margin-inline: auto; }
+  .hero-photo-frame { min-height: 360px; height: min(112vw, 480px); }
+  .hero-meta { flex-wrap: wrap; row-gap: 10px; margin-top: 38px; }
+}
