@@ -1208,3 +1208,15 @@ html[data-theme="light"] .theme-toggle { color:#5d5548; border-color:rgba(66,61,
   .theme-toggle-label { display:none; }
   .header-cta { display:none; }
 }
+
+/* Coordinated theme morph: keep the palette shift smooth without moving layout. */
+body,.site-shell,.site-header,.intro-band,.work,.contact,.skill-group,.learning-note,
+.header-cta,.theme-toggle,.theme-toggle-track,.theme-toggle-thumb,.brand-mark,
+.main-nav a,.hero h1,.hero h1 em,.hero-description,.about-grid h2,.about-grid h2 em,
+.about-copy p,.intro-inner p,.intro-inner em,.section-index,.section-aside,.facts-row,
+.facts-row strong,.facts-row small,.recognition,.project-top,.project-content h3,
+.project-summary,.project-story,.project-details,.project-details strong,.project-features li,
+.build-note,.tech-list span,.skill-group h3,.skill-group small,.skill-chips span,
+.learning-note,.contact-grid h2,.contact-grid h2 em,.contact-copy p,.footer,.text-link,.inline-link {
+  transition: color .38s ease,background-color .38s ease,border-color .38s ease,box-shadow .38s ease;
+}
