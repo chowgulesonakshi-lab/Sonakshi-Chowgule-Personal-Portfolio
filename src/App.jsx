@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { motion, AnimatePresence, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import {
+  ArrowDown,
   ArrowUpRight,
   ChevronRight,
   Github,
@@ -9,72 +10,35 @@ import {
   MoveUpRight,
   X,
 } from 'lucide-react'
-import KamuiHero from './components/KamuiHero'
+import ContinuousWorld from './components/ContinuousWorld'
+import JourneyRail from './components/JourneyRail'
 import ProjectArtwork from './components/ProjectArtwork'
-import SakuraPetals from './components/SakuraPetals'
 import { approachSteps, projects, skillNotes, skills } from './data/portfolio'
+
+const easeCurve = [0.22, 1, 0.36, 1]
 
 function Reveal({ children, className = '', delay = 0 }) {
   const reduce = useReducedMotion()
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
+      initial={reduce ? false : { opacity: 0, y: 26 }}
       whileInView={reduce ? {} : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{ duration: 0.78, delay, ease: easeCurve }}
     >
       {children}
     </motion.div>
   )
 }
 
-function SceneBackdrop({ scene }) {
-  const sceneRef = React.useRef(null)
-  const pointerX = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 })
-  const pointerY = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 })
-  const { scrollYProgress } = useScroll({ target: sceneRef, offset: ['start end', 'end start'] })
-  const drift = useTransform(scrollYProgress, [0, 1], [42, -42])
-  const backY = useTransform(pointerY, (v) => v * -0.35)
-  const backX = useTransform(pointerX, (v) => v * -0.45)
-  const midY = useTransform(pointerY, (v) => v * 0.55)
-  const frontX = useTransform(pointerX, (v) => v * 1.5)
-  const frontY = useTransform(pointerY, (v) => v * 1.2)
-  const backgroundY = useTransform([drift, backY], ([a, b]) => a + b)
-
-  useEffect(() => {
-    const section = sceneRef.current?.parentElement
-    if (!section) return undefined
-    const move = (event) => {
-      const rect = section.getBoundingClientRect()
-      pointerX.set((event.clientX - rect.left - rect.width / 2) / 22)
-      pointerY.set((event.clientY - rect.top - rect.height / 2) / 22)
-    }
-    const leave = () => { pointerX.set(0); pointerY.set(0) }
-    section.addEventListener('pointermove', move, { passive: true })
-    section.addEventListener('pointerleave', leave)
-    return () => {
-      section.removeEventListener('pointermove', move)
-      section.removeEventListener('pointerleave', leave)
-    }
-  }, [pointerX, pointerY])
-
+function ChapterHeading({ numeral, place, children }) {
   return (
-    <div ref={sceneRef} className={`section-scene scene-${scene}`} aria-hidden="true">
-      <motion.div className="scene-back-layer" style={{ y: backgroundY, x: backX }} />
-      <motion.div className="scene-mid-layer" style={{ x: pointerX, y: midY }} />
-      <motion.div className="scene-front-layer" style={{ x: frontX, y: frontY }} />
-      <div className="scene-grain" />
-    </div>
-  )
-}
-
-function SectionLabel({ n, children }) {
-  return (
-    <div className="section-label">
-      <span>{n}</span>
-      <span>{children}</span>
-      <i />
+    <div className="chapter-label">
+      <span className="chapter-numeral">{numeral}</span>
+      <span className="chapter-place">{place}</span>
+      <i aria-hidden="true" />
+      <span className="chapter-tag">{children}</span>
     </div>
   )
 }
@@ -82,36 +46,35 @@ function SectionLabel({ n, children }) {
 const navItems = [
   { href: '#about', label: 'About' },
   { href: '#work', label: 'Projects' },
-  { href: '#approach', label: 'Approach' },
-  { href: '#toolkit', label: 'Toolkit' },
+  { href: '#toolkit', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
 ]
-
-
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [projectFilter, setProjectFilter] = useState('ALL')
-  const [activeSkill, setActiveSkill] = useState('')
+  const [activeSkill, setActiveSkill] = useState('FastAPI')
 
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
+    stiffness: 90,
     damping: 26,
     restDelta: 0.001,
   })
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40)
+      setScrolled(window.scrollY > 48)
       const ids = ['home', 'about', 'work', 'approach', 'toolkit', 'contact']
       let current = 'home'
       for (const id of ids) {
         const el = document.getElementById(id)
         if (!el) continue
-        const rect = el.getBoundingClientRect()
-        if (rect.top <= 160) current = id
+        if (el.getBoundingClientRect().top <= window.innerHeight * 0.42) {
+          current = id
+        }
       }
       setActiveSection(current)
     }
@@ -128,33 +91,39 @@ function App() {
   const close = () => setMenuOpen(false)
 
   return (
-    <main className="portfolio-main">
-      <motion.div className="scroll-progress" style={{ scaleX: progress }} />
+    <div className="world-shell">
+      {/* Persistent Continuous Scroll-Driven Landscape */}
+      <ContinuousWorld />
 
-      {/* Glass Twilight Navigation */}
-      <nav className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
+      {/* Hairline Journey Scroll Progress */}
+      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
+
+      {/* Subtle Side Chapter Navigation Rail */}
+      <JourneyRail activeSection={activeSection} />
+
+      {/* Minimal Header */}
+      <header className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
         <a className="wordmark" href="#home" onClick={close}>
-          sonakshi<span>.</span>
+          sonakshi<span className="seal-dot" />
         </a>
 
-        <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
+        <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Primary">
           {navItems.map((item) => {
             const id = item.href.slice(1)
+            const isActive =
+              activeSection === id || (id === 'work' && activeSection === 'approach')
             return (
               <a
                 key={item.href}
                 href={item.href}
-                className={activeSection === id ? 'active' : ''}
+                className={isActive ? 'active' : ''}
                 onClick={close}
               >
                 {item.label}
               </a>
             )
           })}
-          <a className="nav-contact" href="#contact" onClick={close}>
-            Let&apos;s talk <ArrowUpRight size={14} />
-          </a>
-        </div>
+        </nav>
 
         <button
           type="button"
@@ -163,83 +132,126 @@ function App() {
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
         >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
-      </nav>
+      </header>
 
-      {/* Kamui-Inspired Japanese Fantasy Sunset Hero */}
-      <KamuiHero />
+      <main className="journey-content">
+        {/* I. HERO — Moonlit Mountain Valley */}
+        <section className="chapter chapter-hero" id="home">
+          <div className="hero-inner">
+            <Reveal className="hero-eyebrow">
+              <span className="seal-mark" aria-hidden="true" />
+              <span>CHAPTER I · MOONLIT VALLEY · PUNE, INDIA</span>
+            </Reveal>
 
-      {/* Ambient Petals & Nightscape Container */}
-      <div className="night-world">
-        <SakuraPetals count={10} variant="ambient" />
+            <Reveal delay={0.08}>
+              <h1 className="hero-title">
+                <span className="hero-name">SONAKSHI CHOWGULE</span>
+                <span className="hero-headline">I build</span>
+                <span className="hero-headline hero-italic">
+                  with intent<span className="crimson-period">.</span>
+                </span>
+              </h1>
+            </Reveal>
 
-        {/* 01 — About */}
-        <section className="intro section-wrap" id="about">
-          <SceneBackdrop scene="bamboo" />
-          <SectionLabel n="01">A LITTLE ABOUT ME</SectionLabel>
-          <Reveal className="intro-layout">
-            <div className="intro-left">
-              <h2>
-                Curious by nature.
-                <br />
-                <span>Serious about the craft.</span>
-              </h2>
-              <div className="intro-stats">
-                <div>
-                  <small>EDUCATION</small>
-                  <b>MIT WPU, Pune · 2028</b>
-                </div>
-                <div>
-                  <small>FOCUS</small>
-                  <b>Backend &amp; Systems</b>
-                </div>
-                <div>
-                  <small>PROJECTS</small>
-                  <b>3 Public Builds</b>
-                </div>
+            <Reveal delay={0.16} className="hero-footer-row">
+              <p className="hero-lead">
+                Computer science student drawn to backend engineering, thoughtful APIs, and software built to endure beyond the demo.
+              </p>
+              <div className="hero-actions">
+                <a href="#work" className="btn-ink">
+                  <span>Enter the work</span>
+                  <ArrowDown size={14} />
+                </a>
+                <a
+                  href="https://github.com/chowgulesonakshi-lab"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-quiet"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight size={14} />
+                </a>
               </div>
-            </div>
+            </Reveal>
+          </div>
 
-            <div className="intro-copy">
-              <p className="intro-lead">
-                I’m a Computer Science Engineering student at MIT World Peace University, Pune, graduating in 2028.
-              </p>
-              <p>
-                My strongest pull is towards backend and software development: designing APIs, working with data, understanding how services fit together, and making the whole thing dependable.
-              </p>
-              <p>
-                I learn by building. Each project gives me a new system to understand, a problem to untangle and a reason to get a little better at the craft.
-              </p>
-              <div className="signature">still curious, always building <span>✳</span></div>
-            </div>
-          </Reveal>
-          <div className="intro-foot">
-            <span>JAVA · PYTHON · SYSTEMS · PRODUCT THINKING</span>
-            <span>SC — 2026</span>
+          <div className="hero-scroll-hint" aria-hidden="true">
+            <span>BEGIN THE JOURNEY</span>
+            <i />
           </div>
         </section>
 
-        {/* 02 — Selected Work */}
-        <section className="work section-wrap" id="work">
-          <SceneBackdrop scene="moon-gate" />
-          <SectionLabel n="02">SELECTED WORK / SOURCE INCLUDED</SectionLabel>
-          <div className="work-heading">
-            <h2>
+        {/* II. ABOUT — Dense Bamboo Forest */}
+        <section className="chapter chapter-about" id="about">
+          <ChapterHeading numeral="II" place="BAMBOO GROVE">
+            ABOUT
+          </ChapterHeading>
+
+          <Reveal className="about-layout">
+            <div className="about-left">
+              <h2 className="chapter-title">
+                Curious by nature.
+                <br />
+                <em>Serious about the craft.</em>
+              </h2>
+              <dl className="about-ledger">
+                <div>
+                  <dt>DISCIPLINE</dt>
+                  <dd>Computer Science Engineering</dd>
+                </div>
+                <div>
+                  <dt>INSTITUTION</dt>
+                  <dd>MIT World Peace University, Pune</dd>
+                </div>
+                <div>
+                  <dt>GRADUATION</dt>
+                  <dd>2028 · Open to Software / Backend Roles</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="about-prose">
+              <p className="prose-lead">
+                Between quiet study and hands-on building, my strongest pull is towards backend and systems development.
+              </p>
+              <p>
+                Designing clean APIs, shaping relational data models, tracing how services fail, and making the whole thing dependable — that is where I like to spend my focus.
+              </p>
+              <p>
+                Each project in this portfolio represents a new problem untangled in public, built step by step to understand how real software holds together.
+              </p>
+              <p className="prose-signature">
+                Still curious, always building.
+                <span className="crimson-glyph" aria-hidden="true"> — ✳</span>
+              </p>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* III. PROJECTS — Ancient Japanese Fortress / Temple */}
+        <section className="chapter chapter-projects" id="work">
+          <ChapterHeading numeral="III" place="ANCIENT FORTRESS">
+            SELECTED WORK
+          </ChapterHeading>
+
+          <div className="chapter-head-split">
+            <h2 className="chapter-title">
               Selected work.
               <br />
               <em>Built with intent.</em>
             </h2>
-            <p>
-              Not just a list of technologies.
+            <p className="chapter-note">
+              Not merely a catalogue of stacks —
               <br />
-              A look at the problems, decisions
+              the problems, architecture, and trade-offs
               <br />
-              and systems behind each build.
+              behind every build.
             </p>
           </div>
 
-          <div className="project-filters" role="group" aria-label="Filter projects">
+          <div className="filter-bar" role="group" aria-label="Filter projects">
             {['ALL', 'PRODUCT', 'BACKEND', 'INFRA'].map((filter) => {
               const count =
                 filter === 'ALL'
@@ -260,37 +272,33 @@ function App() {
             })}
           </div>
 
-          <div className="project-list">
+          <div className="project-stream">
             <AnimatePresence mode="popLayout">
               {visibleProjects.map((p, i) => (
                 <motion.article
                   layout
                   key={p.number}
-                  className={`project-card project-${p.tone}`}
-                  initial={{ opacity: 0, y: 20 }}
+                  className="project-entry"
+                  initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.45, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.55, delay: i * 0.05, ease: easeCurve }}
                 >
-                  <div className="project-topline">
-                    <span>
-                      {p.number} / {p.eyebrow}
-                    </span>
-                    <span>CASE FILE — 0{i + 1}</span>
+                  <div className="project-entry-head">
+                    <span className="project-num">{p.number}</span>
+                    <span className="project-eyebrow">{p.eyebrow}</span>
+                    <span className="project-case">ARCHIVE — 0{i + 1}</span>
                   </div>
 
-                  <ProjectArtwork project={p} />
+                  <div className="project-entry-grid">
+                    <ProjectArtwork project={p} />
 
-                  <div className="project-info">
-                    <div className="project-main">
-                      <div className="project-title-line">
-                        <h3>{p.name}</h3>
-                        <span>0{i + 1}</span>
-                      </div>
+                    <div className="project-entry-body">
+                      <h3>{p.name}</h3>
                       <p className="project-summary">{p.summary}</p>
                       <p className="project-story">{p.story}</p>
 
-                      <div className="project-facts">
+                      <div className="project-meta-row">
                         {p.facts.map((f) => (
                           <div key={f.label}>
                             <small>{f.label}</small>
@@ -299,85 +307,74 @@ function App() {
                         ))}
                       </div>
 
-                      <div className="project-features">
-                        <span>WHAT&apos;S INSIDE</span>
+                      <ul className="project-features">
                         {p.features.map((f) => (
-                          <div key={f}>
+                          <li key={f}>
                             <ChevronRight size={13} />
                             <span>{f}</span>
-                          </div>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
 
                       {p.caveat && (
-                        <p className="project-caveat">
-                          <b>Honest build note</b> — {p.caveat}
+                        <p className="project-note-caveat">
+                          <b>Build note</b> — {p.caveat}
                         </p>
                       )}
 
-                      <div className="tag-list">
+                      <div className="project-stack-line">
                         {p.stack.map((t) => (
                           <span key={t}>{t}</span>
                         ))}
                       </div>
-                    </div>
 
-                    <div className="project-actions">
-                      <a
-                        className="source-link"
-                        href={p.href}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Github size={16} />
-                        <span>VIEW SOURCE</span>
-                        <ArrowUpRight size={15} />
-                      </a>
-                      {p.live && (
+                      <div className="project-links">
                         <a
-                          className="live-link"
-                          href={p.live}
+                          className="btn-ink"
+                          href={p.href}
                           target="_blank"
                           rel="noreferrer"
                         >
-                          OPEN LIVE PROJECT <ArrowUpRight size={14} />
+                          <Github size={15} />
+                          <span>View source</span>
+                          <ArrowUpRight size={14} />
                         </a>
-                      )}
-                      <span className="project-note">Made to learn. Built to work.</span>
+                        {p.live && (
+                          <a
+                            className="link-underline"
+                            href={p.live}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Live deployment <ArrowUpRight size={14} />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </motion.article>
               ))}
             </AnimatePresence>
           </div>
-        </section>
 
-        {/* 03 — Engineering Approach */}
-        <section className="approach" id="approach">
-          <SceneBackdrop scene="ink-mountains" />
-          <div className="approach-inner">
-            <SectionLabel n="03">MY ENGINEERING APPROACH</SectionLabel>
-            <div className="approach-heading">
-              <h2>
-                Think deeply.
-                <br />
-                <em>Build deliberately.</em>
-              </h2>
-              <p>
-                I’m interested in the details that make a project hold together — not only the demo that makes it look finished.
-              </p>
+          {/* Engineering Approach — Stone Terrace within the Fortress */}
+          <div className="approach-band" id="approach">
+            <div className="approach-head">
+              <span className="approach-kicker">ON METHOD</span>
+              <h3>
+                Think deeply. <em>Build deliberately.</em>
+              </h3>
             </div>
-
-            <div className="process-grid">
+            <div className="approach-ledger">
               {approachSteps.map((step, i) => {
                 const Icon = step.icon
                 return (
-                  <Reveal className="process-card" key={step.number} delay={i * 0.06}>
-                    <span className="process-num">{step.number}</span>
-                    <div className="process-icon">
-                      <Icon size={22} />
+                  <Reveal className="approach-step" key={step.number} delay={i * 0.06}>
+                    <div className="approach-step-top">
+                      <span>{step.number}</span>
+                      <Icon size={18} />
                     </div>
-                    <h3>{step.title}</h3>
+                    <h4>{step.title}</h4>
                     <p>{step.copy}</p>
                   </Reveal>
                 )
@@ -386,46 +383,48 @@ function App() {
           </div>
         </section>
 
-        {/* 04 — Tools & Technologies */}
-        <section className="toolkit section-wrap" id="toolkit">
-          <SceneBackdrop scene="constellation" />
-          <SectionLabel n="04">TOOLS &amp; TECHNOLOGIES</SectionLabel>
-          <div className="toolkit-heading">
-            <h2>
+        {/* IV. SKILLS — Elevated Mountain Ridge */}
+        <section className="chapter chapter-skills" id="toolkit">
+          <ChapterHeading numeral="IV" place="MOUNTAIN RIDGE">
+            TOOLKIT &amp; CRAFT
+          </ChapterHeading>
+
+          <div className="chapter-head-split">
+            <h2 className="chapter-title">
               Tools in my
               <br />
               <em>everyday kit.</em>
             </h2>
-            <p>
-              Tools change. The fundamentals
+            <p className="chapter-note">
+              Above the fog, tools shift —
               <br />
-              and the willingness to learn
+              fundamentals and curiosity are
               <br />
-              are what I keep investing in.
+              what stay constant.
             </p>
           </div>
 
-          <div className="skill-grid">
+          <div className="skills-columns">
             {skills.map((g, i) => {
               const Icon = g.icon
               return (
-                <Reveal className="skill-group" key={g.title} delay={i * 0.08}>
-                  <div className="skill-group-head">
-                    <Icon size={22} />
+                <Reveal className="skill-column" key={g.title} delay={i * 0.08}>
+                  <div className="skill-column-head">
+                    <Icon size={18} />
                     <span>0{i + 1}</span>
                   </div>
                   <h3>{g.title}</h3>
                   <small>{g.sub}</small>
-                  <div className="skill-chips">
-                    {g.items.map((x) => (
+                  <div className="skill-list">
+                    {g.items.map((item) => (
                       <button
+                        key={item}
                         type="button"
-                        className={activeSkill === x ? 'selected' : ''}
-                        key={x}
-                        onClick={() => setActiveSkill(activeSkill === x ? '' : x)}
-                        aria-pressed={activeSkill === x}
+                        className={activeSkill === item ? 'selected' : ''}
+                        onClick={() => setActiveSkill(item)}
+                        aria-pressed={activeSkill === item}
                       >
-                        {x}
+                        {item}
                       </button>
                     ))}
                   </div>
@@ -434,84 +433,75 @@ function App() {
             })}
           </div>
 
-          <div
-            className={`skill-detail ${activeSkill ? 'visible' : ''}`}
-            aria-live="polite"
-          >
-            {activeSkill ? (
-              <>
-                <span className="skill-detail-label">SELECTED TOOL</span>
-                <b>{activeSkill}</b>
-                <small>{skillNotes[activeSkill]}</small>
-              </>
-            ) : (
-              <>
-                <span className="skill-detail-label">INTERACTIVE TOOLKIT</span>
-                <b>Pick a technology.</b>
-                <small>Tap any skill above to see how I use it in real builds.</small>
-              </>
-            )}
+          <div className="skill-inscription" aria-live="polite">
+            <span className="skill-inscription-tag">FIELD NOTE</span>
+            <b>{activeSkill}</b>
+            <p>{skillNotes[activeSkill]}</p>
           </div>
         </section>
-      </div>
 
-      {/* 05 — Moonlit Closing Contact Vista */}
-      <section className="contact" id="contact">
-        <div className="contact-moon" aria-hidden="true" />
-        <div className="contact-ridge" aria-hidden="true" />
-        <div className="contact-inner">
-          <SectionLabel n="05">HAVE SOMETHING IN MIND?</SectionLabel>
-          <div className="contact-content">
-            <span className="eyebrow">
+        {/* V. CONTACT — Peaceful Open Mountain Clearing */}
+        <section className="chapter chapter-contact" id="contact">
+          <ChapterHeading numeral="V" place="OPEN CLEARING">
+            CORRESPONDENCE
+          </ChapterHeading>
+
+          <Reveal className="contact-inner">
+            <span className="contact-eyebrow">
               INTERNSHIPS · COLLABORATIONS · GOOD CONVERSATIONS
             </span>
-            <h2>
+            <h2 className="contact-title">
               Have a good
               <br />
               <em>problem to solve?</em>
             </h2>
-            <p>
-              I’m looking for opportunities to contribute, learn from good engineering teams and work on software that solves real problems.
+            <p className="contact-copy">
+              The path returns to the valley below. I’m looking for opportunities to contribute, learn from thoughtful engineering teams, and build software that genuinely helps.
             </p>
-            <a
-              className="contact-cta"
-              href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span>CONNECT ON LINKEDIN</span>
-              <MoveUpRight size={18} />
-            </a>
-          </div>
+            <div className="contact-actions">
+              <a
+                className="btn-ink btn-crimson"
+                href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>Connect on LinkedIn</span>
+                <MoveUpRight size={16} />
+              </a>
+              <a
+                className="link-underline"
+                href="https://github.com/chowgulesonakshi-lab"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Github size={15} />
+                <span>Explore GitHub</span>
+              </a>
+            </div>
+          </Reveal>
 
-          <div className="contact-bottom">
-            <a
-              href="https://github.com/chowgulesonakshi-lab"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Github size={16} /> GITHUB
+          <footer className="world-footer">
+            <a className="wordmark" href="#home">
+              sonakshi<span className="seal-dot" />
             </a>
-            <a
-              href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Linkedin size={16} /> LINKEDIN
-            </a>
-            <a href="#home">BACK TO TOP ↑</a>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        <a className="wordmark" href="#home">
-          sonakshi<span>.</span>
-        </a>
-        <span>DESIGNED WITH INTENTION. BUILT WITH CURIOSITY.</span>
-        <span>© 2026</span>
-      </footer>
-    </main>
+            <div className="footer-links">
+              <a href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer">
+                <Github size={15} /> GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Linkedin size={15} /> LinkedIn
+              </a>
+              <a href="#home">Return to the valley ↑</a>
+            </div>
+            <span className="footer-copy">© 2026</span>
+          </footer>
+        </section>
+      </main>
+    </div>
   )
 }
 
