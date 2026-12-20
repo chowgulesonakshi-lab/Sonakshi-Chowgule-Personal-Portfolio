@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll } from 'framer-motion'
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Menu, X,
-  Code2, Database, Layers3, Sparkles, Terminal, ExternalLink
+  Code2, Database, Layers3, Sparkles, Terminal, ExternalLink, Sun, Moon
 } from 'lucide-react'
 import { projects, skills } from './data/portfolio'
 
@@ -44,12 +44,18 @@ function ProjectVisual({ kind, number }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'dark')
   const [active, setActive] = useState('home')
   const [filter, setFilter] = useState('ALL')
   const visibleProjects = filter === 'ALL' ? projects : projects.filter(p => p.category === filter)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll()
   
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('portfolio-theme', theme)
+  }, [theme])
 
   useEffect(() => {
     const onScroll = () => {
@@ -75,7 +81,13 @@ function App() {
         <nav className={menuOpen ? 'main-nav nav-open' : 'main-nav'} aria-label="Main navigation">
           {nav.map(([label, href]) => <a key={href} className={active === href.slice(1) ? 'nav-active' : ''} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
         </nav>
-        <a className="header-cta" href="#contact">LET'S TALK <ArrowUpRight size={14} /></a>
+        <div className="header-tools">
+          <button className="theme-toggle" type="button" onClick={() => setTheme(value => value === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'warm light' : 'dark'} theme`} title={`Switch to ${theme === 'dark' ? 'warm light' : 'dark'} theme`}>
+            <span className="theme-toggle-track"><span className="theme-toggle-thumb">{theme === 'dark' ? <Moon size={13} /> : <Sun size={13} />}</span></span>
+            <span className="theme-toggle-label">{theme === 'dark' ? 'DARK' : 'WARM'}</span>
+          </button>
+          <a className="header-cta" href="#contact">LET'S TALK <ArrowUpRight size={14} /></a>
+        </div>
         <button className="mobile-menu" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation" aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
       </motion.header>
 
