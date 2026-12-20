@@ -2076,14 +2076,3 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 }
 .contact{background:linear-gradient(135deg,#15151b,#101117 60%,#1b171b);border-top:1px solid #ffffff20}
 .contact-moon{opacity:.55}
-.shinobi-scarf{transform-origin:112px 65px;animation:arashiScarf .42s ease-in-out infinite alternate}
-@keyframes arashiScarf{from{transform:rotate(-8deg) skewX(-7deg)}to{transform:rotate(11deg) skewX(8deg) translateY(-4px)}}
-@media(max-width:820px){.intro:before,.work:before,.approach:before,.toolkit:before{height:70px}}
-@media(prefers-reduced-motion:reduce){.shinobi-scarf{animation:none}}
-
-
-/* Ninja Arashi reference: hooded, masked, angular and compact — never mascot-like. */
-100%{transform:translate3d(3px,-5px,0) skewX(3deg) rotate(2deg)}
-}
-@media(max-width:820px){}
-@media(prefers-reduced-motion:reduce){}
