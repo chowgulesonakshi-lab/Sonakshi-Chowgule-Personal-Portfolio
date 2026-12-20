@@ -96,8 +96,9 @@ function ScrollShinobi() {
   const tuck = useTransform(scrollYProgress, [.2, .3, .4, .5, .58], [0, 1, 1, .3, 0])
   const kick = useTransform(scrollYProgress, [.48, .58, .7, .8, .88], [0, 1, 1, .4, 0])
   const land = useTransform(scrollYProgress, [.82, .9, .96, 1], [0, .2, 1, 1])
+  const ninjaOpacity = useTransform(scrollYProgress, [0,.04,.92,1], [.98,.9,.82,.45])
   return (
-    <motion.div className="scroll-shinobi" style={{ x, y, rotate, opacity: useTransform(scrollYProgress,[0,.04,.92,1],[.98,.9,.82,.45]) }} aria-hidden="true">
+    <motion.div className="scroll-shinobi" style={{ x, y, rotate, opacity: ninjaOpacity }} aria-hidden="true">
       <svg viewBox="0 0 220 190" role="presentation">
         <defs>
           <linearGradient id="shinobi-cloth" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#24242a"/><stop offset="1" stopColor="#08090d"/></linearGradient>
