@@ -1154,33 +1154,6 @@ body { font-family: 'DM Sans', sans-serif; }
 .platform-back { transform:translate(-50%,-100%) scale(.7) translateZ(-65px); opacity:.72; }
 .platform-mid { transform:translate(-50%,-57%) scale(.94) translateZ(5px); background:linear-gradient(145deg,#fdfefe,#b9c7d9 53%,#778ba6); }
 .platform-front { transform:translate(-50%,-12%) scale(1.13) translateZ(48px); background:linear-gradient(145deg,#fff,#d6dfeb 50%,#9aaac0); }
-.arch-stair {
-  position:absolute; display:flex; flex-direction:column; gap:2px;
-  transform-style:preserve-3d;
-}
-.arch-stair i {
-  display:block; height:12px; width:100%;
-  border:1px solid rgba(82,104,139,.25);
-  background:linear-gradient(100deg,#fff 0%,#d5deea 54%,#8e9fb8 100%);
-  box-shadow:0 4px 6px rgba(44,60,86,.09);
-}
-.stair-left { left:17%; top:27%; width:28%; transform:rotate(-28deg) skewY(-15deg); }
-.stair-left i:nth-child(2) { transform:translate(8px,-3px); }
-.stair-left i:nth-child(3) { transform:translate(16px,-6px); }
-.stair-left i:nth-child(4) { transform:translate(24px,-9px); }
-.stair-left i:nth-child(5) { transform:translate(32px,-12px); }
-.stair-left i:nth-child(6) { transform:translate(40px,-15px); }
-.stair-right { right:10%; top:26%; width:27%; transform:rotate(27deg) skewY(15deg) scaleX(-1); }
-.stair-right i:nth-child(2) { transform:translate(7px,-3px); }
-.stair-right i:nth-child(3) { transform:translate(14px,-6px); }
-.stair-right i:nth-child(4) { transform:translate(21px,-9px); }
-.stair-right i:nth-child(5) { transform:translate(28px,-12px); }
-.stair-right i:nth-child(6) { transform:translate(35px,-15px); }
-.stair-rise { left:37%; top:12%; width:27%; transform:rotate(90deg) skewY(-13deg) scale(.82); }
-.stair-rise i:nth-child(2) { transform:translate(8px,-3px); }
-.stair-rise i:nth-child(3) { transform:translate(16px,-6px); }
-.stair-rise i:nth-child(4) { transform:translate(24px,-9px); }
-.stair-rise i:nth-child(5) { transform:translate(32px,-12px); }
 .arch-pillar {
   position:absolute; width:13px; height:38%; top:29%;
   background:linear-gradient(90deg,#7f8fa7,#f9fbff 48%,#a5b4c8);
