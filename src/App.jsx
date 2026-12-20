@@ -159,6 +159,16 @@ function App() {
             <div><strong>1st Place</strong><span>CraftVerse 2.0 · National Open Track</span></div>
             <div><strong>2nd Runner-up</strong><span>IEEE Workathon · 2026</span></div>
           </div>
+          <Reveal className="recognition-gallery">
+            <figure className="recognition-image recognition-image-wide">
+              <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=85" alt="Rows of illuminated server infrastructure" loading="lazy" />
+              <figcaption>THE SYSTEMS BEHIND THE SCREEN</figcaption>
+            </figure>
+            <figure className="recognition-image recognition-image-tall">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85" alt="Modern glass architecture rising into the sky" loading="lazy" />
+              <figcaption>BUILT WITH INTENTION</figcaption>
+            </figure>
+          </Reveal>
         </section>
 
         <section className="image-interlude" aria-label="A study in form, light and structure">
