@@ -184,3 +184,40 @@ button { font: inherit; }
   html { scroll-behavior: auto; }
   *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Progressive motion system: scroll-linked depth and restrained ambient movement. */
+.scroll-progress { position: fixed; inset: 0 auto auto 0; z-index: 50; width: 100%; height: 3px; transform-origin: 0 50%; background: linear-gradient(90deg,#315cdb 0%,#72bda0 100%); box-shadow: 0 1px 8px rgba(49,92,219,.2); }
+.ambient-one { animation: ambientFloat 18s ease-in-out infinite alternate; }
+.ambient-two { animation: ambientFloat 23s ease-in-out infinite alternate-reverse; }
+.art-composition { isolation: isolate; }
+.art-composition::after { animation: lightBreath 8s ease-in-out infinite alternate; }
+.art-ring { will-change: transform; }
+.ring-a { animation: ringPulse 9s ease-in-out infinite alternate; }
+.ring-b { animation: ringPulse 11s ease-in-out infinite alternate-reverse; }
+.art-monogram { animation: monogramFloat 7s ease-in-out infinite; }
+.art-pill { animation: pillFloat 5s ease-in-out infinite; }
+.project-visual { transition: transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s ease; }
+.project-card:hover .project-visual { transform: translateY(-5px); box-shadow: 0 24px 50px rgba(35,48,70,.12); }
+.project-card:hover .visual-core { transform: translate(-50%,-50%) scale(1.07) rotate(-4deg); }
+.visual-core { transition: transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s ease; }
+.project-card:hover .orbit-one { transform: translate(-50%,-50%) rotate(5deg) scale(1.08); }
+.project-card:hover .orbit-two { transform: translate(-50%,-50%) rotate(52deg) scale(.94); }
+.visual-orbit { transition: transform .8s cubic-bezier(.22,1,.36,1); }
+.skill-chips span { transition: color .22s ease,background .22s ease,border-color .22s ease,transform .22s ease; }
+.skill-chips span:hover { color: var(--blue); background: #edf1ff; border-color: #c5d1f7; transform: translateY(-2px); }
+.main-nav a { position: relative; }
+.main-nav a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: -7px; height: 1px; background: var(--blue); transition: right .28s ease; }
+.main-nav a:hover::after,.main-nav a.nav-active::after { right: 0; }
+.button svg,.inline-link svg,.text-link svg { transition: transform .25s ease; }
+.button:hover svg,.inline-link:hover svg,.text-link:hover svg { transform: translate(2px,-2px); }
+@keyframes ambientFloat { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(24px,-28px,0) scale(1.08); } }
+@keyframes lightBreath { from { opacity: .45; transform: scale(.92); } to { opacity: .9; transform: scale(1.08); } }
+@keyframes ringPulse { from { opacity: .58; } to { opacity: 1; } }
+@keyframes monogramFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes pillFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@media (prefers-reduced-motion: reduce) {
+ .ambient-one,.ambient-two,.art-composition::after,.ring-a,.ring-b,.art-monogram,.art-pill { animation: none !important; }
+ .project-visual,.visual-core,.visual-orbit,.skill-chips span { transition: none !important; }
+}
+@media (max-width: 760px) { .scroll-progress { height: 2px; } }
