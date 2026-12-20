@@ -35,17 +35,35 @@ function SceneBackdrop({ scene }) {
   const pointerY = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 })
   const { scrollYProgress } = useScroll({ target: sceneRef, offset: ['start end', 'end start'] })
   const drift = useTransform(scrollYProgress, [0, 1], [42, -42])
-  const onMove = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect()
-    pointerX.set((event.clientX - rect.left - rect.width / 2) / 22)
-    pointerY.set((event.clientY - rect.top - rect.height / 2) / 22)
-  }
-  const reset = () => { pointerX.set(0); pointerY.set(0) }
+  const backY = useTransform(pointerY, (v) => v * -0.35)
+  const backX = useTransform(pointerX, (v) => v * -0.45)
+  const midY = useTransform(pointerY, (v) => v * 0.55)
+  const frontX = useTransform(pointerX, (v) => v * 1.5)
+  const frontY = useTransform(pointerY, (v) => v * 1.2)
+  const backgroundY = useTransform([drift, backY], ([a, b]) => a + b)
+
+  useEffect(() => {
+    const section = sceneRef.current?.parentElement
+    if (!section) return undefined
+    const move = (event) => {
+      const rect = section.getBoundingClientRect()
+      pointerX.set((event.clientX - rect.left - rect.width / 2) / 22)
+      pointerY.set((event.clientY - rect.top - rect.height / 2) / 22)
+    }
+    const leave = () => { pointerX.set(0); pointerY.set(0) }
+    section.addEventListener('pointermove', move, { passive: true })
+    section.addEventListener('pointerleave', leave)
+    return () => {
+      section.removeEventListener('pointermove', move)
+      section.removeEventListener('pointerleave', leave)
+    }
+  }, [pointerX, pointerY])
+
   return (
-    <div ref={sceneRef} className={`section-scene scene-${scene}`} aria-hidden="true" onPointerMove={onMove} onPointerLeave={reset}>
-      <motion.div className="scene-back-layer" style={{ y: drift, x: useTransform(pointerX, (v) => v * -0.45), translateY: useTransform(pointerY, (v) => v * -0.35) }} />
-      <motion.div className="scene-mid-layer" style={{ x: pointerX, y: useTransform(pointerY, (v) => v * 0.55) }} />
-      <motion.div className="scene-front-layer" style={{ x: useTransform(pointerX, (v) => v * 1.5), y: useTransform(pointerY, (v) => v * 1.2) }} />
+    <div ref={sceneRef} className={`section-scene scene-${scene}`} aria-hidden="true">
+      <motion.div className="scene-back-layer" style={{ y: backgroundY, x: backX }} />
+      <motion.div className="scene-mid-layer" style={{ x: pointerX, y: midY }} />
+      <motion.div className="scene-front-layer" style={{ x: frontX, y: frontY }} />
       <div className="scene-grain" />
     </div>
   )
