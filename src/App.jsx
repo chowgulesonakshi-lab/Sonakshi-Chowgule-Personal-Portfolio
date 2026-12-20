@@ -109,6 +109,20 @@ function App() {
               <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
+          <Reveal className="hero-art">
+            <div className="hero-photo-composition">
+              <img
+                src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85"
+                alt="Sculptural modern architecture with dramatic light and shadow"
+                className="hero-photo"
+                fetchPriority="high"
+              />
+              <div className="hero-photo-shade" />
+              <span className="photo-index">FIELD NOTE / 001</span>
+              <span className="photo-caption">FORM FOLLOWS FUNCTION <i>↗</i></span>
+              <span className="photo-coordinate">18°31' N · 73°51' E</span>
+            </div>
+          </Reveal>
           <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
         </section>
 
@@ -145,6 +159,20 @@ function App() {
             <div><strong>1st Place</strong><span>CraftVerse 2.0 · National Open Track</span></div>
             <div><strong>2nd Runner-up</strong><span>IEEE Workathon · 2026</span></div>
           </div>
+        </section>
+
+        <section className="image-interlude" aria-label="A study in form, light and structure">
+          <img
+            src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=85"
+            alt="Minimal modernist architecture framed by open sky"
+            loading="lazy"
+          />
+          <div className="interlude-overlay" />
+          <div className="interlude-copy">
+            <span>BETWEEN IDEAS & EXECUTION</span>
+            <p>Design with intention.<br /><em>Build with precision.</em></p>
+          </div>
+          <span className="interlude-index">VISUAL STUDY / 02</span>
         </section>
 
         <section className="work section-block" id="work">
