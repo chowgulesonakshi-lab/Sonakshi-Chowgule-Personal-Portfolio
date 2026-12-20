@@ -31,8 +31,10 @@ function KamuiHero() {
   const moonY = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
   const farMtnY = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
   const midMtnY = useTransform(scrollYProgress, [0, 1], ['0%', '6%'])
-  const ninjaX = useTransform(scrollYProgress, [0, 1], ['0px', '38px'])
-  const ninjaY = useTransform(scrollYProgress, [0, 1], ['0px', '-26px'])
+  const ninjaX = useTransform(scrollYProgress, [0, .18, .38, .58, .8, 1], ['0px', '72px', '166px', '252px', '340px', '430px'])
+  const ninjaY = useTransform(scrollYProgress, [0, .12, .28, .44, .6, .78, 1], ['0px', '-82px', '-12px', '-104px', '-20px', '-88px', '-145px'])
+  const ninjaRotation = useTransform(scrollYProgress, [0, .18, .38, .58, .8, 1], [0, 0, 360, 540, 720, 900])
+  const ninjaScale = useTransform(scrollYProgress, [0, .12, .22, .38, .5, .66, .8, 1], [1, .9, 1.08, .88, 1.06, .9, 1.08, .94])
   const contentY = useTransform(scrollYProgress, [0, 1], ['0px', '42px'])
   const contentOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0])
 
@@ -451,9 +453,9 @@ function KamuiHero() {
         {/* Dynamic Mid-Air Jumping Ninja (separate motion layer for smooth scroll glide) */}
         <motion.div
           className="hero-ninja-wrap"
-          style={reduce ? undefined : { x: ninjaX, y: ninjaY }}
+          style={reduce ? undefined : { x: ninjaX, y: ninjaY, rotate: ninjaRotation, scale: ninjaScale }}
         >
-          <svg viewBox="0 0 260 220" className="hero-ninja-svg">
+          <motion.svg viewBox="0 0 260 220" className="hero-ninja-svg" animate={reduce ? undefined : { y: [0, -10, 0, -6, 0], rotate: [0, -5, 5, -3, 0] }} transition={{ duration: 1.25, repeat: Infinity, ease: "easeInOut" }}>
             <defs>
               <linearGradient id="scarfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#1d1838" />
