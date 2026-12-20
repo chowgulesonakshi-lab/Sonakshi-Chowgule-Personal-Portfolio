@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Menu, X, Sparkles,
   MoveUpRight, Activity, ShieldCheck, Cloud, Database, Layers3,
@@ -64,6 +64,42 @@ function Reveal({ children, className = '', delay = 0 }) {
   return <motion.div className={className} initial={reduce ? false : {opacity:0,y:22}} whileInView={reduce ? {} : {opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.65,delay,ease:'easeOut'}} whileHover={{y:-3}}>{children}</motion.div>
 }
 
+function ScrollNinja({ progress }) {
+  const reduce = useReducedMotion()
+  const x = useTransform(progress,[0,.12,.27,.43,.59,.76,.91,1],['78vw','64vw','28vw','70vw','18vw','62vw','30vw','76vw'])
+  const y = useTransform(progress,[0,.12,.27,.43,.59,.76,.91,1],['17vh','28vh','39vh','51vh','63vh','72vh','81vh','86vh'])
+  const tilt = useTransform(progress,[0,.12,.27,.43,.59,.76,.91,1],[0,12,-8,10,-12,7,-9,0])
+  const forest = useTransform(progress,[0,.18,.34,.52,.7,.86,1],[0,.15,.95,.72,.1,.2,.85])
+  const night = useTransform(progress,[0,.18,.34,.52,.7,.86,1],[.12,.25,.35,.12,.3,.48,.9])
+  return <div className="scroll-world" aria-hidden="true">
+    <motion.div className="world-moon" style={{opacity:night}}/>
+    <motion.div className="world-mountains" style={{opacity:night}}/>
+    <motion.div className="world-bamboo" style={{opacity:forest}}><i/><i/><i/><i/><i/><i/></motion.div>
+    <motion.div className="world-mist mist-one" style={{x:useTransform(progress,[0,1],['-8%','12%'])}}/>
+    <motion.div className="world-mist mist-two" style={{x:useTransform(progress,[0,1],['10%','-12%'])}}/>
+    {!reduce && <motion.div className="scroll-ninja" style={{left:x,top:y,rotate:tilt}}>
+      <svg viewBox="0 0 150 190">
+        <ellipse cx="75" cy="178" rx="35" ry="6" fill="#17212a" opacity=".16"/>
+        <path d="M53 73 Q25 93 28 133 L58 122 L79 151 L108 119 Q110 91 94 74Z" fill="#202a34"/>
+        <path d="M51 83 Q30 109 11 117 L18 130 Q48 122 66 104Z" fill="#263746"/>
+        <path d="M92 82 Q116 88 128 108 L119 118 Q96 108 82 103Z" fill="#263746"/>
+        <path d="M57 120 Q43 137 31 158 L43 164 L70 139 L80 153 L66 174 L79 179 L104 150 L91 119Z" fill="#17212a"/>
+        <path d="M45 157 L28 169 Q25 174 31 177 L57 176 L67 165Z" fill="#b65e45"/>
+        <path d="M101 147 L116 163 Q120 169 114 173 L91 169 L82 158Z" fill="#b65e45"/>
+        <path d="M51 43 Q53 19 79 18 Q106 22 104 49 L97 76 Q81 91 58 72Z" fill="#17212a"/>
+        <path d="M47 49 Q69 34 107 49 L103 62 Q79 54 52 65Z" fill="#b65e45"/>
+        <path d="M60 55 Q73 49 86 54" fill="none" stroke="#f1e8d8" strokeWidth="3" strokeLinecap="round"/>
+        <path d="M101 44 Q126 34 138 18" fill="none" stroke="#b65e45" strokeWidth="5" strokeLinecap="round"/>
+        <path d="M70 18 Q89 4 108 18 L99 30 L68 28Z" fill="#263746"/>
+        <path d="M48 91 Q76 110 103 91" fill="none" stroke="#b65e45" strokeWidth="4"/>
+        <path d="M32 112 L11 103" stroke="#b65e45" strokeWidth="4" strokeLinecap="round"/>
+      </svg>
+      <span className="ninja-trail">✳</span>
+    </motion.div>}
+    <div className="world-caption">SCROLL TO FOLLOW THE STORY <span>↓</span></div>
+  </div>
+}
+
 function SectionLabel({ n, children }) {
   return <div className="section-label"><span>{n}</span><span>{children}</span><i/></div>
 }
@@ -86,7 +122,7 @@ function App() {
   const visibleProjects = projectFilter === 'ALL' ? projects : projects.filter(p=>p.category===projectFilter)
   const close = () => setMenuOpen(false)
   return <main>
-    <motion.div className="scroll-progress" style={{scaleX:progress}} />
+    <motion.div className="scroll-progress" style={{scaleX:progress}} /><ScrollNinja progress={scrollYProgress}/>
     <nav className="nav"><a className="wordmark" href="#home" onClick={close}>sonakshi<span>.</span></a><div className={`nav-links ${menuOpen?'open':''}`}><a href="#about" onClick={close}>About</a><a href="#work" onClick={close}>Projects</a><a href="#approach" onClick={close}>Approach</a><a href="#toolkit" onClick={close}>Toolkit</a><a className="nav-contact" href="#contact" onClick={close}>Let's talk <ArrowUpRight size={14}/></a></div><button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></nav>
 
     <section className="hero" id="home"><div className="hero-grid"/><div className="hero-meta"><span><i className="availability-dot"/> OPEN TO SOFTWARE / BACKEND OPPORTUNITIES</span><span>PUNE, INDIA · 2026</span></div><div className="hero-content"><Reveal><div className="hero-kicker"><Sparkles size={15}/> COMPUTER SCIENCE · SOFTWARE ENGINEERING</div></Reveal><Reveal delay={.08}><h1>I build<br/><span className="script-word">with intent<span className="scribble">↗</span></span><span className="period">.</span></h1></Reveal><Reveal delay={.16}><div className="hero-bottom"><p>I’m Sonakshi — a computer science student who likes turning complicated problems into clear products, thoughtful APIs and dependable software.</p><a href="#work" className="round-link" aria-label="Explore projects"><ArrowDown size={21}/></a></div></Reveal></div><div className="hero-side-note">BACKEND / PRODUCT / SYSTEMS</div><div className="hero-index"><span>SC / ENGINEERING PORTFOLIO</span><span>01 — 04</span></div><div className="hero-collage" aria-hidden="true"><div className="collage-paper paper-back"><span>FIELD NOTES</span><i>✳</i></div><div className="collage-paper paper-front"><span>IDEAS INTO<br/>INTERFACES</span><b>SC.</b><small>FIG. 01 — THE PRACTICE OF BUILDING</small></div><div className="collage-sun"/><div className="collage-orbit"/><span className="collage-hand">curious<br/>by design ↗</span><span className="collage-star">✳</span></div></section>
