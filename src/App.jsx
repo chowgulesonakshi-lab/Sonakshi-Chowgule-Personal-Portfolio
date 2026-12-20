@@ -159,6 +159,20 @@ function App() {
             <div><strong>1st Place</strong><span>CraftVerse 2.0 · National Open Track</span></div>
             <div><strong>2nd Runner-up</strong><span>IEEE Workathon · 2026</span></div>
           </div>
+          <Reveal className="about-photo-row">
+            <figure className="about-photo about-photo-large">
+              <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1100&q=82" alt="Sculptural architecture with strong geometric lines" loading="lazy" />
+              <figcaption>01 / FORM & FUNCTION</figcaption>
+            </figure>
+            <figure className="about-photo about-photo-small">
+              <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=82" alt="Thoughtfully designed creative workspace" loading="lazy" />
+              <figcaption>02 / SPACE TO THINK</figcaption>
+            </figure>
+            <figure className="about-photo about-photo-small">
+              <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=82" alt="Atmospheric city skyline at blue hour" loading="lazy" />
+              <figcaption>03 / WIDER PERSPECTIVE</figcaption>
+            </figure>
+          </Reveal>
         </section>
 
         <section className="image-interlude" aria-label="A study in form, light and structure">
