@@ -121,3 +121,51 @@ footer{height:75px;display:flex;align-items:center;justify-content:space-between
 @media(max-width:900px){.hero-orbit{right:5%;width:170px;height:170px;top:35%}.orbit-core{width:68px;height:68px}.project-card{grid-template-columns:1fr;row-gap:18px}.project-art{grid-column:1;grid-row:auto;height:320px}.project-info{grid-column:1;grid-row:auto;padding:0 5px}.project-actions .project-note{margin-left:0}.project-list{gap:22px}.approach-heading{align-items:flex-start;flex-direction:column}.approach-heading p{max-width:400px}.process-grid{grid-template-columns:1fr 1fr}.process-grid>div:nth-child(3){border-left:0;border-top:1px solid #d0c5d4;padding-left:0}.process-grid>div:nth-child(4){border-top:1px solid #d0c5d4}}
 @media(max-width:760px){.hero{min-height:650px}.hero-orbit{width:115px;height:115px;right:8%;top:22%}.orbit-core{width:52px;height:52px;border-radius:16px}.orbit-core svg{width:22px}.orbit-tag{font-size:6px;right:-16px}.hero h1{font-size:clamp(66px,13vw,100px)}.project-art{height:280px}.project-info{padding:0}.project-facts{gap:5px}.project-facts b{font-size:10px}.project-features{grid-template-columns:1fr 1fr}.approach{padding:75px 7%}.approach-heading{margin:40px 0}.approach-heading h2{font-size:47px}.process-grid>div{min-height:205px}.project-actions{align-items:flex-start}.project-actions .project-note{width:100%}}
 @media(max-width:430px){.hero-orbit{opacity:.45;right:2%;top:19%}.hero h1{font-size:63px}.project-art{height:245px}.finance-window{width:90%}.finance-stamp{width:65px;height:65px;font-size:11px}.vault-window{width:88%}.project-title-line h3{font-size:30px}.project-features{grid-template-columns:1fr}.process-grid{grid-template-columns:1fr}.process-grid>div,.process-grid>div+div,.process-grid>div:nth-child(3){border-left:0;border-top:1px solid #d0c5d4;padding:20px 0;min-height:0}.process-grid>div:first-child{border-top:0}.process-grid>div>span{top:20px}}
+
+
+/* Motion + interaction layer */
+.scroll-progress{position:fixed;z-index:50;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#c9a8e7,#e7aebe,#a6cbb2);transform-origin:0 50%;pointer-events:none}
+.hero-orbit{animation:orbit-float 7s ease-in-out infinite}
+.orbit-ring{animation:orbit-spin 24s linear infinite}
+.orbit-core{animation:core-breathe 4s ease-in-out infinite}
+@keyframes orbit-float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+@keyframes orbit-spin{to{rotate:360deg}}
+@keyframes core-breathe{0%,100%{box-shadow:0 20px 60px #08060b66,0 0 0 0 #c9a8e722}50%{box-shadow:0 24px 65px #08060b77,0 0 0 13px #c9a8e700}}
+.hero-kicker svg{animation:sparkle-turn 9s linear infinite}
+@keyframes sparkle-turn{to{rotate:360deg}}
+.round-link svg{animation:arrow-nudge 1.8s ease-in-out infinite}
+@keyframes arrow-nudge{0%,100%{translate:0 0}50%{translate:0 4px}}
+.project-filters{display:flex;gap:8px;flex-wrap:wrap;margin:-22px 0 24px}
+.project-filters button{appearance:none;border:1px solid #d8d0d9;background:transparent;color:#786f7d;padding:10px 13px;border-radius:30px;font:9px var(--mono);letter-spacing:.8px;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.project-filters button:hover{transform:translateY(-2px);border-color:#a58abb;color:#72578e}
+.project-filters button.active{background:#29232f;color:#f8f3f8;border-color:#29232f}
+.project-filters button span{font-size:8px;opacity:.65;margin-left:8px}
+.project-card{transform-style:preserve-3d;transition:box-shadow .35s,border-color .35s,transform .35s}
+.project-card:hover{border-color:#c7b6d5;box-shadow:0 24px 65px #35273e14}
+.project-art{isolation:isolate}
+.project-art:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#ffffff22 48%,transparent 70%);translate:-120% 0;transition:translate .8s ease;pointer-events:none;z-index:4}
+.project-card:hover .project-art:after{translate:120% 0}
+.finance-chart i{transform-origin:bottom;animation:bar-rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+.finance-chart i:nth-child(2n){animation-delay:.08s}.finance-chart i:nth-child(3n){animation-delay:.16s}
+@keyframes bar-rise{from{scale:1 .08;opacity:.2}to{scale:1 1;opacity:1}}
+.endpoint-row>i{animation:status-pulse 2s ease-in-out infinite}
+.endpoint-row.issue>i{animation-delay:.7s}
+@keyframes status-pulse{0%,100%{box-shadow:0 0 0 0 #9ed0a900}50%{box-shadow:0 0 0 5px #9ed0a91a}}
+.vault-window{transition:transform .4s ease,box-shadow .4s}
+.project-card:hover .vault-window{transform:rotate(0) translateY(-4px);box-shadow:0 28px 60px #3d3c5b35}
+.skill-group>div:last-child{display:flex;flex-wrap:wrap;gap:7px}
+.skill-group>div:last-child button{appearance:none;border:1px solid #e0d9e3;background:#f2edf1;color:#706975;padding:8px 11px;border-radius:3px;font:10px 'DM Sans';cursor:pointer;transition:all .2s}
+.skill-group>div:last-child button:hover{border-color:#a88bc0;background:#e9e0ef;color:#59466b;transform:translateY(-2px)}
+.skill-group>div:last-child button.selected{background:#302936;border-color:#302936;color:#fff}
+.skill-detail{display:flex;align-items:center;gap:15px;min-height:60px;margin-top:16px;padding:13px 17px;border:1px dashed #d6ccd8;color:#837988;transition:background .25s,border-color .25s}
+.skill-detail>span{font:8px var(--mono);letter-spacing:1px;color:#a28ab4}
+.skill-detail>b{font:500 16px 'Playfair Display';color:#4b414f}
+.skill-detail>small{font-size:10px;color:#8b828d}
+.skill-detail.visible{background:#eee7f1;border-style:solid;border-color:#d8c9e1}
+.contact-cta{position:relative;overflow:hidden}
+.contact-cta:after{content:'';position:absolute;inset:0;background:#ffffff18;transform:translateX(-110%) skewX(-20deg);transition:transform .5s}
+.contact-cta:hover:after{transform:translateX(110%) skewX(-20deg)}
+.nav-links a,.contact-bottom a{transition:transform .2s,color .2s}
+.nav-links a:hover,.contact-bottom a:hover{transform:translateY(-2px)}
+@media(max-width:760px){.hero-orbit{animation-duration:9s}.project-filters{margin-top:-12px}.skill-detail{align-items:flex-start;flex-direction:column;gap:5px}.skill-detail>small{line-height:1.5}.scroll-progress{height:2px}}
+@media(prefers-reduced-motion:reduce){.hero-orbit,.orbit-ring,.orbit-core,.hero-kicker svg,.round-link svg,.finance-chart i,.endpoint-row>i{animation:none!important}.project-art:after{display:none}}
