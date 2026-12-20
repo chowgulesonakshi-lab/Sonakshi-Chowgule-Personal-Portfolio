@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import {
   ArrowDown,
@@ -56,6 +56,10 @@ function App() {
   const [activeSection, setActiveSection] = useState('home')
   const [projectFilter, setProjectFilter] = useState('ALL')
   const [activeSkill, setActiveSkill] = useState('FastAPI')
+  const aboutRef = useRef(null)
+  const projectsRef = useRef(null)
+  const skillsRef = useRef(null)
+  const contactRef = useRef(null)
 
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, {
@@ -93,7 +97,7 @@ function App() {
   return (
     <div className="world-shell">
       {/* Persistent Continuous Scroll-Driven Landscape */}
-      <ContinuousWorld />
+      <ContinuousWorld sectionRefs={{ about: aboutRef, projects: projectsRef, skills: skillsRef, contact: contactRef }} />
 
       {/* Hairline Journey Scroll Progress */}
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
@@ -184,7 +188,7 @@ function App() {
         </section>
 
         {/* II. ABOUT — Dense Bamboo Forest */}
-        <section className="chapter chapter-about" id="about">
+        <section ref={aboutRef} className="chapter chapter-about" id="about">
           <ChapterHeading numeral="II" place="BAMBOO GROVE">
             ABOUT
           </ChapterHeading>
@@ -231,7 +235,7 @@ function App() {
         </section>
 
         {/* III. PROJECTS — Ancient Japanese Fortress / Temple */}
-        <section className="chapter chapter-projects" id="work">
+        <section ref={projectsRef} className="chapter chapter-projects" id="work">
           <ChapterHeading numeral="III" place="ANCIENT FORTRESS">
             SELECTED WORK
           </ChapterHeading>
@@ -384,7 +388,7 @@ function App() {
         </section>
 
         {/* IV. SKILLS — Elevated Mountain Ridge */}
-        <section className="chapter chapter-skills" id="toolkit">
+        <section ref={skillsRef} className="chapter chapter-skills" id="toolkit">
           <ChapterHeading numeral="IV" place="MOUNTAIN RIDGE">
             TOOLKIT &amp; CRAFT
           </ChapterHeading>
@@ -441,7 +445,7 @@ function App() {
         </section>
 
         {/* V. CONTACT — Peaceful Open Mountain Clearing */}
-        <section className="chapter chapter-contact" id="contact">
+        <section ref={contactRef} className="chapter chapter-contact" id="contact">
           <ChapterHeading numeral="V" place="OPEN CLEARING">
             CORRESPONDENCE
           </ChapterHeading>
