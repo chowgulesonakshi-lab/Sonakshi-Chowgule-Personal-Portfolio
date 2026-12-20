@@ -440,3 +440,45 @@ footer .wordmark{color:#20242a}
  .hero h1{font-size:57px}
  .project-art{height:255px}
 }
+
+
+/* KAMUI-inspired scroll journey — original ninja illustration and layered landscape. */
+html{scroll-behavior:smooth}
+body{background:#e9e1d5}
+main{position:relative;isolation:isolate;overflow:clip}
+.scroll-progress{z-index:100}
+.scroll-world{position:fixed;inset:0;z-index:12;pointer-events:none;overflow:hidden}
+.world-moon{position:absolute;width:clamp(110px,17vw,230px);height:clamp(110px,17vw,230px);right:12%;top:12%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9e9 0 28%,#e7cda6 68%,#d7ad83 100%);box-shadow:0 0 80px #e4c99b66}
+.world-mountains{position:absolute;inset:auto -5% 0;height:38vh;background:#65716c;clip-path:polygon(0 80%,12% 48%,22% 70%,36% 20%,51% 66%,64% 32%,80% 74%,92% 42%,100% 65%,100% 100%,0 100%);opacity:.2}
+.world-mountains:after{content:'';position:absolute;inset:24% 0 0;background:#354c4b;clip-path:polygon(0 50%,20% 12%,38% 66%,55% 20%,73% 70%,88% 28%,100% 58%,100% 100%,0 100%);opacity:.55}
+.world-bamboo{position:absolute;inset:0 0 0 auto;width:30%;display:flex;justify-content:space-around;align-items:stretch;opacity:.7}
+.world-bamboo i{display:block;position:relative;width:8px;height:100%;background:linear-gradient(90deg,#40594a,#87917a 48%,#344d40);transform:rotate(3deg);transform-origin:bottom}
+.world-bamboo i:before,.world-bamboo i:after{content:'';position:absolute;left:-35px;width:80px;height:35px;border-radius:100% 0 100% 0;background:#607b61;transform:rotate(-24deg);top:22%}
+.world-bamboo i:after{top:39%;left:-42px;transform:rotate(24deg) scale(.8);background:#829277}
+.world-mist{position:absolute;left:-10%;width:120%;height:90px;border-radius:50%;filter:blur(30px);background:#f6f0e4a6}
+.mist-one{top:46%}.mist-two{top:70%;opacity:.7}
+.scroll-ninja{position:fixed;width:clamp(82px,9vw,126px);height:160px;z-index:30;transform-origin:50% 80%;filter:drop-shadow(0 14px 12px #17212a30);will-change:transform,left,top}
+.scroll-ninja svg{width:100%;height:100%;overflow:visible}
+.ninja-trail{position:absolute;top:8%;right:-18%;font-size:30px;color:#b65e45;opacity:.8;animation:ninjaSpark 1.8s ease-in-out infinite}
+.world-caption{position:absolute;right:24px;bottom:22px;font:8px var(--mono);letter-spacing:1.8px;color:#6c716e;opacity:.8}
+.world-caption span{font-size:15px;color:#b65e45;margin-left:10px}
+.hero,.intro,.work,.approach,.toolkit,.contact,footer{position:relative}
+.hero{background:linear-gradient(180deg,#d9d5c9 0%,#eee8dc 72%,#e9e1d5 100%)}
+.hero:before{content:'';position:absolute;left:0;right:0;bottom:0;height:23%;background:linear-gradient(165deg,transparent 0 34%,#9da995 35% 52%,#748775 53% 100%);clip-path:polygon(0 45%,18% 12%,33% 58%,52% 20%,69% 55%,84% 5%,100% 46%,100% 100%,0 100%);opacity:.28}
+.intro{background:linear-gradient(180deg,#e9e1d5 0%,#e2e4d9 100%)}
+.work{background:linear-gradient(180deg,#e2e4d9 0%,#d8e0d7 100%)}
+.approach{background:linear-gradient(180deg,#d9e0e8 0%,#e5ddd0 100%)}
+.toolkit{background:linear-gradient(180deg,#e5ddd0 0%,#e8d6c7 100%)}
+.contact{background:linear-gradient(180deg,#33465b 0%,#202d3b 100%)}
+.project-art{box-shadow:0 24px 60px #263b5220}
+.project-card{position:relative}
+.section-label,.hero-content,.project-info,.approach-inner,.toolkit-heading,.skill-grid,.contact-content,.contact-bottom{position:relative;z-index:2}
+@keyframes ninjaSpark{0%,100%{transform:scale(.8) rotate(0deg);opacity:.45}50%{transform:scale(1.2) rotate(45deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ninja-trail{animation:none}}
+@media(max-width:760px){
+ .scroll-ninja{width:78px;height:116px}
+ .world-moon{right:7%;top:9%;width:110px;height:110px}
+ .world-bamboo{width:45%;opacity:.45}
+ .world-caption{right:12px;bottom:12px;font-size:6px}
+ .world-mist{height:55px}
+}
