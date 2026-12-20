@@ -445,7 +445,7 @@ footer .wordmark{color:#20242a}
 /* KAMUI-inspired scroll journey — original ninja illustration and layered landscape. */
 html{scroll-behavior:smooth}
 body{background:#e9e1d5}
-main{position:relative;isolation:isolate;overflow:clip}
+main{position:relative;isolation:isolate}
 .scroll-progress{z-index:100}
 .scroll-world{position:fixed;inset:0;z-index:12;pointer-events:none;overflow:hidden}
 .world-moon{position:absolute;width:clamp(110px,17vw,230px);height:clamp(110px,17vw,230px);right:12%;top:12%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9e9 0 28%,#e7cda6 68%,#d7ad83 100%);box-shadow:0 0 80px #e4c99b66}
@@ -458,7 +458,7 @@ main{position:relative;isolation:isolate;overflow:clip}
 .world-mist{position:absolute;left:-10%;width:120%;height:90px;border-radius:50%;filter:blur(30px);background:#f6f0e4a6}
 .mist-one{top:46%}.mist-two{top:70%;opacity:.7}
 .scroll-ninja{position:fixed;width:clamp(82px,9vw,126px);height:160px;z-index:30;transform-origin:50% 80%;filter:drop-shadow(0 14px 12px #17212a30);will-change:transform,left,top}
-.scroll-ninja svg{width:100%;height:100%;overflow:visible}
+.scroll-ninja svg{width:100%;height:100%;overflow:visible;animation:ninjaRun .42s ease-in-out infinite alternate}
 .ninja-trail{position:absolute;top:8%;right:-18%;font-size:30px;color:#b65e45;opacity:.8;animation:ninjaSpark 1.8s ease-in-out infinite}
 .world-caption{position:absolute;right:24px;bottom:22px;font:8px var(--mono);letter-spacing:1.8px;color:#6c716e;opacity:.8}
 .world-caption span{font-size:15px;color:#b65e45;margin-left:10px}
@@ -473,8 +473,9 @@ main{position:relative;isolation:isolate;overflow:clip}
 .project-art{box-shadow:0 24px 60px #263b5220}
 .project-card{position:relative}
 .section-label,.hero-content,.project-info,.approach-inner,.toolkit-heading,.skill-grid,.contact-content,.contact-bottom{position:relative;z-index:2}
+@keyframes ninjaRun{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-7px) rotate(2deg)}}
 @keyframes ninjaSpark{0%,100%{transform:scale(.8) rotate(0deg);opacity:.45}50%{transform:scale(1.2) rotate(45deg);opacity:1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ninja-trail{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ninja-trail,.scroll-ninja svg{animation:none}}
 @media(max-width:760px){
  .scroll-ninja{width:78px;height:116px}
  .world-moon{right:7%;top:9%;width:110px;height:110px}
