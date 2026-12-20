@@ -97,6 +97,23 @@ function App() {
               <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
+          <div className="hero-art hero-artwork" aria-hidden="true">
+            <div className="hero-art-grid" />
+            <div className="hero-art-halo halo-outer" />
+            <div className="hero-art-halo halo-inner" />
+            <div className="hero-art-orbit orbit-horizontal" />
+            <div className="hero-art-orbit orbit-diagonal" />
+            <div className="hero-art-orbit orbit-vertical" />
+            <div className="hero-art-core"><span>SC</span></div>
+            <span className="hero-art-node node-one" />
+            <span className="hero-art-node node-two" />
+            <span className="hero-art-node node-three" />
+            <span className="hero-art-label label-top">IDEAS → SYSTEMS</span>
+            <span className="hero-art-label label-side">EST. 2024 / IN PROGRESS</span>
+            <span className="hero-art-label label-bottom">CURIOSITY IN MOTION <i>✳</i></span>
+            <span className="hero-art-coordinate coordinate-one">18°31' N</span>
+            <span className="hero-art-coordinate coordinate-two">73°55' E</span>
+          </div>
           <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
         </section>
 
