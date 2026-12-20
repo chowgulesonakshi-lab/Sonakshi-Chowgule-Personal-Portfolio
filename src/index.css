@@ -1461,3 +1461,166 @@ html[data-theme="dark"] .skill-group:hover {
   border-color: rgba(255, 155, 115, .58);
 }
 html[data-theme="dark"] .theme-toggle:focus-visible { outline-color: #ff9b73; }
+
+
+/* PALETTE REBALANCE — remove residual cool highlights and give warm mode tonal rhythm. */
+/* Dark mode: coral + acid-lime + restrained violet; no icy blue/mint leftovers. */
+html[data-theme="dark"] {
+  --blue:#ff9873;
+  --blue-dark:#e87955;
+  --mint:#d4f56a;
+}
+html[data-theme="dark"] .kinetic-art {
+  border-color:rgba(255,152,115,.24);
+  background:
+    radial-gradient(ellipse at 51% 47%,rgba(255,152,115,.19),transparent 34%),
+    radial-gradient(ellipse at 72% 28%,rgba(212,245,106,.09),transparent 32%),
+    linear-gradient(155deg,#29202a 0%,#17151f 52%,#171a20 100%);
+  box-shadow:inset 0 0 100px rgba(255,152,115,.055),0 30px 85px rgba(0,0,0,.28);
+}
+html[data-theme="dark"] .kinetic-grain {
+  background-image:linear-gradient(rgba(255,220,201,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,220,201,.09) 1px,transparent 1px);
+}
+html[data-theme="dark"] .kinetic-topline span:first-child,
+html[data-theme="dark"] .kinetic-bottomline i,
+html[data-theme="dark"] .kinetic-letter span,
+html[data-theme="dark"] .kinetic-word span,
+html[data-theme="dark"] .preview-feature-top span:last-child,
+html[data-theme="dark"] .preview-feature-title span,
+html[data-theme="dark"] .preview-feature-line,
+html[data-theme="dark"] .preview-number,
+html[data-theme="dark"] .preview-row:hover .preview-arrow {
+  color:#ff9873;
+}
+html[data-theme="dark"] .kinetic-orbit.orbit-b { border-color:rgba(255,152,115,.38); }
+html[data-theme="dark"] .ribbon-a {
+  border-top-color:rgba(255,152,115,.86);
+  border-left-color:rgba(255,152,115,.3);
+}
+html[data-theme="dark"] .ribbon-b {
+  border-right-color:rgba(212,245,106,.82);
+  border-bottom-color:rgba(212,245,106,.25);
+}
+html[data-theme="dark"] .kinetic-glow {
+  background:radial-gradient(circle,rgba(255,152,115,.28),rgba(212,245,106,.07) 45%,transparent 72%);
+}
+html[data-theme="dark"] .kinetic-letter {
+  text-shadow:0 14px 50px rgba(255,152,115,.18),4px 8px 0 rgba(7,13,22,.55);
+}
+html[data-theme="dark"] .intro-band::before,
+html[data-theme="dark"] .work::before,
+html[data-theme="dark"] .contact::before {
+  background:linear-gradient(90deg,#ff9873,#d4f56a,transparent);
+}
+html[data-theme="dark"] .section-block:has(.section-heading):hover .section-heading .section-index,
+html[data-theme="dark"] .project-card:hover .project-content h3 {
+  color:#ff9873;
+}
+html[data-theme="dark"] .project-card:hover { border-color:rgba(255,152,115,.42); }
+html[data-theme="dark"] .hero-artwork.work-preview {
+  border-color:rgba(255,152,115,.22);
+  background:linear-gradient(145deg,rgba(43,31,39,.96),rgba(20,20,28,.99));
+}
+html[data-theme="dark"] .preview-feature {
+  border-color:rgba(255,152,115,.23);
+  background:linear-gradient(120deg,rgba(91,49,45,.34),rgba(31,28,36,.62));
+}
+html[data-theme="dark"] .work-preview:hover .preview-feature {
+  border-color:rgba(255,152,115,.48);
+  background:linear-gradient(120deg,rgba(105,55,46,.4),rgba(31,28,36,.7));
+}
+html[data-theme="dark"] .preview-head i {
+  background:#d4f56a;
+  box-shadow:0 0 10px rgba(212,245,106,.55);
+}
+html[data-theme="dark"] .preview-row:hover { background:rgba(255,152,115,.07); }
+
+/* Warm mode: keep the parchment base, but alternate sage, clay and plum surfaces. */
+html[data-theme="light"] {
+  --paper:#eee7da;
+  --white:#f7f0e4;
+  --ink:#292820;
+  --muted:#6e685d;
+  --line:rgba(55,51,42,.2);
+  --blue:#a64f38;
+  --blue-dark:#843d2d;
+  --mint:#71846a;
+}
+html[data-theme="light"] .site-shell {
+  background:
+    radial-gradient(ellipse at 82% 8%,rgba(174,112,78,.16),transparent 34%),
+    radial-gradient(ellipse at 7% 53%,rgba(111,132,105,.18),transparent 31%),
+    linear-gradient(145deg,#eee7da 0%,#e8dfd0 55%,#eee7da 100%);
+}
+html[data-theme="light"] .intro-band {
+  background:linear-gradient(110deg,#d4d9c9 0%,#dce0d1 52%,#cbd4c2 100%);
+  border-color:rgba(65,78,57,.22);
+}
+html[data-theme="light"] .intro-inner p { color:#30362d; }
+html[data-theme="light"] .intro-inner em,
+html[data-theme="light"] .section-index,
+html[data-theme="light"] .recognition-label { color:#9a4934; }
+html[data-theme="light"] .work {
+  background:linear-gradient(125deg,#e3d4c2 0%,#eadfce 48%,#d9cbbb 100%);
+  border-color:rgba(91,66,48,.2);
+}
+html[data-theme="light"] .work::after { opacity:.07; }
+html[data-theme="light"] .project-filters button:hover,
+html[data-theme="light"] .project-filters button.filter-active {
+  color:#713d30;
+  background:#f2e7d8;
+  border-color:rgba(166,79,56,.36);
+}
+html[data-theme="light"] .project-card:hover { border-color:rgba(166,79,56,.42); }
+html[data-theme="light"] .project-card:hover .project-content h3 { color:#9a4934; }
+html[data-theme="light"] .project-features li::before { background:#a85b42; }
+html[data-theme="light"] .skill-group {
+  background:linear-gradient(145deg,#f7f0e4,#eae1d2);
+  border-color:rgba(70,63,50,.2);
+  box-shadow:0 10px 28px rgba(73,58,39,.045);
+}
+html[data-theme="light"] .skill-group:nth-child(3n+1) { border-top:3px solid #9a4934; }
+html[data-theme="light"] .skill-group:nth-child(3n+2) { border-top:3px solid #71846a; }
+html[data-theme="light"] .skill-group:nth-child(3n) { border-top:3px solid #88708e; }
+html[data-theme="light"] .skill-group-top { color:#9a4934; }
+html[data-theme="light"] .skill-group:hover {
+  border-color:rgba(166,79,56,.42);
+  box-shadow:0 18px 42px rgba(73,58,39,.11);
+}
+html[data-theme="light"] .learning-note {
+  background:linear-gradient(105deg,#d8dfd0,#e4e7d9);
+  border-left:3px solid #71846a;
+  color:#4d5948;
+}
+html[data-theme="light"] .learning-note svg,
+html[data-theme="light"] .learning-note strong { color:#536c4d; }
+html[data-theme="light"] .contact {
+  background:radial-gradient(ellipse at 88% 10%,rgba(191,132,91,.2),transparent 36%),linear-gradient(135deg,#302c2b,#3c3432 65%,#343a31);
+  border-top-color:rgba(255,255,255,.12);
+  color:#f7f0e4;
+}
+html[data-theme="light"] .contact .section-heading .heading-rule { background:rgba(247,240,228,.2); }
+html[data-theme="light"] .contact .section-index,
+html[data-theme="light"] .contact-kicker,
+html[data-theme="light"] .contact-grid h2 em { color:#efaa83; }
+html[data-theme="light"] .contact .section-aside { color:#c4b8aa; }
+html[data-theme="light"] .contact-grid h2 { color:#f7f0e4; }
+html[data-theme="light"] .contact-copy p { color:#d9d0c5; }
+html[data-theme="light"] .contact-github { color:#eee4d8; }
+html[data-theme="light"] .contact-github:hover { color:#efaa83; }
+html[data-theme="light"] .footer { border-color:rgba(247,240,228,.2); color:#c4b8aa; }
+html[data-theme="light"] .footer .brand { color:#f7f0e4; }
+html[data-theme="light"] .footer .brand-mark { background:#efaa83; color:#302c2b; }
+html[data-theme="light"] .footer > a:not(.brand) { color:#eee4d8; }
+html[data-theme="light"] .scroll-progress { background:linear-gradient(90deg,#a64f38,#71846a); }
+html[data-theme="light"] .main-nav a:hover,
+html[data-theme="light"] .main-nav .nav-active,
+html[data-theme="light"] .header-cta:hover,
+html[data-theme="light"] .text-link:hover,
+html[data-theme="light"] .inline-link:hover { color:#a64f38; }
+html[data-theme="light"] .hero h1 em,
+html[data-theme="light"] .about-grid h2 em,
+html[data-theme="light"] .work-heading h2 em,
+html[data-theme="light"] .skills-heading h2 em { color:#a64f38; }
+html[data-theme="light"] .button-dark:hover { background:#a64f38; }
+html[data-theme="light"] .main-nav a::after { background:#a64f38; }
