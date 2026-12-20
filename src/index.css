@@ -489,28 +489,3 @@ html,body,.site-shell { background: #0b0b10; color: #f0edf6; }
 }
 
 
-/* HERO PHOTO — preserve the existing graphite / ultraviolet / lime identity. */
-.hero.section-wrap { min-height: min(790px,calc(100vh - 78px)); grid-template-columns: minmax(0,1.02fr) minmax(0,1.18fr); align-items: center; gap: clamp(20px,3vw,54px); padding-top: 66px; padding-bottom: 78px; }
-.hero-copy { position: relative; z-index: 3; }
-.hero h1 { max-width: 780px; font-size: clamp(54px,6.1vw,94px); line-height: .98; letter-spacing: -.075em; }
-.hero h1 em { display: inline-block; font-style: normal; background: linear-gradient(100deg,#a879f5 0%,#c8b4ff 55%,#f0edf6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero-description { max-width: 490px; font-size: clamp(15px,1.35vw,19px); line-height: 1.65; }
-.hero-art.hero-photo { position: relative; align-self: stretch; min-height: 570px; display: flex; align-items: flex-end; justify-content: center; overflow: visible; }
-.hero-photo img { position: relative; z-index: 1; display: block; width: min(100%,760px); height: auto; max-height: 690px; object-fit: contain; object-position: center bottom; mix-blend-mode: screen; filter: drop-shadow(0 22px 46px rgba(0,0,0,.32)); }
-.hero-photo-glow { position: absolute; inset: 8% 4% 2% 8%; border-radius: 48%; background: radial-gradient(ellipse at 65% 50%,rgba(124,83,188,.34),rgba(68,50,109,.15) 44%,transparent 72%); filter: blur(28px); }
-.hero-photo-caption { position: absolute; z-index: 2; left: 0; right: 2%; bottom: 12px; display: flex; justify-content: space-between; gap: 12px; color: #a99dbb; font: 10px var(--mono); letter-spacing: .19em; text-transform: uppercase; }
-.hero-photo-caption span:first-child::before { content: ''; display: inline-block; width: 42px; height: 2px; margin: 0 14px 3px 0; background: #d4f56a; }
-.hero-scroll { z-index: 4; }
-@media (max-width: 900px) {
- .hero.section-wrap { min-height: auto; grid-template-columns: 1fr; gap: 4px; padding-top: 78px; }
- .hero-art.hero-photo { min-height: 0; max-height: 620px; margin: -8px -4% 0; }
- .hero-photo img { width: min(100%,650px); max-height: 590px; }
- .hero-photo-caption { left: 7%; right: 7%; }
-}
-@media (max-width: 540px) {
- .hero.section-wrap { padding-top: 58px; }
- .hero h1 { font-size: clamp(47px,12vw,64px); }
- .hero-art.hero-photo { margin: 4px -7% 0; }
- .hero-photo-caption { font-size: 8px; letter-spacing: .1em; }
-}
-@media (prefers-reduced-motion: reduce) { .hero-photo img { filter: none; } }
