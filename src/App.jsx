@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll } from 'framer-motion'
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Menu, X,
   Code2, Database, Layers3, Sparkles, Terminal, ExternalLink
@@ -97,17 +97,20 @@ function App() {
               <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
-          <Reveal className="hero-art" delay={.18} style={{ y: heroLift, scale: heroScale }}> 
-            <div className="art-topline"><span>ENGINEERING / PORTFOLIO</span><span>2026 — 2028</span></div>
-            <div className="art-composition">
-              <motion.div className="art-ring ring-a" style={{ rotate: ringRotation }} /><motion.div className="art-ring ring-b" style={{ rotate: ringRotation }} />
-              <div className="art-cross cross-a" /><div className="art-cross cross-b" />
-              <div className="art-monogram">S<span>.</span></div>
-              <div className="art-coordinate coord-a">18°31' N<br />73°51' E</div>
-              <div className="art-coordinate coord-b">SYSTEMS<br />THINKING</div>
-              <div className="art-pill"><Sparkles size={13} /> CURIOUS BY DESIGN</div>
+          <Reveal className="hero-art" delay={.18}>
+            <div className="art-topline"><span>ON STAGE / IN THE BUILD</span><span>SONAKSHI · 2026</span></div>
+            <div className="hero-photo-frame">
+              <div className="photo-frame-label">01 <span>—</span> THE PERSON BEHIND THE CODE</div>
+              <img
+                className="hero-podium-photo"
+                src="/image.png"
+                alt="Sonakshi speaking at a podium"
+                fetchPriority="high"
+              />
+              <span className="photo-frame-corner photo-corner-top" />
+              <span className="photo-frame-corner photo-corner-bottom" />
             </div>
-            <div className="art-bottomline"><span>DESIGN WITH PURPOSE</span><span>01 / 05</span></div>
+            <div className="art-bottomline"><span>IDEAS, EXPRESSED AND ENGINEERED</span><span>PUNE / INDIA</span></div>
           </Reveal>
           <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
         </section>
