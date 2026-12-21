@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll } from 'framer-motion'
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Menu, X,
-  Code2, Database, Layers3, Sparkles, Terminal, ExternalLink, Sun, Moon
+  Code2, Database, Layers3, Sparkles, Terminal, ExternalLink, Sun, Moon, Mail
 } from 'lucide-react'
 import { projects, skills } from './data/portfolio'
 
@@ -223,7 +223,7 @@ function App() {
         <section className="contact section-block" id="contact">
           <div className="section-wrap">
             <div className="section-heading"><span className="section-index">04 / CONTACT</span><span className="heading-rule" /><span className="section-aside">OPEN TO THE RIGHT CHALLENGE</span></div>
-            <div className="contact-grid"><Reveal><span className="contact-kicker">HAVE A PROBLEM WORTH SOLVING?</span><h2>Let's build<br /><em>something useful.</em></h2></Reveal><Reveal delay={.12} className="contact-copy"><p>I'm looking for opportunities across backend, software, full-stack, and DevOps-oriented engineering — to contribute to thoughtful teams and build reliable software.</p><a className="button button-primary" href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16} /></a><a className="contact-github" href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer"><Github size={16} /> Explore GitHub <ArrowUpRight size={14} /></a></Reveal></div>
+            <div className="contact-grid"><Reveal><span className="contact-kicker">HAVE A PROBLEM WORTH SOLVING?</span><h2>Let's build<br /><em>something useful.</em></h2></Reveal><Reveal delay={.12} className="contact-copy"><p>I'm looking for opportunities across backend, software, full-stack, and DevOps-oriented engineering — to contribute to thoughtful teams and build reliable software.</p><a className="button button-primary" href="mailto:chowgulesonakshi@gmail.com?subject=Hello%20Sonakshi" aria-label="Email Sonakshi at chowgulesonakshi@gmail.com"><Mail size={16} /> Mail me <ArrowUpRight size={16} /></a><a className="contact-email" href="mailto:chowgulesonakshi@gmail.com">chowgulesonakshi@gmail.com</a><a className="contact-linkedin" href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/" target="_blank" rel="noreferrer"><Linkedin size={16} /> Connect on LinkedIn <ArrowUpRight size={14} /></a><a className="contact-github" href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer"><Github size={16} /> Explore GitHub <ArrowUpRight size={14} /></a></Reveal></div>
             <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">SC</span><span>SONAKSHI CHOWGULE</span></a><span>DESIGNED WITH INTENT · BUILT WITH CURIOSITY</span><a href="#home">BACK TO TOP ↑</a><small>© 2026</small></footer>
           </div>
         </section>
