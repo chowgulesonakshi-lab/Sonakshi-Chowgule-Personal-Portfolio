@@ -24,7 +24,7 @@ export const projects = [
       'Incident and dependency views',
       'AI-assisted incident analysis',
     ],
-  },,
+  },
   {
     number: '02',
     name: 'KharchaKlick',
@@ -47,7 +47,7 @@ export const projects = [
       'Forecasting and savings tools',
       'AI finance chat',
     ],
-  },,
+  },
   {
     number: '03',
     name: 'CloudVault2',
@@ -72,7 +72,6 @@ export const projects = [
     ],
     caveat: 'Current build note: authentication and durable file-volume storage still need work; uploaded files use local filesystem storage.',
   },
-]
 ]
 
 export const approachSteps = [
