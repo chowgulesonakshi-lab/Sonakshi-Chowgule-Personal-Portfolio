@@ -1640,3 +1640,16 @@ html[data-theme="light"] .contact-linkedin:hover { color:#efaa83; }
 @media (max-width:440px) {
   .contact-email,.contact-linkedin,.contact-github { margin:16px 14px 0 0; }
 }
+
+
+/* Unified contact actions */
+.contact-actions { display:flex; align-items:center; flex-wrap:wrap; gap:16px 24px; }
+.contact-actions .button { margin:0; flex:0 0 auto; }
+.contact-link { display:inline-flex; align-items:center; gap:8px; color:#e2e7eb; font-size:14px; text-decoration:none; white-space:nowrap; transition:color .25s ease; }
+.contact-link:hover { color:#ff9b73; }
+html[data-theme="light"] .contact-link { color:#eee4d8; }
+html[data-theme="light"] .contact-link:hover { color:#efaa83; }
+@media (max-width:600px) {
+  .contact-actions { align-items:flex-start; gap:18px 22px; }
+  .contact-actions .button { margin-bottom:2px; }
+}
