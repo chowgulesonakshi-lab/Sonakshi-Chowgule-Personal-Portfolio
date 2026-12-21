@@ -3,29 +3,6 @@ import { Braces, Database, Layers3, Code2, Workflow, Terminal, GitBranch } from 
 export const projects = [
   {
     number: '01',
-    name: 'KharchaKlick',
-    eyebrow: 'PERSONAL FINANCE · PRODUCT BUILD',
-    summary: 'A finance companion with a simple ambition: make the numbers behind everyday spending easier to understand, not just easier to record.',
-    story: 'I’m building it as more than an expense form. The product brings transaction tracking together with useful context — from category insights and receipt capture to forecasting and an AI finance companion.',
-    stack: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'React', 'Tailwind'],
-    href: 'https://github.com/chowgulesonakshi-lab/KharchaKlick',
-    category: 'PRODUCT',
-    tone: 'sakura',
-    kind: 'finance',
-    facts: [
-      { label: 'API', value: 'FastAPI' },
-      { label: 'DATA', value: 'PostgreSQL' },
-      { label: 'FOCUS', value: 'Useful insights' },
-    ],
-    features: [
-      'Expense tracking & categories',
-      'Receipt OCR workflow',
-      'Forecasting and savings tools',
-      'AI finance chat',
-    ],
-  },
-  {
-    number: '02',
     name: 'Sentinel API',
     eyebrow: 'BACKEND SYSTEMS · API OBSERVABILITY',
     summary: 'An API monitoring platform that keeps checking endpoints, catches unhealthy behaviour and turns failures into visible incidents.',
@@ -47,7 +24,30 @@ export const projects = [
       'Incident and dependency views',
       'AI-assisted incident analysis',
     ],
-  },
+  },,
+  {
+    number: '02',
+    name: 'KharchaKlick',
+    eyebrow: 'PERSONAL FINANCE · PRODUCT BUILD',
+    summary: 'A finance companion with a simple ambition: make the numbers behind everyday spending easier to understand, not just easier to record.',
+    story: 'I’m building it as more than an expense form. The product brings transaction tracking together with useful context — from category insights and receipt capture to forecasting and an AI finance companion.',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'React', 'Tailwind'],
+    href: 'https://github.com/chowgulesonakshi-lab/KharchaKlick',
+    category: 'PRODUCT',
+    tone: 'sakura',
+    kind: 'finance',
+    facts: [
+      { label: 'API', value: 'FastAPI' },
+      { label: 'DATA', value: 'PostgreSQL' },
+      { label: 'FOCUS', value: 'Useful insights' },
+    ],
+    features: [
+      'Expense tracking & categories',
+      'Receipt OCR workflow',
+      'Forecasting and savings tools',
+      'AI finance chat',
+    ],
+  },,
   {
     number: '03',
     name: 'CloudVault2',
@@ -72,6 +72,7 @@ export const projects = [
     ],
     caveat: 'Current build note: authentication and durable file-volume storage still need work; uploaded files use local filesystem storage.',
   },
+]
 ]
 
 export const approachSteps = [
