@@ -187,6 +187,11 @@ function App() {
                   <div className="project-content">
                     <div className="project-top"><span>{p.eyebrow}</span><span>0{i + 1} / 03</span></div>
                     <h3>{p.name}</h3><p className="project-summary">{p.summary}</p><p className="project-story">{p.story}</p>
+                    {p.kind === 'sentinel' && <div className="sentinel-gallery" aria-label="Sentinel API screenshots">
+                      <a href="/Sentinel_Dashboard.png" target="_blank" rel="noreferrer"><img src="/Sentinel_Dashboard.png" alt="Sentinel API monitoring dashboard" loading="lazy" /><span>01 / DASHBOARD</span></a>
+                      <a href="/Sentinel.png" target="_blank" rel="noreferrer"><img src="/Sentinel.png" alt="Sentinel API platform overview" loading="lazy" /><span>02 / OVERVIEW</span></a>
+                      <a href="/Sentinel_Alerts.png" target="_blank" rel="noreferrer"><img src="/Sentinel_Alerts.png" alt="Sentinel API alerts and incidents view" loading="lazy" /><span>03 / ALERTS</span></a>
+                    </div>}
                     <div className="project-details">{p.facts.map(f => <div key={f.label}><small>{f.label}</small><strong>{f.value}</strong></div>)}</div>
                     <ul className="project-features">{p.features.map(f => <li key={f}>{f}</li>)}</ul>
                     {p.caveat && <p className="build-note"><strong>Current scope:</strong> {p.caveat}</p>}
