@@ -183,14 +183,13 @@ function App() {
             <div className="project-list">
               <AnimatePresence mode="popLayout">
                 {visibleProjects.map((p, i) => <motion.article className="project-card" key={p.number} layout initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .5, ease }}>
-                  <ProjectVisual kind={p.kind} number={p.number} />
+                  {p.kind === 'sentinel' ? <div className="project-visual visual-sentinel sentinel-featured"><img src="/Sentinel.png" alt="Sentinel API main application screenshot" loading="lazy" /><span className="visual-index">CASE / {p.number}</span><span className="visual-caption">SENTINEL API · MONITORING PLATFORM</span></div> : <ProjectVisual kind={p.kind} number={p.number} />}
                   <div className="project-content">
                     <div className="project-top"><span>{p.eyebrow}</span><span>0{i + 1} / 03</span></div>
                     <h3>{p.name}</h3><p className="project-summary">{p.summary}</p><p className="project-story">{p.story}</p>
-                    {p.kind === 'sentinel' && <div className="sentinel-gallery" aria-label="Sentinel API screenshots">
+                    {p.kind === 'sentinel' && <div className="sentinel-gallery" aria-label="More Sentinel API screenshots">
                       <a href="/Sentinel_Dashboard.png" target="_blank" rel="noreferrer"><img src="/Sentinel_Dashboard.png" alt="Sentinel API monitoring dashboard" loading="lazy" /><span>01 / DASHBOARD</span></a>
-                      <a href="/Sentinel.png" target="_blank" rel="noreferrer"><img src="/Sentinel.png" alt="Sentinel API platform overview" loading="lazy" /><span>02 / OVERVIEW</span></a>
-                      <a href="/Sentinel_Alerts.png" target="_blank" rel="noreferrer"><img src="/Sentinel_Alerts.png" alt="Sentinel API alerts and incidents view" loading="lazy" /><span>03 / ALERTS</span></a>
+                      <a href="/Sentinel_Alerts.png" target="_blank" rel="noreferrer"><img src="/Sentinel_Alerts.png" alt="Sentinel API alerts and incidents view" loading="lazy" /><span>02 / ALERTS</span></a>
                     </div>}
                     <div className="project-details">{p.facts.map(f => <div key={f.label}><small>{f.label}</small><strong>{f.value}</strong></div>)}</div>
                     <ul className="project-features">{p.features.map(f => <li key={f}>{f}</li>)}</ul>
