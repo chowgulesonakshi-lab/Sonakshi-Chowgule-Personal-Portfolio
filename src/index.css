@@ -1624,3 +1624,19 @@ html[data-theme="light"] .work-heading h2 em,
 html[data-theme="light"] .skills-heading h2 em { color:#a64f38; }
 html[data-theme="light"] .button-dark:hover { background:#a64f38; }
 html[data-theme="light"] .main-nav a::after { background:#a64f38; }
+
+
+/* Direct email contact */
+.contact-email,
+.contact-linkedin { display:inline-flex; align-items:center; gap:8px; color:#e2e7eb; font-size:12px; text-decoration:none; }
+.contact-email { margin:18px 18px 0 0; }
+.contact-linkedin { margin:18px 18px 0 0; }
+.contact-email:hover,
+.contact-linkedin:hover { color:#ff9b73; }
+html[data-theme="light"] .contact-email,
+html[data-theme="light"] .contact-linkedin { color:#eee4d8; }
+html[data-theme="light"] .contact-email:hover,
+html[data-theme="light"] .contact-linkedin:hover { color:#efaa83; }
+@media (max-width:440px) {
+  .contact-email,.contact-linkedin,.contact-github { margin:16px 14px 0 0; }
+}
