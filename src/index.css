@@ -2263,3 +2263,49 @@ html[data-theme="light"] .learning-note strong {
   .hero-photo-composition.spotlight-zone::after { display: none; }
 }
 
+
+
+/* Hero portrait: one diagonal dry-brush sweep, with the original photo orientation preserved. */
+.hero-brush-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: visible;
+}
+.hero-brush-frame {
+  position: relative;
+  width: min(100%, 390px);
+  aspect-ratio: 1.82 / 1;
+  transform: rotate(-8deg) translate(2%, 1%);
+  isolation: isolate;
+  filter: drop-shadow(0 18px 28px rgba(13, 18, 26, .16));
+  transition: transform .7s cubic-bezier(.22,1,.36,1), filter .5s ease;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 330'%3E%3Cpath fill='white' d='M18 130 Q42 112 68 105 L104 82 139 89 173 56 213 70 249 43 282 62 324 38 356 59 401 34 433 56 478 45 506 72 551 66 582 94 570 119 588 139 563 164 577 184 548 208 553 232 518 246 504 270 466 265 433 292 399 276 363 304 328 282 289 310 254 285 216 300 184 273 144 286 118 257 83 264 61 234 35 231 27 204 12 187 27 164 Z'/%3E%3Cpath fill='white' d='M36 105 L115 72 170 61 227 37 281 48 342 29 405 45 470 36 544 68 574 91 555 105 478 78 415 91 354 73 294 91 234 78 173 103 111 95 52 129 Z' opacity='.8'/%3E%3Cpath fill='white' d='M42 222 L107 245 166 232 224 261 284 242 345 269 406 243 466 257 536 216 560 230 505 275 438 290 375 281 311 309 250 286 188 298 132 270 77 277 Z' opacity='.72'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 330'%3E%3Cpath fill='white' d='M18 130 Q42 112 68 105 L104 82 139 89 173 56 213 70 249 43 282 62 324 38 356 59 401 34 433 56 478 45 506 72 551 66 582 94 570 119 588 139 563 164 577 184 548 208 553 232 518 246 504 270 466 265 433 292 399 276 363 304 328 282 289 310 254 285 216 300 184 273 144 286 118 257 83 264 61 234 35 231 27 204 12 187 27 164 Z'/%3E%3Cpath fill='white' d='M36 105 L115 72 170 61 227 37 281 48 342 29 405 45 470 36 544 68 574 91 555 105 478 78 415 91 354 73 294 91 234 78 173 103 111 95 52 129 Z' opacity='.8'/%3E%3Cpath fill='white' d='M42 222 L107 245 166 232 224 261 284 242 345 269 406 243 466 257 536 216 560 230 505 275 438 290 375 281 311 309 250 286 188 298 132 270 77 277 Z' opacity='.72'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.hero-brush-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1.82 / 1;
+  object-fit: cover;
+  object-position: 62% 49%;
+  transform: none !important;
+  filter: saturate(.92) contrast(1.04);
+}
+.hero-brush-frame:hover {
+  transform: rotate(-5deg) translate(2%, -2%) scale(1.025);
+  filter: drop-shadow(0 24px 34px rgba(13, 18, 26, .22));
+}
+@media (max-width: 760px) {
+  .hero-brush-art { width: min(100%, 470px); margin-inline: auto; }
+  .hero-brush-frame { width: min(100%, 390px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-brush-frame { transition: none; }
+}
