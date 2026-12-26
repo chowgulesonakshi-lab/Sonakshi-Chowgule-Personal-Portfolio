@@ -2191,6 +2191,34 @@ html[data-theme="light"] .learning-note strong {
   }
 }
 
+/* Light-theme cursor: keep the orange identity, but deepen it for contrast on warm paper. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-theme="light"] .orbital-cursor .cursor-orbit {
+    border-color: rgba(151, 76, 48, .82);
+    box-shadow: 0 0 12px rgba(151, 76, 48, .12), inset 0 0 8px rgba(151, 76, 48, .05);
+  }
+  html[data-theme="light"] .orbital-cursor .cursor-orbit::before {
+    background: #a85a3b;
+    box-shadow: 0 0 7px rgba(151, 76, 48, .38);
+  }
+  html[data-theme="light"] .orbital-cursor .cursor-core {
+    background: #984b30;
+    box-shadow: 0 0 8px rgba(151, 76, 48, .35);
+  }
+  html[data-theme="light"] .orbital-cursor .cursor-trail-a {
+    background: rgba(151, 76, 48, .18);
+  }
+  html[data-theme="light"] .orbital-cursor .cursor-trail-b {
+    background: rgba(151, 76, 48, .13);
+  }
+  html[data-theme="light"] .orbital-cursor.cursor-over-link .cursor-orbit {
+    border-color: rgba(137, 62, 38, .96);
+  }
+  html[data-theme="light"] .orbital-cursor.cursor-over-link .cursor-core {
+    box-shadow: 0 0 12px rgba(151, 76, 48, .55);
+  }
+}
+
 /* Torchlight: darken the whole photograph, then reveal a brighter, feathered pool. */
 .hero-photo-composition.spotlight-zone {
   --spot-x: 50%;
