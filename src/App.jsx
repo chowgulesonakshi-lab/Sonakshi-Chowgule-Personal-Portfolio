@@ -183,7 +183,7 @@ function App() {
           <Reveal className="hero-art hero-brush-art">
             <div className="hero-brush-frame">
               <img
-                src="/sonakshi-podium.webp"
+                src="/sonakshi-podium.png"
                 alt="Sonakshi speaking at a podium during a presentation"
                 className="hero-brush-photo"
                 fetchPriority="high"
