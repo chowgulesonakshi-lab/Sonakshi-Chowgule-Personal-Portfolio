@@ -2265,7 +2265,7 @@ html[data-theme="light"] .learning-note strong {
 
 
 
-/* Hero portrait: one diagonal dry-brush sweep, with the original photo orientation preserved. */
+/* Hero portrait: visible diagonal dry-brush treatment with a warm painted edge. */
 .hero-brush-art {
   display: flex;
   align-items: center;
@@ -2281,15 +2281,22 @@ html[data-theme="light"] .learning-note strong {
   isolation: isolate;
   filter: drop-shadow(0 18px 28px rgba(13, 18, 26, .16));
   transition: transform .7s cubic-bezier(.22,1,.36,1), filter .5s ease;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 330'%3E%3Cpath fill='white' d='M18 130 Q42 112 68 105 L104 82 139 89 173 56 213 70 249 43 282 62 324 38 356 59 401 34 433 56 478 45 506 72 551 66 582 94 570 119 588 139 563 164 577 184 548 208 553 232 518 246 504 270 466 265 433 292 399 276 363 304 328 282 289 310 254 285 216 300 184 273 144 286 118 257 83 264 61 234 35 231 27 204 12 187 27 164 Z'/%3E%3Cpath fill='white' d='M36 105 L115 72 170 61 227 37 281 48 342 29 405 45 470 36 544 68 574 91 555 105 478 78 415 91 354 73 294 91 234 78 173 103 111 95 52 129 Z' opacity='.8'/%3E%3Cpath fill='white' d='M42 222 L107 245 166 232 224 261 284 242 345 269 406 243 466 257 536 216 560 230 505 275 438 290 375 281 311 309 250 286 188 298 132 270 77 277 Z' opacity='.72'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 330'%3E%3Cpath fill='white' d='M18 130 Q42 112 68 105 L104 82 139 89 173 56 213 70 249 43 282 62 324 38 356 59 401 34 433 56 478 45 506 72 551 66 582 94 570 119 588 139 563 164 577 184 548 208 553 232 518 246 504 270 466 265 433 292 399 276 363 304 328 282 289 310 254 285 216 300 184 273 144 286 118 257 83 264 61 234 35 231 27 204 12 187 27 164 Z'/%3E%3Cpath fill='white' d='M36 105 L115 72 170 61 227 37 281 48 342 29 405 45 470 36 544 68 574 91 555 105 478 78 415 91 354 73 294 91 234 78 173 103 111 95 52 129 Z' opacity='.8'/%3E%3Cpath fill='white' d='M42 222 L107 245 166 232 224 261 284 242 345 269 406 243 466 257 536 216 560 230 505 275 438 290 375 281 311 309 250 286 188 298 132 270 77 277 Z' opacity='.72'/%3E%3C/svg%3E");
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
+}
+.hero-brush-frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -7px;
+  transform: translate(2px, 3px);
+  background:
+    repeating-linear-gradient(104deg, rgba(255,255,255,.14) 0 2px, transparent 2px 7px),
+    linear-gradient(115deg, #b66b49, #d49a78 48%, #a95e40);
+  clip-path: polygon(1% 40%, 5% 34%, 9% 30%, 13% 25%, 17% 28%, 22% 18%, 27% 22%, 32% 13%, 38% 18%, 44% 10%, 50% 16%, 57% 8%, 63% 15%, 70% 10%, 76% 19%, 84% 16%, 91% 25%, 97% 30%, 94% 38%, 99% 44%, 94% 51%, 97% 58%, 90% 65%, 92% 72%, 84% 77%, 79% 87%, 72% 82%, 66% 94%, 59% 86%, 52% 96%, 45% 87%, 38% 94%, 32% 84%, 25% 89%, 20% 78%, 13% 81%, 10% 70%, 5% 69%, 6% 58%, 1% 53%, 4% 46%);
+  opacity: .92;
 }
 .hero-brush-photo {
   display: block;
+  position: relative;
   width: 100%;
   height: 100%;
   aspect-ratio: 1.82 / 1;
@@ -2298,6 +2305,7 @@ html[data-theme="light"] .learning-note strong {
   transform: none !important;
   filter: saturate(1.06) contrast(1.16) brightness(1.015);
   backface-visibility: hidden;
+  clip-path: polygon(2% 40%, 6% 35%, 10% 31%, 14% 27%, 18% 29%, 23% 20%, 28% 23%, 33% 15%, 39% 19%, 45% 12%, 51% 17%, 58% 10%, 64% 16%, 71% 12%, 77% 20%, 85% 17%, 92% 26%, 97% 31%, 95% 39%, 99% 45%, 95% 52%, 97% 59%, 91% 66%, 92% 72%, 85% 77%, 80% 86%, 73% 82%, 67% 93%, 60% 86%, 53% 95%, 46% 88%, 39% 93%, 33% 85%, 26% 89%, 21% 79%, 14% 82%, 11% 71%, 6% 70%, 7% 59%, 2% 54%, 5% 47%);
 }
 .hero-brush-frame:hover {
   transform: rotate(-5deg) translate(2%, -2%) scale(1.025);
