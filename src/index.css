@@ -1907,3 +1907,28 @@ html[data-theme="light"] .achievement-carousel {
   }
 }
 
+/* IEEE gallery — size each slide to its photo's natural aspect ratio. */
+.achievement-carousel-slide {
+  flex: 0 0 auto;
+  width: auto;
+  margin-right: 10px;
+}
+
+.achievement-carousel-slide img {
+  width: auto;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .achievement-carousel-slide {
+    flex-basis: auto;
+    width: auto;
+  }
+  .achievement-carousel-slide img {
+    width: auto;
+    height: 100%;
+  }
+}
+
