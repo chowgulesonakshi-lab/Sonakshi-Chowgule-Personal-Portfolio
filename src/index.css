@@ -2581,3 +2581,18 @@ html[data-theme="light"] .learning-note strong {
   .hero-brush-frame { left: 0; }
   .hero-brush-frame::after { left: 43% !important; }
 }
+
+
+/* Align the top edge of the portrait with the main hero heading, below the eyebrow. */
+@media (min-width: 761px) {
+  .hero-brush-art {
+    align-items: flex-start !important;
+    padding-top: 50px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-brush-art {
+    align-items: center !important;
+    padding-top: 0;
+  }
+}
