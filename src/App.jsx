@@ -172,7 +172,7 @@ function App() {
           <div className="section-wrap">
             <div className="section-heading"><span className="section-index">02 / ACHIEVEMENTS</span><span className="heading-rule" /><span className="section-aside">MILESTONES THAT MATTER</span></div>
             <div className="achievements-heading">
-              <Reveal><h2>Built together.<br /><em>Recognised together.</em></h2></Reveal>
+              <Reveal><h2>Built on curiosity.<br /><em>Driven by collaboration.</em></h2></Reveal>
               <Reveal delay={.1}><p>From a national hackathon win to an IEEE Workathon podium finish, these moments mark the teams and experiences behind the work.</p></Reveal>
             </div>
             <div className="achievement-grid">
