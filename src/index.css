@@ -2146,11 +2146,17 @@ html[data-theme="light"] .learning-note strong {
     position: absolute;
     width: 5px;
     height: 5px;
-    top: -2px;
+    top: 50%;
     left: 50%;
     border-radius: 50%;
     background: #ffb18f;
     box-shadow: 0 0 8px rgba(255,155,115,.75);
+    transform: translate(-50%, -50%) rotate(0deg) translateY(-17px);
+    transform-origin: center;
+    animation: orbital-satellite-spin 2.8s linear infinite;
+  }
+  @keyframes orbital-satellite-spin {
+    to { transform: translate(-50%, -50%) rotate(360deg) translateY(-17px); }
   }
   .orbital-cursor .cursor-core {
     width: 5px;
