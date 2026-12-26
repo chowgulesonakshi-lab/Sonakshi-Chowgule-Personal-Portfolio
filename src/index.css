@@ -1803,3 +1803,66 @@ html[data-theme="light"] .achievements-heading p,html[data-theme="light"] .achie
   .achievement-image-wide { height:auto; aspect-ratio:4/3; }
 }
 @media (prefers-reduced-motion:reduce) { .achievement-image img { transition:none !important; } }
+
+
+/* Continuous IEEE Workathon photo rail */
+.achievement-carousel {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 34vw, 440px);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  background: #201e27;
+  isolation: isolate;
+}
+.achievement-carousel-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  height: 100%;
+  gap: 14px;
+  animation: ieee-photo-marquee 42s linear infinite;
+  will-change: transform;
+}
+.achievement-carousel:hover .achievement-carousel-track,
+.achievement-carousel:focus-within .achievement-carousel-track {
+  animation-play-state: paused;
+}
+.achievement-carousel-slide {
+  position: relative;
+  display: block;
+  flex: 0 0 clamp(340px, 43vw, 560px);
+  width: clamp(340px, 43vw, 560px);
+  height: 100%;
+  overflow: hidden;
+  background: #17161d;
+}
+.achievement-carousel-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .7s cubic-bezier(.22,1,.36,1);
+}
+.achievement-carousel-slide:hover img {
+  transform: scale(1.025);
+}
+@keyframes ieee-photo-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+html[data-theme="light"] .achievement-carousel {
+  background: #d8d0c5;
+  border-color: rgba(70,59,45,.18);
+}
+@media (max-width: 760px) {
+  .achievement-carousel { height: min(92vw, 430px); }
+  .achievement-carousel-slide {
+    flex-basis: 84vw;
+    width: 84vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .achievement-carousel-track { animation: none; }
+  .achievement-carousel { overflow-x: auto; }
+}
