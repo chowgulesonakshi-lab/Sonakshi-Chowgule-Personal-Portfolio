@@ -166,7 +166,7 @@ function App() {
             <div className="section-heading"><span className="section-index">02 / ACHIEVEMENTS</span><span className="heading-rule" /><span className="section-aside">MILESTONES THAT MATTER</span></div>
             <div className="achievements-heading">
               <Reveal><h2>Built together.<br /><em>Recognised together.</em></h2></Reveal>
-              <Reveal delay={.1}><p>Some milestones are measured in what you build; others in the people you build alongside. CraftVerse 2026 brought both together.</p></Reveal>
+              <Reveal delay={.1}><p>From a national hackathon win to an IEEE Workathon podium finish, these moments mark the teams and experiences behind the work.</p></Reveal>
             </div>
             <div className="achievement-grid">
               <Reveal className="achievement-card achievement-winner">
@@ -181,14 +181,14 @@ function App() {
                 </div>
               </Reveal>
               <Reveal className="achievement-card achievement-team" delay={.12}>
-                <a className="achievement-image achievement-image-wide" href="/craftverse-team.jpg" target="_blank" rel="noreferrer" aria-label="Open CraftVerse team recognition photo">
-                  <img src="/craftverse-team.jpg" alt="CraftVerse participants and faculty together at the recognition ceremony" loading="lazy" />
+                <a className="achievement-image achievement-image-wide" href="/ieee-workathon.jpg" target="_blank" rel="noreferrer" aria-label="Open CraftVerse team recognition photo">
+                  <img src="/ieee-workathon.jpg" alt="IEEE Workathon team and faculty recognition photo" loading="lazy" />
                   <span className="achievement-image-tag">02 / THE PEOPLE</span>
                 </a>
                 <div className="achievement-caption">
-                  <span className="achievement-kicker">CRAFTVERSE · TEAM & FACULTY</span>
-                  <h3>A milestone shared.</h3>
-                  <p>A moment with the people, mentors, and organisers who made the experience memorable.</p>
+                  <span className="achievement-kicker">IEEE WORKATHON 2026 · TEAM RECOGNITION</span>
+                  <h3>Second runner-up. Shared effort.</h3>
+                  <p>Recognised as second runner-up at IEEE Workathon, alongside teammates and mentors.</p>
                 </div>
               </Reveal>
             </div>
