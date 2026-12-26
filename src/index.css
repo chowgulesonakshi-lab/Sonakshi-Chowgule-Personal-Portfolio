@@ -2267,7 +2267,9 @@ html[data-theme="light"] .learning-note strong {
 
 /* Hero portrait: visible diagonal dry-brush treatment with a warm painted edge. */
 .hero-brush-art {
-  display: flex;
+  display: flex !important;
+  opacity: 1;
+  visibility: visible;
   align-items: center;
   justify-content: center;
   min-width: 0;
