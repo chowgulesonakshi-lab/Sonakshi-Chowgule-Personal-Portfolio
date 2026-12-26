@@ -147,7 +147,7 @@ function App() {
             <span className="section-aside">THE PERSON BEHIND THE BUILDS</span>
           </div>
           <div className="about-grid">
-            <Reveal><h2>Curious mind.<br /><em>Engineering mindset.</em></h2></Reveal>
+            <Reveal><h2>A mind for systems.<br /><em>An eye for the details.</em></h2></Reveal>
             <Reveal delay={.1} className="about-copy">
               <p className="about-lead">I'm pursuing a B.Tech in Computer Science at MIT World Peace University, where I enjoy turning complex ideas into practical software.</p>
               <p>My interests span backend and full-stack development, software engineering, and DevOps: designing APIs, modelling data, building service logic, and understanding how applications are deployed, monitored, and maintained.</p>
@@ -220,7 +220,7 @@ function App() {
         <section className="work section-block" id="work">
           <div className="section-wrap">
             <div className="section-heading"><span className="section-index">03 / SELECTED WORK</span><span className="heading-rule" /><span className="section-aside">THOUGHT THROUGH. BUILT HANDS-ON.</span></div>
-            <div className="work-heading"><Reveal><h2>Projects with<br /><em>a point of view.</em></h2></Reveal><Reveal delay={.1}><p>Each build is an opportunity to work through a real problem — from data and service design to the details that make a product usable.</p></Reveal></div>
+            <div className="work-heading"><Reveal><h2>Built to solve.<br /><em>Designed to matter.</em></h2></Reveal><Reveal delay={.1}><p>Each build is an opportunity to work through a real problem — from data and service design to the details that make a product usable.</p></Reveal></div>
             <div className="project-filters" role="group" aria-label="Filter projects">{['ALL', 'PRODUCT', 'BACKEND', 'INFRA'].map(f => <button key={f} className={filter === f ? 'filter-active' : ''} onClick={() => setFilter(f)} aria-pressed={filter === f}>{f}<span>{f === 'ALL' ? projects.length : projects.filter(p => p.category === f).length}</span></button>)}</div>
             <div className="project-list">
               <AnimatePresence mode="popLayout">
@@ -248,7 +248,7 @@ function App() {
 
         <section className="skills section-wrap section-block" id="skills">
           <div className="section-heading"><span className="section-index">04 / TOOLKIT</span><span className="heading-rule" /><span className="section-aside">TOOLS I BUILD WITH</span></div>
-          <div className="skills-heading"><Reveal><h2>Strong foundations.<br /><em>Always learning.</em></h2></Reveal><Reveal delay={.1}><p>I value fundamentals first, then choose tools that fit the problem. My current toolkit spans backend development, modern interfaces, databases, and the foundations of cloud and DevOps workflows.</p></Reveal></div>
+          <div className="skills-heading"><Reveal><h2>Understand the why.<br /><em>Get better at the how.</em></h2></Reveal><Reveal delay={.1}><p>I value fundamentals first, then choose tools that fit the problem. My current toolkit spans backend development, modern interfaces, databases, and the foundations of cloud and DevOps workflows.</p></Reveal></div>
           <Reveal className="visual-triptych">
             <figure className="visual-tile tile-wide">
               <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=82" alt="Geometric architectural structure seen from below" loading="lazy" />
@@ -270,8 +270,8 @@ function App() {
         <section className="contact section-block" id="contact">
           <div className="section-wrap">
             <div className="section-heading"><span className="section-index">05 / CONTACT</span><span className="heading-rule" /><span className="section-aside">OPEN TO THE RIGHT CHALLENGE</span></div>
-            <div className="contact-grid"><Reveal><span className="contact-kicker">HAVE A PROBLEM WORTH SOLVING?</span><h2>Let's build<br /><em>something useful.</em></h2></Reveal><Reveal delay={.12} className="contact-copy"><p>I'm looking for opportunities across backend, software, full-stack, and DevOps-oriented engineering — to contribute to thoughtful teams and build reliable software.</p><div className="contact-actions"><a className="button button-primary" href="mailto:chowgulesonakshi@outlook.com?subject=Hello%20Sonakshi" aria-label="Email Sonakshi at chowgulesonakshi@outlook.com"><Mail size={16} /> Email me <ArrowUpRight size={16} /></a><a className="contact-link" href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} /></a><a className="contact-link" href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={14} /></a></div></Reveal></div>
-            <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">SC</span><span>SONAKSHI CHOWGULE</span></a><span>DESIGNED WITH INTENT · BUILT WITH CURIOSITY</span><a href="#home">BACK TO TOP ↑</a><small>© 2026</small></footer>
+            <div className="contact-grid"><Reveal><span className="contact-kicker">HAVE A PROBLEM WORTH SOLVING?</span><h2>Have an idea?<br /><em>Let's engineer it.</em></h2></Reveal><Reveal delay={.12} className="contact-copy"><p>I'm looking for opportunities across backend, software, full-stack, and DevOps-oriented engineering — to contribute to thoughtful teams and build reliable software.</p><div className="contact-actions"><a className="button button-primary" href="mailto:chowgulesonakshi@outlook.com?subject=Hello%20Sonakshi" aria-label="Email Sonakshi at chowgulesonakshi@outlook.com"><Mail size={16} /> Email me <ArrowUpRight size={16} /></a><a className="contact-link" href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} /></a><a className="contact-link" href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={14} /></a></div></Reveal></div>
+            <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">SC</span><span>SONAKSHI CHOWGULE</span></a><span>BUILT WITH PURPOSE · IMPROVED WITH EVERY ITERATION</span><a href="#home">BACK TO TOP ↑</a><small>© 2026</small></footer>
           </div>
         </section>
       </main>
