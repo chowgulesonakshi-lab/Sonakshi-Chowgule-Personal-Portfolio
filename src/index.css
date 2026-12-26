@@ -1972,3 +1972,130 @@ html[data-theme="light"] .achievement-carousel {
     height: min(92vw, 430px);
   }
 }
+
+
+/* FINAL VISUAL SYSTEM — one accent per theme, with readable contrast. */
+:root {
+  --portfolio-accent: #ff9b73;
+  --portfolio-accent-soft: #ffc0a5;
+  --blue: var(--portfolio-accent);
+  --mint: var(--portfolio-accent);
+}
+html[data-theme="light"] {
+  --portfolio-accent: #873d2b;
+  --portfolio-accent-soft: #a64f38;
+  --blue: var(--portfolio-accent);
+  --mint: var(--portfolio-accent);
+}
+.hero h1 em,
+.intro-inner em,
+.about-grid h2 em,
+.achievements-heading h2 em,
+.work-heading h2 em,
+.skills-heading h2 em,
+.contact-grid h2 em,
+.interlude-copy em {
+  color: var(--portfolio-accent) !important;
+}
+.section-index,
+.recognition-label,
+.photo-index,
+.photo-caption i,
+.interlude-copy > span,
+.visual-tile figcaption span,
+.achievement-kicker,
+.skill-group-top,
+.learning-note svg,
+.learning-note strong {
+  color: var(--portfolio-accent) !important;
+}
+.project-features li::before,
+.status-dot,
+.skill-group:nth-child(3n+1),
+.skill-group:nth-child(3n+2),
+.skill-group:nth-child(3n) {
+  border-color: var(--portfolio-accent) !important;
+}
+.project-features li::before,
+.status-dot {
+  background: var(--portfolio-accent) !important;
+}
+.project-filters button:hover,
+.project-filters button.filter-active {
+  color: var(--portfolio-accent) !important;
+  border-color: color-mix(in srgb, var(--portfolio-accent) 48%, transparent) !important;
+}
+.project-card:hover .project-content h3,
+.sentinel-gallery a:hover span,
+.main-nav a:hover,
+.main-nav .nav-active,
+.header-cta:hover,
+.text-link:hover,
+.inline-link:hover,
+.contact-link:hover {
+  color: var(--portfolio-accent) !important;
+}
+.project-card:hover,
+.skill-group:hover {
+  border-color: color-mix(in srgb, var(--portfolio-accent) 48%, transparent) !important;
+}
+html[data-theme="light"] .project-features li::before { background: var(--portfolio-accent) !important; }
+html[data-theme="light"] .skill-group:nth-child(3n+1),
+html[data-theme="light"] .skill-group:nth-child(3n+2),
+html[data-theme="light"] .skill-group:nth-child(3n) {
+  border-top-color: var(--portfolio-accent) !important;
+}
+html[data-theme="light"] .learning-note {
+  border-left-color: var(--portfolio-accent) !important;
+}
+html[data-theme="light"] .learning-note svg,
+html[data-theme="light"] .learning-note strong {
+  color: var(--portfolio-accent) !important;
+}
+
+/* Signature interaction: a moving pool of light reveals the hero photograph. */
+.hero-photo-composition.spotlight-zone {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  cursor: crosshair;
+}
+.hero-photo-composition.spotlight-zone .hero-photo-shade {
+  z-index: 0;
+}
+.hero-photo-composition.spotlight-zone::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(5, 7, 12, .68);
+  opacity: 0;
+  transition: opacity .35s ease;
+  -webkit-mask-image: radial-gradient(circle 190px at var(--spot-x) var(--spot-y), transparent 0 78px, rgba(0,0,0,.18) 125px, #000 225px);
+  mask-image: radial-gradient(circle 190px at var(--spot-x) var(--spot-y), transparent 0 78px, rgba(0,0,0,.18) 125px, #000 225px);
+}
+.hero-photo-composition.spotlight-zone::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+  background: radial-gradient(circle 175px at var(--spot-x) var(--spot-y), rgba(255,239,211,.16), rgba(255,239,211,.045) 48%, transparent 76%);
+  mix-blend-mode: screen;
+}
+.hero-photo-composition.spotlight-zone.spotlight-active::before,
+.hero-photo-composition.spotlight-zone.spotlight-active::after {
+  opacity: 1;
+}
+.hero-photo-composition.spotlight-zone .photo-index,
+.hero-photo-composition.spotlight-zone .photo-caption,
+.hero-photo-composition.spotlight-zone .photo-coordinate {
+  z-index: 2;
+}
+@media (hover: none), (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .hero-photo-composition.spotlight-zone { cursor: default; }
+  .hero-photo-composition.spotlight-zone::before,
+  .hero-photo-composition.spotlight-zone::after { display: none; }
+}
