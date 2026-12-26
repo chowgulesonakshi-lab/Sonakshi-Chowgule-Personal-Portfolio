@@ -2325,45 +2325,73 @@ html[data-theme="light"] .learning-note strong {
   .hero-brush-frame { transition: none; }
 }
 
-/* Final hero composition: let the brush portrait fill its column and stay fixed. */
+/* Hero portrait fills the right column: broad, organic brush sweep; fully static. */
 .hero {
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
   align-items: center;
-  gap: clamp(24px, 3.5vw, 58px);
+  gap: clamp(18px, 2.5vw, 38px);
 }
 .hero-copy { min-width: 0; }
 .hero-brush-art {
-  align-self: center;
+  align-self: stretch;
   justify-self: stretch;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   min-width: 0;
+  min-height: 0;
   margin: 0;
+  overflow: visible;
+  opacity: 1;
+  visibility: visible;
 }
 .hero-brush-frame {
+  position: relative;
   width: 100%;
-  max-width: 660px;
-  height: clamp(500px, 43vw, 640px);
+  max-width: 720px;
+  height: clamp(520px, 42vw, 650px);
   transform: rotate(-6deg);
   transition: none;
+  isolation: isolate;
+  filter: drop-shadow(0 20px 30px rgba(13, 18, 26, .2));
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cpath fill='white' d='M10 270 C26 230 53 203 88 180 C124 151 157 127 198 112 C240 88 277 72 320 58 C365 39 409 31 452 39 C498 43 541 67 574 102 C592 127 588 157 570 181 C589 207 588 238 565 261 C585 288 575 320 548 342 C558 370 536 396 508 407 C501 441 471 462 440 455 C416 484 379 491 348 475 C317 506 278 505 249 482 C215 503 177 490 159 463 C123 474 91 452 87 420 C54 410 39 380 52 350 C23 334 7 304 10 270 Z'/%3E%3Cpath fill='white' d='M26 250 C74 193 139 150 214 116 C294 79 382 48 459 58 C509 65 550 91 582 132 C537 106 494 94 447 96 C366 97 284 131 212 166 C136 203 75 243 26 294 Z' opacity='.92'/%3E%3Cpath fill='white' d='M40 331 C111 369 180 400 252 406 C336 414 414 382 483 339 C524 313 558 280 581 244 C566 308 529 370 473 412 C403 464 317 492 237 468 C158 445 89 396 40 331 Z' opacity='.9'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cpath fill='white' d='M10 270 C26 230 53 203 88 180 C124 151 157 127 198 112 C240 88 277 72 320 58 C365 39 409 31 452 39 C498 43 541 67 574 102 C592 127 588 157 570 181 C589 207 588 238 565 261 C585 288 575 320 548 342 C558 370 536 396 508 407 C501 441 471 462 440 455 C416 484 379 491 348 475 C317 506 278 505 249 482 C215 503 177 490 159 463 C123 474 91 452 87 420 C54 410 39 380 52 350 C23 334 7 304 10 270 Z'/%3E%3Cpath fill='white' d='M26 250 C74 193 139 150 214 116 C294 79 382 48 459 58 C509 65 550 91 582 132 C537 106 494 94 447 96 C366 97 284 131 212 166 C136 203 75 243 26 294 Z' opacity='.92'/%3E%3Cpath fill='white' d='M40 331 C111 369 180 400 252 406 C336 414 414 382 483 339 C524 313 558 280 581 244 C566 308 529 370 473 412 C403 464 317 492 237 468 C158 445 89 396 40 331 Z' opacity='.9'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.hero-brush-frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(224,139,104,.9), rgba(166,91,62,.82) 55%, rgba(225,156,120,.9));
+  opacity: .16;
+  filter: blur(1px);
 }
 .hero-brush-photo {
-  object-position: 62% 35%;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 34%;
+  transform: none !important;
+  filter: saturate(1.06) contrast(1.16) brightness(1.015);
+  backface-visibility: hidden;
 }
 .hero-brush-frame:hover {
   transform: rotate(-6deg);
   filter: drop-shadow(0 20px 30px rgba(13, 18, 26, .2));
 }
-@media (max-width: 980px) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 22px; }
-  .hero-brush-frame { height: 470px; }
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: 18px; }
+  .hero-brush-frame { height: 500px; }
 }
 @media (max-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 30px; }
+  .hero { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 28px; }
   .hero-brush-art { width: min(100%, 520px); margin: 0 auto; }
-  .hero-brush-frame {
-    width: 100%;
-    height: min(105vw, 480px);
-    transform: rotate(-6deg);
-  }
+  .hero-brush-frame { width: 100%; height: min(115vw, 500px); transform: rotate(-6deg); }
   .hero-brush-frame:hover { transform: rotate(-6deg); }
 }
