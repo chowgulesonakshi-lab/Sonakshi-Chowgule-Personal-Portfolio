@@ -64,6 +64,50 @@ function App() {
     localStorage.setItem('portfolio-theme', theme)
   }, [theme])
 
+
+  useEffect(() => {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!finePointer || reducedMotion) return
+
+    const cursor = document.createElement('div')
+    cursor.className = 'orbital-cursor'
+    cursor.setAttribute('aria-hidden', 'true')
+    cursor.innerHTML = '<span class="cursor-trail cursor-trail-a"></span><span class="cursor-trail cursor-trail-b"></span><span class="cursor-orbit"></span><span class="cursor-core"></span>'
+    document.body.appendChild(cursor)
+
+    const orbit = cursor.querySelector('.cursor-orbit')
+    const core = cursor.querySelector('.cursor-core')
+    const trailA = cursor.querySelector('.cursor-trail-a')
+    const trailB = cursor.querySelector('.cursor-trail-b')
+    const move = event => {
+      const point = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`
+      orbit.style.transform = point
+      core.style.transform = point
+      trailA.style.transform = point
+      trailB.style.transform = point
+      cursor.classList.add('cursor-visible')
+      cursor.classList.toggle('cursor-over-link', Boolean(event.target.closest('a, button, [role="button"], input, textarea, select, label')))
+    }
+    const leave = () => cursor.classList.remove('cursor-visible')
+    const down = () => cursor.classList.add('cursor-pressed')
+    const up = () => cursor.classList.remove('cursor-pressed')
+
+    window.addEventListener('pointermove', move)
+    document.addEventListener('pointerleave', leave)
+    window.addEventListener('blur', leave)
+    window.addEventListener('pointerdown', down)
+    window.addEventListener('pointerup', up)
+    return () => {
+      window.removeEventListener('pointermove', move)
+      document.removeEventListener('pointerleave', leave)
+      window.removeEventListener('blur', leave)
+      window.removeEventListener('pointerdown', down)
+      window.removeEventListener('pointerup', up)
+      cursor.remove()
+    }
+  }, [])
+
   useEffect(() => {
     const zone = document.querySelector('.spotlight-zone')
     if (!zone || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
