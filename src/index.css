@@ -2490,3 +2490,81 @@ html[data-theme="light"] .learning-note strong {
   }
   .hero-brush-frame::after { top: 3.8%; }
 }
+
+/* Final hero image alignment: show the complete photo and center it in the right column. */
+.hero-brush-art {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.hero-brush-frame {
+  position: relative;
+  flex: 0 1 660px;
+  width: 100%;
+  max-width: 660px;
+  height: clamp(500px, 64vh, 720px);
+  margin: 0 auto;
+  padding: 0;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  transform: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.hero-brush-frame::before { content: none !important; display: none !important; }
+.hero-brush-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center center !important;
+  max-width: 100%;
+  border: 0 !important;
+  border-radius: 0;
+  clip-path: none !important;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 18px rgba(0,0,0,.24)) saturate(1.04) contrast(1.08) brightness(1.015);
+}
+/* Pin sits on the photo's own white top edge, not on a separate backing shape. */
+.hero-brush-frame::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  z-index: 10;
+  top: 2.2%;
+  left: 50%;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255,255,255,.92) 0 8%, transparent 20%),
+    radial-gradient(circle at 38% 32%, #f6a17c 0 18%, #d65d3e 43%, #9d3828 76%, #6e251e 100%);
+  box-shadow: 0 2px 3px rgba(25,18,15,.28), 0 7px 5px -4px rgba(0,0,0,.45),
+    inset 0 1px 2px rgba(255,255,255,.45);
+  pointer-events: none;
+}
+.hero-brush-frame:hover { transform: none !important; }
+@media (max-width: 1100px) {
+  .hero-brush-frame {
+    flex-basis: 100%;
+    max-width: 620px;
+    height: clamp(440px, 58vh, 600px);
+  }
+}
+@media (max-width: 760px) {
+  .hero-brush-art { width: 100%; }
+  .hero-brush-frame {
+    flex-basis: 100%;
+    width: 100%;
+    max-width: 540px;
+    height: min(112vw, 540px);
+  }
+}
