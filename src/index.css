@@ -1820,7 +1820,6 @@ html[data-theme="light"] .achievements-heading p,html[data-theme="light"] .achie
   align-items: stretch;
   width: max-content;
   height: 100%;
-  gap: 14px;
   animation: ieee-photo-marquee 42s linear infinite;
   will-change: transform;
 }
@@ -1834,6 +1833,7 @@ html[data-theme="light"] .achievements-heading p,html[data-theme="light"] .achie
   flex: 0 0 clamp(340px, 43vw, 560px);
   width: clamp(340px, 43vw, 560px);
   height: 100%;
+  margin-right: 14px;
   overflow: hidden;
   background: #17161d;
 }
