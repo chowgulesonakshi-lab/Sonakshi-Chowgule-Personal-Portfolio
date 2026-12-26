@@ -2325,40 +2325,45 @@ html[data-theme="light"] .learning-note strong {
   .hero-brush-frame { transition: none; }
 }
 
-/* Final hero alignment: keep the brush portrait still and line it up with the headline. */
-.hero { align-items: start; }
+/* Final hero composition: let the brush portrait fill its column and stay fixed. */
+.hero {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 58px);
+}
+.hero-copy { min-width: 0; }
 .hero-brush-art {
-  align-self: start;
-  margin-top: clamp(78px, 8vw, 118px);
+  align-self: center;
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
 }
 .hero-brush-frame {
-  width: min(100%, 600px);
-  height: clamp(440px, 36vw, 520px);
-  transform: rotate(-7deg) translateY(-54px);
+  width: 100%;
+  max-width: 660px;
+  height: clamp(500px, 43vw, 640px);
+  transform: rotate(-6deg);
   transition: none;
 }
-.hero-brush-photo { object-position: 62% 34%; }
+.hero-brush-photo {
+  object-position: 62% 35%;
+}
 .hero-brush-frame:hover {
-  transform: rotate(-7deg) translateY(-54px);
+  transform: rotate(-6deg);
   filter: drop-shadow(0 20px 30px rgba(13, 18, 26, .2));
 }
 @media (max-width: 980px) {
-  .hero-brush-art { margin-top: 76px; }
-  .hero-brush-frame {
-    width: min(100%, 500px);
-    height: 440px;
-    transform: rotate(-7deg) translateY(-30px);
-  }
-  .hero-brush-frame:hover { transform: rotate(-7deg) translateY(-30px); }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 22px; }
+  .hero-brush-frame { height: 470px; }
 }
 @media (max-width: 760px) {
-  .hero { align-items: start; }
-  .hero-brush-art { margin-top: 0; }
+  .hero { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 30px; }
+  .hero-brush-art { width: min(100%, 520px); margin: 0 auto; }
   .hero-brush-frame {
-    width: min(100%, 460px);
-    height: min(105vw, 430px);
-    transform: rotate(-7deg);
+    width: 100%;
+    height: min(105vw, 480px);
+    transform: rotate(-6deg);
   }
-  .hero-brush-frame:hover { transform: rotate(-7deg); }
+  .hero-brush-frame:hover { transform: rotate(-6deg); }
 }
-
