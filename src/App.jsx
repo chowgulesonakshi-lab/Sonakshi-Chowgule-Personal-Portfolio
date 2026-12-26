@@ -11,6 +11,13 @@ const nav = [
   ['About', '#about'], ['Achievements', '#achievements'], ['Work', '#work'], ['Skills', '#skills'], ['Contact', '#contact'],
 ]
 
+const ieeePhotos = [
+  { src: '/ieee-workathon-team-presentation.jpg', alt: 'EDAS team introducing the Smart City Research and Innovation Workathon project' },
+  { src: '/ieee-workathon-architecture.jpg', alt: 'Explaining the EDAS Vision Lab system architecture and technology' },
+  { src: '/ieee-workathon-demo.jpg', alt: 'Presenting the EDAS Vision Lab live dashboard and observation results' },
+  { src: '/ieee-workathon.png', alt: 'IEEE Workathon team and faculty recognition photo' },
+]
+
 function Reveal({ children, className = '', delay = 0, style }) {
   const reduce = useReducedMotion()
   return (
@@ -181,10 +188,25 @@ function App() {
                 </div>
               </Reveal>
               <Reveal className="achievement-card achievement-team" delay={.12}>
-                <a className="achievement-image achievement-image-wide" href="/ieee-workathon.png" target="_blank" rel="noreferrer" aria-label="Open CraftVerse team recognition photo">
-                  <img src="/ieee-workathon.png" alt="IEEE Workathon team and faculty recognition photo" loading="lazy" />
-                  <span className="achievement-image-tag">02 / THE PEOPLE</span>
-                </a>
+                <div className="achievement-carousel" aria-label="IEEE Workathon presentation and team photo gallery">
+                  <div className="achievement-carousel-track">
+                    {[0, 1].map(copy => ieeePhotos.map((photo, index) => (
+                      <a
+                        className="achievement-carousel-slide"
+                        href={photo.src}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open IEEE Workathon photo ${index + 1}`}
+                        key={`${copy}-${photo.src}`}
+                        tabIndex={copy === 0 ? 0 : -1}
+                        aria-hidden={copy === 1 ? 'true' : undefined}
+                      >
+                        <img src={photo.src} alt={copy === 0 ? photo.alt : ''} loading="lazy" />
+                        {copy === 0 && <span className="achievement-image-tag">0{index + 1} / IEEE WORKATHON</span>}
+                      </a>
+                    )))}
+                  </div>
+                </div>
                 <div className="achievement-caption">
                   <span className="achievement-kicker">IEEE WORKATHON 2026 · TEAM RECOGNITION</span>
                   <h3>Second runner-up. Shared effort.</h3>
