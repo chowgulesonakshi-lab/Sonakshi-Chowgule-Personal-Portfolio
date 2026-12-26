@@ -65,6 +65,26 @@ function App() {
   }, [theme])
 
   useEffect(() => {
+    const zone = document.querySelector('.spotlight-zone')
+    if (!zone || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const moveSpotlight = event => {
+      const bounds = zone.getBoundingClientRect()
+      zone.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`)
+      zone.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`)
+      zone.classList.add('spotlight-active')
+    }
+    const clearSpotlight = () => zone.classList.remove('spotlight-active')
+
+    zone.addEventListener('pointermove', moveSpotlight)
+    zone.addEventListener('pointerleave', clearSpotlight)
+    return () => {
+      zone.removeEventListener('pointermove', moveSpotlight)
+      zone.removeEventListener('pointerleave', clearSpotlight)
+    }
+  }, [])
+
+  useEffect(() => {
     const onScroll = () => {
       let current = 'home'
       for (const id of ['home', 'about', 'achievements', 'work', 'skills', 'contact']) {
@@ -117,7 +137,7 @@ function App() {
             </Reveal>
           </div>
           <Reveal className="hero-art">
-            <div className="hero-photo-composition">
+            <div className="hero-photo-composition spotlight-zone">
               <img
                 src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85"
                 alt="Sculptural modern architecture with dramatic light and shadow"
