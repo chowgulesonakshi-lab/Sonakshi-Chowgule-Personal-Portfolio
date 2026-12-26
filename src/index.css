@@ -2296,7 +2296,8 @@ html[data-theme="light"] .learning-note strong {
   object-fit: cover;
   object-position: 62% 49%;
   transform: none !important;
-  filter: saturate(.92) contrast(1.04);
+  filter: saturate(1.06) contrast(1.16) brightness(1.015);
+  backface-visibility: hidden;
 }
 .hero-brush-frame:hover {
   transform: rotate(-5deg) translate(2%, -2%) scale(1.025);
