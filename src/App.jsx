@@ -180,18 +180,14 @@ function App() {
               <span>PUNE, INDIA</span><span className="meta-divider" /><span>MIT-WPU · B.TECH CSE</span><span className="meta-divider" /><span>CLASS OF 2028</span>
             </Reveal>
           </div>
-          <Reveal className="hero-art">
-            <div className="hero-photo-composition spotlight-zone">
+          <Reveal className="hero-art hero-brush-art">
+            <div className="hero-brush-frame">
               <img
-                src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85"
-                alt="Sculptural modern architecture with dramatic light and shadow"
-                className="hero-photo"
+                src="/sonakshi-podium.webp"
+                alt="Sonakshi speaking at a podium during a presentation"
+                className="hero-brush-photo"
                 fetchPriority="high"
               />
-              <div className="hero-photo-shade" />
-              <span className="photo-index">FIELD NOTE / 001</span>
-              <span className="photo-caption">FORM FOLLOWS FUNCTION <i>↗</i></span>
-              <span className="photo-coordinate">18°31' N · 73°51' E</span>
             </div>
           </Reveal>
           <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><span className="scroll-line" /></a>
