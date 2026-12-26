@@ -8,7 +8,7 @@ import { projects, skills } from './data/portfolio'
 
 const ease = [0.22, 1, 0.36, 1]
 const nav = [
-  ['About', '#about'], ['Work', '#work'], ['Skills', '#skills'], ['Contact', '#contact'],
+  ['About', '#about'], ['Achievements', '#achievements'], ['Work', '#work'], ['Skills', '#skills'], ['Contact', '#contact'],
 ]
 
 function Reveal({ children, className = '', delay = 0, style }) {
@@ -60,7 +60,7 @@ function App() {
   useEffect(() => {
     const onScroll = () => {
       let current = 'home'
-      for (const id of ['home', 'about', 'work', 'skills', 'contact']) {
+      for (const id of ['home', 'about', 'achievements', 'work', 'skills', 'contact']) {
         const el = document.getElementById(id)
         if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.38) current = id
       }
@@ -161,23 +161,43 @@ function App() {
           </div>
         </section>
 
-        <section className="image-interlude" aria-label="A study in form, light and structure">
-          <img
-            src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=85"
-            alt="Minimal modernist architecture framed by open sky"
-            loading="lazy"
-          />
-          <div className="interlude-overlay" />
-          <div className="interlude-copy">
-            <span>BETWEEN IDEAS & EXECUTION</span>
-            <p>Design with intention.<br /><em>Build with precision.</em></p>
+        <section className="achievements section-block" id="achievements">
+          <div className="section-wrap">
+            <div className="section-heading"><span className="section-index">02 / ACHIEVEMENTS</span><span className="heading-rule" /><span className="section-aside">MILESTONES THAT MATTER</span></div>
+            <div className="achievements-heading">
+              <Reveal><h2>Built together.<br /><em>Recognised together.</em></h2></Reveal>
+              <Reveal delay={.1}><p>Some milestones are measured in what you build; others in the people you build alongside. CraftVerse 2026 brought both together.</p></Reveal>
+            </div>
+            <div className="achievement-grid">
+              <Reveal className="achievement-card achievement-winner">
+                <a className="achievement-image achievement-image-tall" href="/craftverse-winner.jpg" target="_blank" rel="noreferrer" aria-label="Open CraftVerse 2026 winning certificate photo">
+                  <img src="/craftverse-winner.jpg" alt="Holding the CraftVerse 2026 winner certificate for Team Neutron" loading="lazy" />
+                  <span className="achievement-image-tag">01 / THE WIN</span>
+                </a>
+                <div className="achievement-caption">
+                  <span className="achievement-kicker">CRAFTVERSE 2026 · NATIONAL OPEN TRACK</span>
+                  <h3>First place. Team Neutron.</h3>
+                  <p>Won the national open track at CraftVerse 2026 with a team-built solution, recognised with a ₹25,000 prize.</p>
+                </div>
+              </Reveal>
+              <Reveal className="achievement-card achievement-team" delay={.12}>
+                <a className="achievement-image achievement-image-wide" href="/craftverse-team.jpg" target="_blank" rel="noreferrer" aria-label="Open CraftVerse team recognition photo">
+                  <img src="/craftverse-team.jpg" alt="CraftVerse participants and faculty together at the recognition ceremony" loading="lazy" />
+                  <span className="achievement-image-tag">02 / THE PEOPLE</span>
+                </a>
+                <div className="achievement-caption">
+                  <span className="achievement-kicker">CRAFTVERSE · TEAM & FACULTY</span>
+                  <h3>A milestone shared.</h3>
+                  <p>A moment with the people, mentors, and organisers who made the experience memorable.</p>
+                </div>
+              </Reveal>
+            </div>
           </div>
-          <span className="interlude-index">VISUAL STUDY / 02</span>
         </section>
 
         <section className="work section-block" id="work">
           <div className="section-wrap">
-            <div className="section-heading"><span className="section-index">02 / SELECTED WORK</span><span className="heading-rule" /><span className="section-aside">THOUGHT THROUGH. BUILT HANDS-ON.</span></div>
+            <div className="section-heading"><span className="section-index">03 / SELECTED WORK</span><span className="heading-rule" /><span className="section-aside">THOUGHT THROUGH. BUILT HANDS-ON.</span></div>
             <div className="work-heading"><Reveal><h2>Projects with<br /><em>a point of view.</em></h2></Reveal><Reveal delay={.1}><p>Each build is an opportunity to work through a real problem — from data and service design to the details that make a product usable.</p></Reveal></div>
             <div className="project-filters" role="group" aria-label="Filter projects">{['ALL', 'PRODUCT', 'BACKEND', 'INFRA'].map(f => <button key={f} className={filter === f ? 'filter-active' : ''} onClick={() => setFilter(f)} aria-pressed={filter === f}>{f}<span>{f === 'ALL' ? projects.length : projects.filter(p => p.category === f).length}</span></button>)}</div>
             <div className="project-list">
@@ -205,7 +225,7 @@ function App() {
         </section>
 
         <section className="skills section-wrap section-block" id="skills">
-          <div className="section-heading"><span className="section-index">03 / TOOLKIT</span><span className="heading-rule" /><span className="section-aside">TOOLS I BUILD WITH</span></div>
+          <div className="section-heading"><span className="section-index">04 / TOOLKIT</span><span className="heading-rule" /><span className="section-aside">TOOLS I BUILD WITH</span></div>
           <div className="skills-heading"><Reveal><h2>Strong foundations.<br /><em>Always learning.</em></h2></Reveal><Reveal delay={.1}><p>I value fundamentals first, then choose tools that fit the problem. My current toolkit spans backend development, modern interfaces, databases, and the foundations of cloud and DevOps workflows.</p></Reveal></div>
           <Reveal className="visual-triptych">
             <figure className="visual-tile tile-wide">
@@ -227,7 +247,7 @@ function App() {
 
         <section className="contact section-block" id="contact">
           <div className="section-wrap">
-            <div className="section-heading"><span className="section-index">04 / CONTACT</span><span className="heading-rule" /><span className="section-aside">OPEN TO THE RIGHT CHALLENGE</span></div>
+            <div className="section-heading"><span className="section-index">05 / CONTACT</span><span className="heading-rule" /><span className="section-aside">OPEN TO THE RIGHT CHALLENGE</span></div>
             <div className="contact-grid"><Reveal><span className="contact-kicker">HAVE A PROBLEM WORTH SOLVING?</span><h2>Let's build<br /><em>something useful.</em></h2></Reveal><Reveal delay={.12} className="contact-copy"><p>I'm looking for opportunities across backend, software, full-stack, and DevOps-oriented engineering — to contribute to thoughtful teams and build reliable software.</p><div className="contact-actions"><a className="button button-primary" href="mailto:chowgulesonakshi@outlook.com?subject=Hello%20Sonakshi" aria-label="Email Sonakshi at chowgulesonakshi@outlook.com"><Mail size={16} /> Email me <ArrowUpRight size={16} /></a><a className="contact-link" href="https://www.linkedin.com/in/sonakshi-chowgule-2088bb32b/" target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={14} /></a><a className="contact-link" href="https://github.com/chowgulesonakshi-lab" target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={14} /></a></div></Reveal></div>
             <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">SC</span><span>SONAKSHI CHOWGULE</span></a><span>DESIGNED WITH INTENT · BUILT WITH CURIOSITY</span><a href="#home">BACK TO TOP ↑</a><small>© 2026</small></footer>
           </div>
