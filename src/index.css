@@ -2099,3 +2099,110 @@ html[data-theme="light"] .learning-note strong {
   .hero-photo-composition.spotlight-zone::before,
   .hero-photo-composition.spotlight-zone::after { display: none; }
 }
+
+/* FINAL POLISH — quieter dark palette, refined intro quote, custom cursor. */
+:root {
+  --portfolio-accent: #b7c9bb;
+  --portfolio-accent-soft: #d0ddd2;
+  --blue: var(--portfolio-accent);
+  --mint: var(--portfolio-accent);
+}
+
+/* The intro statement should read like a considered pull quote, not a headline. */
+.intro-inner p {
+  max-width: 770px;
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.05vw, 24px);
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: -.018em;
+}
+.intro-inner p em {
+  font-style: italic;
+}
+
+/* Dark mode: replace the dominant coral/orange treatment with muted sage. */
+html[data-theme="dark"] {
+  --portfolio-accent: #b7c9bb;
+  --portfolio-accent-soft: #d0ddd2;
+  --blue: #b7c9bb;
+  --blue-dark: #91ad9a;
+  --mint: #b7c9bb;
+}
+html[data-theme="dark"] .scroll-progress {
+  background: linear-gradient(90deg, #9eb9a7, #c5d4c7);
+  box-shadow: 0 1px 10px rgba(167, 195, 176, .16);
+}
+html[data-theme="dark"] .kinetic-art {
+  border-color: rgba(183,201,187,.2);
+  background:
+    radial-gradient(ellipse at 51% 47%,rgba(160,190,171,.13),transparent 36%),
+    radial-gradient(ellipse at 72% 28%,rgba(190,204,183,.07),transparent 32%),
+    linear-gradient(155deg,#202a29 0%,#171b20 52%,#171a20 100%);
+  box-shadow: inset 0 0 90px rgba(167,195,176,.035), 0 30px 85px rgba(0,0,0,.28);
+}
+html[data-theme="dark"] .kinetic-topline span:first-child,
+html[data-theme="dark"] .kinetic-bottomline i,
+html[data-theme="dark"] .kinetic-letter span,
+html[data-theme="dark"] .kinetic-word span,
+html[data-theme="dark"] .preview-feature-top span:last-child,
+html[data-theme="dark"] .preview-feature-title span,
+html[data-theme="dark"] .preview-feature-line,
+html[data-theme="dark"] .preview-number,
+html[data-theme="dark"] .preview-row:hover .preview-arrow,
+html[data-theme="dark"] .section-block:has(.section-heading):hover .section-heading .section-index,
+html[data-theme="dark"] .project-card:hover .project-content h3 {
+  color: #b7c9bb !important;
+}
+html[data-theme="dark"] .kinetic-orbit.orbit-b { border-color: rgba(183,201,187,.3); }
+html[data-theme="dark"] .ribbon-a {
+  border-top-color: rgba(183,201,187,.72);
+  border-left-color: rgba(183,201,187,.25);
+}
+html[data-theme="dark"] .ribbon-b {
+  border-right-color: rgba(183,201,187,.5);
+  border-bottom-color: rgba(183,201,187,.2);
+}
+html[data-theme="dark"] .kinetic-glow {
+  background: radial-gradient(circle,rgba(183,201,187,.2),rgba(183,201,187,.045) 48%,transparent 72%);
+}
+html[data-theme="dark"] .kinetic-letter {
+  text-shadow: 0 14px 50px rgba(183,201,187,.1),4px 8px 0 rgba(7,13,22,.55);
+}
+html[data-theme="dark"] .intro-band::before,
+html[data-theme="dark"] .work::before,
+html[data-theme="dark"] .contact::before {
+  background: linear-gradient(90deg,#9eb9a7,rgba(183,201,187,.28),transparent);
+}
+html[data-theme="dark"] .project-card:hover { border-color: rgba(183,201,187,.3); }
+html[data-theme="dark"] .hero-artwork.work-preview {
+  border-color: rgba(183,201,187,.18);
+  background: linear-gradient(145deg,rgba(31,43,40,.96),rgba(20,22,28,.99));
+}
+html[data-theme="dark"] .preview-feature {
+  border-color: rgba(183,201,187,.18);
+  background: linear-gradient(120deg,rgba(54,76,64,.25),rgba(31,33,36,.62));
+}
+html[data-theme="dark"] .work-preview:hover .preview-feature {
+  border-color: rgba(183,201,187,.34);
+  background: linear-gradient(120deg,rgba(65,91,74,.3),rgba(31,33,36,.7));
+}
+html[data-theme="dark"] .preview-head i {
+  background: #b7c9bb;
+  box-shadow: 0 0 10px rgba(183,201,187,.35);
+}
+html[data-theme="dark"] .preview-row:hover { background: rgba(183,201,187,.055); }
+
+/* A small, custom arrow cursor with a crisp outline; retain native touch behaviour. */
+@media (hover: hover) and (pointer: fine) {
+  html, body, body * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3.5L5.2 21l4.5-4.1 3.1 7.2 3.1-1.3-3.1-7.1 6.2-.2z' fill='%23f4f1e8' stroke='%2311161b' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='5.3' cy='3.8' r='1.5' fill='%23b7c9bb'/%3E%3C/svg%3E") 5 4, auto !important;
+  }
+  a, button, [role="button"], input, select, textarea, label {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8' fill='%2311161b' fill-opacity='.86' stroke='%23d0ddd2' stroke-width='2'/%3E%3Ccircle cx='14' cy='14' r='2.5' fill='%23b7c9bb'/%3E%3C/svg%3E") 14 14, pointer !important;
+  }
+  .hero-photo-composition.spotlight-zone {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='%23f4f1e8' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23b7c9bb'/%3E%3Cpath d='M14 1v5M14 22v5M1 14h5M22 14h5' stroke='%23b7c9bb' stroke-width='1.5'/%3E%3C/svg%3E") 14 14, crosshair !important;
+  }
+}
+
