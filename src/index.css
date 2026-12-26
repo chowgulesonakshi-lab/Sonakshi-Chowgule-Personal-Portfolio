@@ -2455,3 +2455,37 @@ html[data-theme="light"] .learning-note strong {
   .hero-brush-art { width: 100%; max-width: 540px; margin: 0 auto; }
   .hero-brush-frame { width: 100%; height: min(112vw, 540px); }
 }
+
+
+/* Pinned photo treatment: slight opposite lean with a small board pin. */
+.hero-brush-frame {
+  position: relative;
+  overflow: visible;
+  transform: rotate(4deg) !important;
+  transform-origin: 50% 50%;
+}
+.hero-brush-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -13px;
+  left: 50%;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255,255,255,.9) 0 8%, transparent 20%),
+    radial-gradient(circle at 38% 32%, #f6a17c 0 18%, #d65d3e 43%, #9d3828 76%, #6e251e 100%);
+  box-shadow:
+    0 2px 3px rgba(25, 18, 15, .28),
+    0 7px 5px -4px rgba(0, 0, 0, .55),
+    inset 0 1px 2px rgba(255,255,255,.45);
+}
+.hero-brush-frame:hover {
+  transform: rotate(4deg) !important;
+}
+@media (max-width: 760px) {
+  .hero-brush-frame { transform: rotate(3deg) !important; }
+  .hero-brush-frame:hover { transform: rotate(3deg) !important; }
+}
