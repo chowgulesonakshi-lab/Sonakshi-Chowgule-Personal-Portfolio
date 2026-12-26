@@ -2324,3 +2324,41 @@ html[data-theme="light"] .learning-note strong {
 @media (prefers-reduced-motion: reduce) {
   .hero-brush-frame { transition: none; }
 }
+
+/* Final hero alignment: keep the brush portrait still and line it up with the headline. */
+.hero { align-items: start; }
+.hero-brush-art {
+  align-self: start;
+  margin-top: clamp(78px, 8vw, 118px);
+}
+.hero-brush-frame {
+  width: min(100%, 600px);
+  height: clamp(440px, 36vw, 520px);
+  transform: rotate(-7deg) translateY(-54px);
+  transition: none;
+}
+.hero-brush-photo { object-position: 62% 34%; }
+.hero-brush-frame:hover {
+  transform: rotate(-7deg) translateY(-54px);
+  filter: drop-shadow(0 20px 30px rgba(13, 18, 26, .2));
+}
+@media (max-width: 980px) {
+  .hero-brush-art { margin-top: 76px; }
+  .hero-brush-frame {
+    width: min(100%, 500px);
+    height: 440px;
+    transform: rotate(-7deg) translateY(-30px);
+  }
+  .hero-brush-frame:hover { transform: rotate(-7deg) translateY(-30px); }
+}
+@media (max-width: 760px) {
+  .hero { align-items: start; }
+  .hero-brush-art { margin-top: 0; }
+  .hero-brush-frame {
+    width: min(100%, 460px);
+    height: min(105vw, 430px);
+    transform: rotate(-7deg);
+  }
+  .hero-brush-frame:hover { transform: rotate(-7deg); }
+}
+
