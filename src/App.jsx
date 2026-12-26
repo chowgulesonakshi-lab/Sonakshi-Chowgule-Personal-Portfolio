@@ -156,7 +156,7 @@ function App() {
         <section className="intro-band">
           <div className="section-wrap intro-inner">
             <span className="section-index">01 — A LITTLE ABOUT ME</span>
-            <p>Good software is more than code. It is <em>clarity, reliability, and care</em> — from the first API contract to the last interaction.</p>
+            <p>“I like understanding what happens beneath the surface. Not just making things work, but knowing why they work, where they can fail, and how to engineer them better. I’m here to learn, question, and build.”</p>
           </div>
         </section>
 
