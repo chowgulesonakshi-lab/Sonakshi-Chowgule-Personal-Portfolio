@@ -2460,49 +2460,33 @@ html[data-theme="light"] .learning-note strong {
 
 
 
-/* No backing block: shadow follows the photo itself, with the pin on its white top border. */
-.hero-brush-frame {
-  position: relative;
-  box-sizing: border-box;
-  padding: 0;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0;
-  overflow: visible;
-  transform: none !important;
-  box-shadow: none !important;
-  filter: none !important;
+
+/* Center the photo within the right hero column and seat the pin further into its top white border. */
+.hero-brush-art {
+  justify-content: center !important;
+  align-items: center !important;
 }
-.hero-brush-frame::before {
-  content: none !important;
-  display: none !important;
+.hero-brush-frame {
+  width: min(92%, 660px);
+  height: clamp(560px, 66vh, 760px);
+  margin-inline: auto;
 }
 .hero-brush-frame::after {
-  content: "";
-  position: absolute;
-  z-index: 5;
-  top: 2%;
   left: 50%;
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
+  top: 3.8%;
   transform: translateX(-50%);
-  background:
-    radial-gradient(circle at 34% 28%, rgba(255,255,255,.92) 0 8%, transparent 20%),
-    radial-gradient(circle at 38% 32%, #f6a17c 0 18%, #d65d3e 43%, #9d3828 76%, #6e251e 100%);
-  box-shadow: 0 2px 3px rgba(25,18,15,.28), 0 7px 5px -4px rgba(0,0,0,.45),
-    inset 0 1px 2px rgba(255,255,255,.45);
-  pointer-events: none;
 }
-.hero-brush-photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  border: 0 !important;
-  border-radius: 0;
-  box-shadow: none;
-  filter: drop-shadow(0 14px 18px rgba(0,0,0,.24)) saturate(1.04) contrast(1.08) brightness(1.015);
+@media (max-width: 1100px) {
+  .hero-brush-frame {
+    width: min(96%, 620px);
+    height: clamp(460px, 58vh, 620px);
+  }
 }
-.hero-brush-frame:hover { transform: none !important; }
+@media (max-width: 760px) {
+  .hero-brush-art { justify-content: center !important; }
+  .hero-brush-frame {
+    width: 100%;
+    height: min(112vw, 540px);
+  }
+  .hero-brush-frame::after { top: 3.8%; }
+}
