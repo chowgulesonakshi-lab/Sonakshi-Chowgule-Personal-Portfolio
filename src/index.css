@@ -2568,3 +2568,16 @@ html[data-theme="light"] .learning-note strong {
     height: min(112vw, 540px);
   }
 }
+
+
+/* Fine-tune hero composition: move the portrait right and the pin left along its top edge. */
+.hero-brush-frame {
+  left: 22px;
+}
+.hero-brush-frame::after {
+  left: 43% !important;
+}
+@media (max-width: 760px) {
+  .hero-brush-frame { left: 0; }
+  .hero-brush-frame::after { left: 43% !important; }
+}
