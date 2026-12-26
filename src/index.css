@@ -2570,9 +2570,9 @@ html[data-theme="light"] .learning-note strong {
 }
 
 
-/* Fine-tune hero composition: move the portrait right and the pin left along its top edge. */
+/* Fine-tune hero composition: move the portrait further right; keep the pin position unchanged. */
 .hero-brush-frame {
-  left: 22px;
+  left: 52px;
 }
 .hero-brush-frame::after {
   left: 43% !important;
