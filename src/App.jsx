@@ -170,8 +170,8 @@ function App() {
             </div>
             <div className="achievement-grid">
               <Reveal className="achievement-card achievement-winner">
-                <a className="achievement-image achievement-image-tall" href="/craftverse-winner.jpg" target="_blank" rel="noreferrer" aria-label="Open CraftVerse 2026 winning certificate photo">
-                  <img src="/craftverse-winner.jpg" alt="Holding the CraftVerse 2026 winner certificate for Team Neutron" loading="lazy" />
+                <a className="achievement-image achievement-image-tall" href="/craftverse-winner.png" target="_blank" rel="noreferrer" aria-label="Open CraftVerse 2026 winning certificate photo">
+                  <img src="/craftverse-winner.png" alt="Holding the CraftVerse 2026 winner certificate for Team Neutron" loading="lazy" />
                   <span className="achievement-image-tag">01 / THE WIN</span>
                 </a>
                 <div className="achievement-caption">
@@ -181,8 +181,8 @@ function App() {
                 </div>
               </Reveal>
               <Reveal className="achievement-card achievement-team" delay={.12}>
-                <a className="achievement-image achievement-image-wide" href="/ieee-workathon.jpg" target="_blank" rel="noreferrer" aria-label="Open CraftVerse team recognition photo">
-                  <img src="/ieee-workathon.jpg" alt="IEEE Workathon team and faculty recognition photo" loading="lazy" />
+                <a className="achievement-image achievement-image-wide" href="/ieee-workathon.png" target="_blank" rel="noreferrer" aria-label="Open CraftVerse team recognition photo">
+                  <img src="/ieee-workathon.png" alt="IEEE Workathon team and faculty recognition photo" loading="lazy" />
                   <span className="achievement-image-tag">02 / THE PEOPLE</span>
                 </a>
                 <div className="achievement-caption">
