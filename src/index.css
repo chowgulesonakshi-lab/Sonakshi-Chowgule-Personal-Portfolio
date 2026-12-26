@@ -1932,3 +1932,19 @@ html[data-theme="light"] .achievement-carousel {
   }
 }
 
+
+
+/* CraftVerse portrait — let the frame hug the photo instead of stretching
+   across the full card and exposing empty side bands. */
+.achievement-winner .achievement-image-tall {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.achievement-winner .achievement-image-tall img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
