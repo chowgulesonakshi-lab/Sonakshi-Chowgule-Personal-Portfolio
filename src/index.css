@@ -2265,57 +2265,61 @@ html[data-theme="light"] .learning-note strong {
 
 
 
-/* Hero portrait: visible diagonal dry-brush treatment with a warm painted edge. */
+/* Hero portrait: broad, organic dry-brush sweep sized against the full headline. */
 .hero-brush-art {
   display: flex !important;
-  opacity: 1;
-  visibility: visible;
   align-items: center;
   justify-content: center;
   min-width: 0;
+  width: 100%;
+  opacity: 1;
+  visibility: visible;
   overflow: visible;
 }
 .hero-brush-frame {
   position: relative;
-  width: min(100%, 390px);
-  aspect-ratio: 1.82 / 1;
-  transform: rotate(-8deg) translate(2%, 1%);
+  width: min(100%, 540px);
+  height: clamp(420px, 37vw, 510px);
+  transform: rotate(-7deg) translate(1%, 0);
   isolation: isolate;
-  filter: drop-shadow(0 18px 28px rgba(13, 18, 26, .16));
+  filter: drop-shadow(0 20px 30px rgba(13, 18, 26, .2));
   transition: transform .7s cubic-bezier(.22,1,.36,1), filter .5s ease;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 560'%3E%3Cpath fill='white' d='M18 210 C34 184 53 169 77 157 C101 139 115 119 146 120 C171 94 198 103 222 82 C251 61 275 80 300 59 C330 43 351 69 379 55 C411 43 432 72 459 70 C491 75 508 96 535 108 C565 121 580 146 570 171 C594 194 580 218 588 241 C581 267 560 277 570 303 C559 331 535 339 530 367 C506 388 483 380 462 411 C433 419 417 400 389 430 C360 443 343 420 314 448 C285 456 267 433 239 453 C209 451 192 431 165 442 C137 434 125 412 99 409 C77 392 78 368 54 351 C39 329 51 306 29 284 C17 260 31 237 18 210 Z'/%3E%3Cpath fill='white' d='M35 190 C104 139 156 118 231 93 C309 62 395 59 477 91 C521 108 553 133 575 163 C520 136 470 118 412 118 C327 116 249 143 178 174 C119 198 75 220 28 252 Z' opacity='.9'/%3E%3Cpath fill='white' d='M28 322 C103 350 164 376 232 382 C317 390 397 360 474 323 C520 301 557 275 584 248 C559 304 522 350 471 383 C396 432 310 460 224 439 C143 419 79 382 28 322 Z' opacity='.86'/%3E%3Cpath fill='white' d='M76 144 C116 113 159 90 206 75 L173 103 125 133 Z M410 67 L468 83 524 111 481 98 Z M66 376 L119 403 171 423 119 414 Z M425 415 L485 383 532 351 499 391 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 560'%3E%3Cpath fill='white' d='M18 210 C34 184 53 169 77 157 C101 139 115 119 146 120 C171 94 198 103 222 82 C251 61 275 80 300 59 C330 43 351 69 379 55 C411 43 432 72 459 70 C491 75 508 96 535 108 C565 121 580 146 570 171 C594 194 580 218 588 241 C581 267 560 277 570 303 C559 331 535 339 530 367 C506 388 483 380 462 411 C433 419 417 400 389 430 C360 443 343 420 314 448 C285 456 267 433 239 453 C209 451 192 431 165 442 C137 434 125 412 99 409 C77 392 78 368 54 351 C39 329 51 306 29 284 C17 260 31 237 18 210 Z'/%3E%3Cpath fill='white' d='M35 190 C104 139 156 118 231 93 C309 62 395 59 477 91 C521 108 553 133 575 163 C520 136 470 118 412 118 C327 116 249 143 178 174 C119 198 75 220 28 252 Z' opacity='.9'/%3E%3Cpath fill='white' d='M28 322 C103 350 164 376 232 382 C317 390 397 360 474 323 C520 301 557 275 584 248 C559 304 522 350 471 383 C396 432 310 460 224 439 C143 419 79 382 28 322 Z' opacity='.86'/%3E%3Cpath fill='white' d='M76 144 C116 113 159 90 206 75 L173 103 125 133 Z M410 67 L468 83 524 111 481 98 Z M66 376 L119 403 171 423 119 414 Z M425 415 L485 383 532 351 499 391 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 .hero-brush-frame::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -7px;
-  transform: translate(2px, 3px);
-  background:
-    repeating-linear-gradient(104deg, rgba(255,255,255,.14) 0 2px, transparent 2px 7px),
-    linear-gradient(115deg, #b66b49, #d49a78 48%, #a95e40);
-  clip-path: polygon(1% 40%, 5% 34%, 9% 30%, 13% 25%, 17% 28%, 22% 18%, 27% 22%, 32% 13%, 38% 18%, 44% 10%, 50% 16%, 57% 8%, 63% 15%, 70% 10%, 76% 19%, 84% 16%, 91% 25%, 97% 30%, 94% 38%, 99% 44%, 94% 51%, 97% 58%, 90% 65%, 92% 72%, 84% 77%, 79% 87%, 72% 82%, 66% 94%, 59% 86%, 52% 96%, 45% 87%, 38% 94%, 32% 84%, 25% 89%, 20% 78%, 13% 81%, 10% 70%, 5% 69%, 6% 58%, 1% 53%, 4% 46%);
-  opacity: .92;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(224,139,104,.9), rgba(166,91,62,.82) 55%, rgba(225,156,120,.9));
+  opacity: .18;
+  filter: blur(1px);
 }
 .hero-brush-photo {
   display: block;
-  position: relative;
   width: 100%;
   height: 100%;
-  aspect-ratio: 1.82 / 1;
   object-fit: cover;
-  object-position: 62% 49%;
+  object-position: 62% 45%;
   transform: none !important;
   filter: saturate(1.06) contrast(1.16) brightness(1.015);
   backface-visibility: hidden;
-  clip-path: polygon(2% 40%, 6% 35%, 10% 31%, 14% 27%, 18% 29%, 23% 20%, 28% 23%, 33% 15%, 39% 19%, 45% 12%, 51% 17%, 58% 10%, 64% 16%, 71% 12%, 77% 20%, 85% 17%, 92% 26%, 97% 31%, 95% 39%, 99% 45%, 95% 52%, 97% 59%, 91% 66%, 92% 72%, 85% 77%, 80% 86%, 73% 82%, 67% 93%, 60% 86%, 53% 95%, 46% 88%, 39% 93%, 33% 85%, 26% 89%, 21% 79%, 14% 82%, 11% 71%, 6% 70%, 7% 59%, 2% 54%, 5% 47%);
 }
 .hero-brush-frame:hover {
-  transform: rotate(-5deg) translate(2%, -2%) scale(1.025);
-  filter: drop-shadow(0 24px 34px rgba(13, 18, 26, .22));
+  transform: rotate(-4deg) translate(1%, -1%) scale(1.02);
+  filter: drop-shadow(0 24px 36px rgba(13, 18, 26, .24));
+}
+@media (max-width: 980px) {
+  .hero-brush-frame { width: min(100%, 470px); height: 430px; }
 }
 @media (max-width: 760px) {
   .hero-brush-art { width: min(100%, 470px); margin-inline: auto; }
-  .hero-brush-frame { width: min(100%, 390px); }
+  .hero-brush-frame { width: min(100%, 460px); height: min(105vw, 430px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-brush-frame { transition: none; }
